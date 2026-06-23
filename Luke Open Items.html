@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — Open Items</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f1e6; --paper-2:#efe9da; --paper-card:#fff;
+  --ink:#1a1916; --ink-2:#353029; --ink-mute:#6b6457;
+  --rule:#d8cfba; --rule-soft:#e7dec9;
+  --accent:#2a4a52; --accent-soft:#6e8e92;
+  --burgundy:#6b2a2a; --moss:#4a5d2b; --ochre:#8a6a1e; --plum:#5c3b5e;
+  --c-cardiac: #3a1c1c; --c-renal: #1d343a; --c-msk: #293818; --c-nutrition: #3a2c10;
+  --c-meds: #2e1f38; --c-admin: #1f2e2e;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#2a2620;font-family:"Source Serif 4",Georgia,serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55;}
+
+.wrap{max-width:920px;margin:28px auto;background:var(--paper);box-shadow:0 8px 50px rgba(0,0,0,.45);padding:52px 60px 72px;}
+
+.topnav{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:36px;}
+.topnav a{color:var(--ink-mute);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;}
+
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+h1{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(38px,6vw,64px);letter-spacing:-.018em;line-height:1.0;margin-bottom:20px;}
+h1 em{font-style:italic;color:var(--accent);}
+.dek{font-size:18px;color:var(--ink-2);max-width:52ch;text-wrap:pretty;margin-bottom:6px;}
+.sub{font-size:13.5px;color:var(--ink-mute);font-style:italic;margin-bottom:36px;}
+.rule-full{height:2px;background:var(--ink);margin-bottom:44px;}
+
+/* Category sections */
+.category{margin-bottom:44px;}
+.cat-head{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:18px;padding:12px 18px;
+  color:#f0ead8;
+  font-family:"JetBrains Mono",monospace;
+}
+.cat-head .cat-icon{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;}
+.cat-head .cat-title{font-family:"Newsreader",serif;font-size:22px;font-weight:500;letter-spacing:-.01em;color:#f0ead8;}
+.cat-head .cat-count{margin-left:auto;font-size:11px;opacity:.5;}
+
+.cat-cardiac .cat-head{background:var(--c-cardiac);}
+.cat-renal .cat-head{background:var(--c-renal);}
+.cat-msk .cat-head{background:var(--c-msk);}
+.cat-nutrition .cat-head{background:var(--c-nutrition);}
+.cat-meds .cat-head{background:var(--c-meds);}
+.cat-behavioral .cat-head{background:#3a2c10;}
+.cat-travel .cat-head{background:#1f3330;}
+.cat-admin .cat-head{background:var(--c-admin);}
+
+/* Item cards */
+.items{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.item{background:var(--paper-card);padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:0 20px;align-items:start;}
+.item .num{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);padding-top:3px;min-width:24px;}
+.item .body .q{font-size:15.5px;font-weight:500;color:var(--ink);line-height:1.35;margin-bottom:5px;}
+.item .body .context{font-size:13px;color:var(--ink-2);line-height:1.45;text-wrap:pretty;}
+.item .body .who{display:inline-block;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);padding:2px 7px;border:1px solid var(--rule);background:var(--paper-2);}
+.item .body .who.vet{color:#1d343a;border-color:#1d343a;}
+.item .body .who.wildbiome{color:var(--moss);border-color:var(--moss);}
+.item .body .who.owner{color:var(--ochre);border-color:var(--ochre);}
+.item .priority{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid;white-space:nowrap;}
+.priority.high{color:var(--burgundy);border-color:var(--burgundy);background:#fdf3f2;}
+.priority.medium{color:var(--ochre);border-color:var(--ochre);background:#fdf8ef;}
+.priority.low{color:var(--ink-mute);border-color:var(--rule);}
+
+/* Summary bar */
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:44px;}
+.summary .s{background:var(--paper-card);padding:16px 20px;}
+.summary .s .k{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px;}
+.summary .s .v{font-family:"Newsreader",serif;font-size:32px;font-weight:500;color:var(--ink);line-height:1;}
+.summary .s .v small{font-size:13px;color:var(--ink-mute);font-family:"JetBrains Mono",monospace;letter-spacing:.04em;margin-left:4px;}
+
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+footer .acc{color:var(--accent);}
+
+@media print{html,body{background:#fff;}.wrap{margin:0;box-shadow:none;padding:24px 32px;}}
+@media(max-width:700px){.wrap{padding:32px 22px;}.summary{grid-template-columns:1fr 1fr;}.item{grid-template-columns:auto 1fr;}.item .priority{display:none;}}
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Open Items">
+
+  <nav class="topnav"><a href="index.html">← The Library</a></nav>
+
+  <div class="eyebrow">Open Items · Extracted from the Medical Compendium</div>
+  <h1>What still needs an <em>answer</em>.</h1>
+  <p class="dek">Every unresolved clinical question, missing data point, and pending decision — organized by system and prioritized for the next conversation with Thornwood and Wild Biome.</p>
+  <p class="sub">As of June 2026 · Source: Luke Medical Compendium v3.0 · 22 items across 8 categories</p>
+  <div class="rule-full"></div>
+
+  <!-- Summary -->
+  <div class="summary">
+    <div class="s"><div class="k">High priority</div><div class="v">8<small>items</small></div></div>
+    <div class="s"><div class="k">For Thornwood</div><div class="v">12<small>items</small></div></div>
+    <div class="s"><div class="k">For Wild Biome</div><div class="v">5<small>items</small></div></div>
+    <div class="s"><div class="k">For owner</div><div class="v">5<small>items</small></div></div>
+  </div>
+
+  <!-- Cardiac -->
+  <div class="category cat-cardiac">
+    <div class="cat-head"><span class="cat-icon">System</span><span class="cat-title">Cardiac</span><span class="cat-count">4 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="q">No echocardiogram has ever been performed. The cardiac diagnosis is entirely empirical.</div>
+          <div class="context">Echo would establish whether the underlying disease is DCM vs. MMVD — two different staging frameworks, prognoses, and responses to adjunctive medication (pimobendan). An echo or NT-proBNP would be the highest-yield cardiac workup available.</div>
+          <span class="who vet">Thornwood / cardiology</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+      <div class="item">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="q">NT-proBNP not measured. Would help characterize cardiac strain without echocardiography.</div>
+          <div class="context">A blood-based cardiac biomarker. Less definitive than echo but non-invasive and inexpensive. Could help prioritize whether a full echo is urgent before the Bozeman trip.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+      <div class="item">
+        <div class="num">03</div>
+        <div class="body">
+          <div class="q">Troponin not measured. Cardiac myocyte injury marker — would add to the NT-proBNP picture.</div>
+          <div class="context">Can be drawn at the same blood panel as NT-proBNP. Elevated troponin at rest would suggest active myocardial injury.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+      <div class="item">
+        <div class="num">04</div>
+        <div class="body">
+          <div class="q">Whole-blood taurine not measured. DCM screening relevant given the grain-free and pork-heavy diet eras.</div>
+          <div class="context">FDA investigated a potential association between low-taurine diets (including grain-free and legume-heavy) and DCM in dogs. The long Steve's Real Food Pork Blocks era is a candidate. A single draw would close this question.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Renal -->
+  <div class="category cat-renal">
+    <div class="cat-head"><span class="cat-icon">System</span><span class="cat-title">Renal</span><span class="cat-count">3 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">05</div>
+        <div class="body">
+          <div class="q">No urinalysis since September 2023. IDEXX explicitly named this as the recommended next step.</div>
+          <div class="context">The September 2025 IDEXX draw did not include urine ("A urine sample was not received"). The most recent full UA is from Sep 2023 — 1+ proteinuria, 2+ amorphous crystals. A current UA with USG, protein, sediment, and UPC ratio is the single highest-yield renal test available.</div>
+          <span class="who vet">Thornwood — named by IDEXX</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+      <div class="item">
+        <div class="num">06</div>
+        <div class="body">
+          <div class="q">March 9, 2026 Chem17 panel: only BUN (35) reported in the visit summary. Other values not available.</div>
+          <div class="context">The full panel was likely measured — it just wasn't detailed in the visit summary. Confirming whether the rest of the March 2026 panel exists in Thornwood's records would update the renal trend through 2026.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+      <div class="item">
+        <div class="num">07</div>
+        <div class="body">
+          <div class="q">September 2023 proteinuria (1+) has never been re-evaluated. Has it resolved, progressed, or persisted?</div>
+          <div class="context">The 2023 UA showed 1+ protein, flagged for follow-up. No repeat UA has been performed. In IRIS Stage 2 CKD, proteinuria substaging affects the care plan.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nutrition -->
+  <div class="category cat-nutrition">
+    <div class="cat-head"><span class="cat-icon">Nutrition</span><span class="cat-title">Diet &amp; Nutrition</span><span class="cat-count">3 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">08</div>
+        <div class="body">
+          <div class="q">Phosphorus content of Steve's Real Food Pork &amp; Shellfish Nuggets not on file.</div>
+          <div class="context">Luke's serum phosphorus (5.1 mg/dL) is above the IRIS Stage 2 renal-protective target of &lt;4.6. The dietary phosphorus lever is the most actionable intervention. Manufacturer's nutritional analysis (phosphorus per 1,000 kcal) needs to be obtained.</div>
+          <span class="who owner">Owner — call Steve's Real Food</span>
+          <span class="who wildbiome" style="margin-left:6px;">Wild Biome</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+      <div class="item">
+        <div class="num">09</div>
+        <div class="body">
+          <div class="q">Omega-3 intake is ~6% of the cardiac-indicated dose. No formal supplement plan in place.</div>
+          <div class="context">Current combined EPA+DHA: ~132 mg/day. Cardiac-indicated target at 35.9 kg: ~2,300 mg/day (Lenox &amp; Bauer, JVIM 2013). Wild Biome's reconsultation should address this gap with a specific product and form recommendation.</div>
+          <span class="who wildbiome">Wild Biome</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+      <div class="item">
+        <div class="num">10</div>
+        <div class="body">
+          <div class="q">Wild Biome reconsultation not yet completed. Food plan for current clinical picture not received.</div>
+          <div class="context">The 2024 Wild Biome consultation predates the cardiac diagnosis and CKD staging. A full reconsultation covering the current picture (cardiac + CKD + hepatic + phosphorus restriction) has been requested but not yet received.</div>
+          <span class="who wildbiome">Wild Biome</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MSK -->
+  <div class="category cat-msk">
+    <div class="cat-head"><span class="cat-icon">System</span><span class="cat-title">Musculoskeletal &amp; Pain</span><span class="cat-count">3 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">11</div>
+        <div class="body">
+          <div class="q">No X-rays of the affected joints on record. Structural diagnosis is presumed, not confirmed.</div>
+          <div class="context">The hindlimb pain is managed as osteoarthritis but the underlying structural cause has not been imaged. Hip dysplasia, lumbosacral disease, and nerve involvement are all unexcluded.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority low">Low</span>
+      </div>
+      <div class="item">
+        <div class="num">12</div>
+        <div class="body">
+          <div class="q">Right-rear vs. left-rear data conflict unresolved. Owner reports right rear; March 2026 note says left.</div>
+          <div class="context">Owner's lived observation (May 2026): right rear is primary. March 9, 2026 visit note: "continues to struggle with his left back leg." This conflict has been named but not reconciled. Should be clarified at the next in-person exam.</div>
+          <span class="who vet">Thornwood — reconcile at next visit</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+      <div class="item">
+        <div class="num">13</div>
+        <div class="body">
+          <div class="q">Carprofen continuation alongside Librela: can it be tapered or discontinued?</div>
+          <div class="context">Librela is working well (March 2026). Carprofen adds both renal and hepatic load. Whether a supervised taper is appropriate now that Librela is established is an open clinical question.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medications -->
+  <div class="category cat-meds">
+    <div class="cat-head"><span class="cat-icon">Medications</span><span class="cat-title">Medications &amp; Vaccines</span><span class="cat-count">3 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">14</div>
+        <div class="body">
+          <div class="q">Lyme vaccine lapsed since July 2021. Intentional or oversight?</div>
+          <div class="context">Listed as overdue on the April 1, 2025 vaccine reminder. Michigan is a Lyme-endemic region. Whether this was a deliberate clinical decision or simply fell through needs to be confirmed with the team.</div>
+          <span class="who vet">Thornwood — clarify intent</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+      <div class="item">
+        <div class="num">15</div>
+        <div class="body">
+          <div class="q">Gabapentin discussed (Aug 2025) as future nerve-pain option. Not yet started.</div>
+          <div class="context">Discussed at the August 1, 2025 visit. Side effects reviewed (wobbliness, sedation). Not initiated. Given the unresolved neurogenic component question, this may be worth revisiting.</div>
+          <span class="who vet">Thornwood</span>
+        </div>
+        <span class="priority low">Low</span>
+      </div>
+      <div class="item">
+        <div class="num">16</div>
+        <div class="body">
+          <div class="q">Furosemide first prescription date not precisely recoverable from available records.</div>
+          <div class="context">In use by October 2023 (VHS visit). Escalated 50 → 100 → 300 mg/day. Exact initiation date not in the available source documents. Thornwood's full chart would have it.</div>
+          <span class="who vet">Thornwood — chart pull</span>
+        </div>
+        <span class="priority low">Low</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Behavioral -->
+  <div class="category cat-behavioral">
+    <div class="cat-head"><span class="cat-icon">Behavioral</span><span class="cat-title">Behavioral &amp; Cognitive</span><span class="cat-count">2 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">17</div>
+        <div class="body">
+          <div class="q">No formal canine cognitive dysfunction (CCD) screening performed. Subclinical changes may be present.</div>
+          <div class="context">Luke is 12. Validated CCD screening instruments (CCDR, CADES) take &lt;5 minutes. At 12 years a baseline screen is within standard geriatric care. Signs present: occasional disorientation reported. No formal screen on record.</div>
+          <span class="who vet">Thornwood — next routine visit</span>
+        </div>
+        <span class="priority medium">Medium</span>
+      </div>
+      <div class="item">
+        <div class="num">18</div>
+        <div class="body">
+          <div class="q">End-of-life threshold markers: owner has named the goal; team's specific thresholds not articulated.</div>
+          <div class="context">Owner goal: "as best of a death as I can give him." The team has not provided specific clinical thresholds (respiratory rate, weight, QoL score) for the household to act on. An explicit framework from Thornwood would let the household prepare.</div>
+          <span class="who vet">Thornwood — explicit conversation</span>
+          <span class="who owner" style="margin-left:6px;">Owner</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Travel -->
+  <div class="category cat-travel">
+    <div class="cat-head"><span class="cat-icon">Travel</span><span class="cat-title">Bozeman Trip</span><span class="cat-count">2 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">19</div>
+        <div class="body">
+          <div class="q">No Bozeman-area veterinary provider identified for the July–August 2026 stay.</div>
+          <div class="context">Luke arrives at ~4,820 ft on a Lasix-dependent cardiac protocol. An emergency-capable clinic in the Bozeman area should be identified before departure, not during an emergency.</div>
+          <span class="who owner">Owner — before departure</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+      <div class="item">
+        <div class="num">20</div>
+        <div class="body">
+          <div class="q">Pre-travel diagnostic priority order not agreed with Thornwood. Multiple candidates pending.</div>
+          <div class="context">NT-proBNP, troponin, taurine, full chemistry with UA, and echocardiography are all open. Which of these should be completed before July departure vs. deferred is an open clinical decision.</div>
+          <span class="who vet">Thornwood — pre-departure</span>
+        </div>
+        <span class="priority high">High</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Administrative -->
+  <div class="category cat-admin">
+    <div class="cat-head"><span class="cat-icon">Administrative</span><span class="cat-title">Records &amp; History</span><span class="cat-count">2 items</span></div>
+    <div class="items">
+      <div class="item">
+        <div class="num">21</div>
+        <div class="body">
+          <div class="q">Kirkland Signature turkey kibble formulation (2016–2020): was it in the FDA grain-free DCM investigation window?</div>
+          <div class="context">If any owner-saved bag photos exist, the ingredient list would clarify whether the formulation fell within the FDA-implicated categories (high legumes/potato). Relevant to the taurine question.</div>
+          <span class="who owner">Owner — check archives</span>
+        </div>
+        <span class="priority low">Low</span>
+      </div>
+      <div class="item">
+        <div class="num">22</div>
+        <div class="body">
+          <div class="q">Holistic veterinarian (referenced March 2023): practitioner name, dates seen, and guidance not on file.</div>
+          <div class="context">The March 2023 annual exam note mentions Luke returning "from a holistic veterinarian." No records from that practitioner are in the available source documents.</div>
+          <span class="who owner">Owner — obtain if possible</span>
+        </div>
+        <span class="priority low">Low</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><span class="acc">LUKE VONDOG</span> · OPEN ITEMS · JUNE 2026</span>
+    <span>SOURCE: MEDICAL COMPENDIUM V3.0 · THORNWOOD VET</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke Medical Compendium — A Care Conference Deck</title>
+<link rel="stylesheet" href="deck-style.css">
+<script type="application/json" id="speaker-notes">[]</script>
+</head>
+<body>
+<deck-stage>
+
+<!-- ============================================================
+     1 · COVER
+     ============================================================ -->
+<section data-screen-label="01 Cover" class="slide-cover">
+  <div class="eyebrow">A Veterinary Care Conference · v3.0 · May 14, 2026</div>
+  <div class="cover-title">Luke<br><em>Medical Compendium</em></div>
+  <p class="cover-sub">A comprehensive care reference for Luke VonDog, presented in thirty-one views.</p>
+  <div class="cover-meta">
+    <div>
+      <div>Prepared for</div>
+      <div class="acc" style="margin-top:6px">Thornwood Veterinary Clinic · Wild Biome</div>
+    </div>
+    <div class="right">
+      <div>Companion to</div>
+      <div class="acc" style="margin-top:6px">Luke At A Glance · Luke's Council</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2 · PATIENT AT A GLANCE
+     ============================================================ -->
+<section data-screen-label="02 Patient">
+  <div class="slide-mark"><span class="acc">02</span> · Patient</div>
+  <div class="eyebrow">Patient Identification</div>
+  <h1 class="slide-title">Luke VonDog</h1>
+  <p class="lead">12 yr · Neutered male Weimaraner · 35.9 kg / 79.1 lb · BCS 5 / 9</p>
+  <div class="kv-grid">
+    <div><span class="k">Owner</span><span class="v">Rikki Delaine</span></div>
+    <div><span class="k">Date of Birth</span><span class="v">May 31, 2014</span></div>
+    <div><span class="k">Primary Clinic</span><span class="v">Thornwood Veterinary</span></div>
+    <div><span class="k">Microchip</span><span class="v mono">941000016858399</span></div>
+    <div><span class="k">Primary DVMs</span><span class="v">K. Denney · Dr. G</span></div>
+    <div><span class="k">Last Visit</span><span class="v">March 9, 2026</span></div>
+    <div><span class="k">Thornwood Client</span><span class="v mono">8077</span></div>
+    <div><span class="k">IDEXX Patient</span><span class="v mono">4677</span></div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 1.1 · Identity</span></div>
+</section>
+
+<!-- ============================================================
+     3 · THREE THREADS
+     ============================================================ -->
+<section data-screen-label="03 Three Threads">
+  <div class="slide-mark"><span class="acc">03</span> · Clinical Picture</div>
+  <div class="eyebrow">Current State</div>
+  <h1 class="slide-title">Three interacting<br>clinical threads.</h1>
+  <p class="body-lg">Each thread is managed at the medication level — and the medications themselves are how the threads interact.</p>
+  <div class="threads">
+    <div class="thread">
+      <div class="num">Thread 01 · Cardiac</div>
+      <div class="title">Presumptive cardiac disease,<br>Lasix-responsive</div>
+      <div class="body">300 mg furosemide daily, divided AM/PM. No echocardiogram performed. Empirical diagnosis: respiratory rate and effort improve markedly on furosemide.</div>
+    </div>
+    <div class="thread">
+      <div class="num">Thread 02 · Renal</div>
+      <div class="title">Chronic kidney disease,<br>IRIS Stage 2</div>
+      <div class="body">Creatinine 1.0 → 1.2 → 1.8 mg/dL across twelve months. Phosphorus 5.1 mg/dL — within IDEXX range, above the IRIS &lt;4.6 renal-protective target.</div>
+    </div>
+    <div class="thread">
+      <div class="num">Thread 03 · MSK</div>
+      <div class="title">Chronic hindlimb pain,<br>presumed osteoarthritis</div>
+      <div class="body">Multi-modal protocol: carprofen + amantadine + monthly Librela. Librela response noted in clinic. Right-rear / left-rear conflict remains unresolved.</div>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 1.2 · Current State</span></div>
+</section>
+
+<!-- ============================================================
+     4 · WEIGHT TRAJECTORY
+     ============================================================ -->
+<section data-screen-label="04 Weight">
+  <div class="slide-mark"><span class="acc">04</span> · Weight</div>
+  <div class="eyebrow">Weight History</div>
+  <h2 class="slide-h">Approximately 19 lb lost<br>over ten months.</h2>
+  <p class="body" style="max-width:48ch">The March 2026 weight sits at the vet-endorsed ideal range (BCS 5/9). Further unintentional loss should trigger workup — explicitly flagged by the treating team. Loss is consistent with two non-exclusive interpretations: intentional caloric reduction during the diet transition, and the early signal of cardiac cachexia.</p>
+  <div class="weight-chart">
+    <div class="wbar">
+      <div class="date">May 14, 2025</div>
+      <div class="bar-wrap"><div class="bar" style="width:100%"></div></div>
+      <div class="value">98.0<span class="unit">lb · 44.5 kg</span></div>
+    </div>
+    <div class="wbar">
+      <div class="date">August 1, 2025</div>
+      <div class="bar-wrap"><div class="bar" style="width:90.8%"></div></div>
+      <div class="value">89.0<span class="unit">lb · 40.4 kg</span></div>
+    </div>
+    <div class="wbar">
+      <div class="date">March 9, 2026</div>
+      <div class="bar-wrap"><div class="bar" style="width:80.7%"></div></div>
+      <div class="value">79.1<span class="unit">lb · 35.9 kg</span></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 2.1 · Weight History</span></div>
+</section>
+
+<!-- ============================================================
+     5 · DIAGNOSES
+     ============================================================ -->
+<section data-screen-label="05 Diagnoses">
+  <div class="slide-mark"><span class="acc">05</span> · Diagnoses</div>
+  <div class="eyebrow">Current Working Diagnoses</div>
+  <h2 class="slide-h">Active problem list.</h2>
+  <table class="tbl">
+    <thead><tr><th style="width:32px">#</th><th style="width:30%">Diagnosis</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Presumptive cardiac disease, Lasix-responsive</strong></td><td>No echocardiogram on record. Empirical-response basis. Conservative framing preferred over "DCM." <span class="tag conflict">data conflict — resolved</span></td></tr>
+      <tr><td>2</td><td><strong>Chronic kidney disease, IRIS Stage 2</strong></td><td>Creatinine 1.8 mg/dL (Sep 2025). SDMA 13 within range. Phosphorus above renal-protective target.</td></tr>
+      <tr><td>3</td><td><strong>Chronic hindlimb osteoarthritis</strong> (suspected)</td><td>Multi-modal regimen since May 2025. Right- vs. left-rear conflict unresolved. <span class="tag conflict">data conflict</span></td></tr>
+      <tr><td>4</td><td><strong>Mild hepatocellular changes</strong></td><td>ALT 46 → 121 → 128 U/L. Bilirubin spike March 2025; resolved by September 2025.</td></tr>
+      <tr><td>5</td><td><strong>Other current &amp; historical</strong></td><td>Benign cutaneous lesions (lipomas, 2 mm cheek mass); mild dental disease; resolved microcytic anemia (2023); resolved pancreatitis-range lipase (Mar 2025); skin-allergy history.</td></tr>
+    </tbody>
+  </table>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 2.2 · Diagnoses</span></div>
+</section>
+
+<!-- ============================================================
+     6 · CURRENT MEDICATIONS
+     ============================================================ -->
+<section data-screen-label="06 Medications">
+  <div class="slide-mark"><span class="acc">06</span> · Medications</div>
+  <div class="eyebrow">Active Regimen</div>
+  <h2 class="slide-h">Seven daily or<br>periodic agents.</h2>
+  <table class="tbl">
+    <thead><tr><th>Drug</th><th>Dose</th><th>Frequency</th><th>Purpose</th><th>Safety note</th></tr></thead>
+    <tbody>
+      <tr><td><strong>furosemide (Lasix)</strong></td><td>300 mg / day</td><td>q12h, 3 + 3 PO</td><td>Loop diuretic; presumptive CHF</td><td><span class="b">Not to be stopped</span> — high respiratory-event risk</td></tr>
+      <tr><td><strong>carprofen (Rimadyl)</strong></td><td>3 tablets (~225 mg)</td><td>q24h PO</td><td>NSAID; OA pain</td><td>Renal + hepatic load; dose reduction discussed</td></tr>
+      <tr><td><strong>bedinvetmab (Librela)</strong></td><td>20 mg</td><td>Monthly SC</td><td>Anti-NGF mAb; OA pain</td><td>"Working well" — March 2026 note</td></tr>
+      <tr><td><strong>lokivetmab (Cytopoint)</strong></td><td>80 mg</td><td>~q3 months SC</td><td>Anti-IL-31 mAb; pruritus</td><td>No documented adverse interactions</td></tr>
+      <tr><td><strong>amantadine</strong></td><td>100 mg</td><td>q24h PO</td><td>NMDA antagonist; adjunctive pain</td><td>Added May 14, 2025 during respiratory event</td></tr>
+      <tr><td><strong>Simparica Trio</strong></td><td>label dose</td><td>Monthly PO</td><td>Heartworm / flea / tick / endoparasite</td><td>Isoxazoline class neuro warning — no signs</td></tr>
+      <tr><td><strong>simethicone (Gas-X)</strong></td><td>250 mg</td><td>q24h AM PO</td><td>GDV vigilance; gas</td><td>OTC; low side-effect profile</td></tr>
+    </tbody>
+  </table>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 2.3 · Medications</span></div>
+</section>
+
+<!-- ============================================================
+     7 · CURRENT SUPPLEMENTS
+     ============================================================ -->
+<section data-screen-label="07 Supplements">
+  <div class="slide-mark"><span class="acc">07</span> · Supplements</div>
+  <div class="eyebrow">Current Stack</div>
+  <h2 class="slide-h">Three products,<br>one daily total.</h2>
+  <table class="tbl">
+    <thead><tr><th>Product</th><th>Daily dose</th><th>Per-unit content</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Wuffes Joint Chew</strong></td><td>1 chew</td><td>Glucosamine HCl 1,250 mg · MSM 400 mg · Chondroitin 150 mg · HA 21 mg · Salmon-oil omega-3 16.5 mg</td></tr>
+      <tr><td><strong>Wuffes Advanced Multivitamin</strong></td><td>2 chews</td><td>Vit A 1,115 IU · C 4.75 mg · D3 83.6 IU · E 38 IU · EPA 26 mg · DHA 32 mg (per chew)</td></tr>
+      <tr><td><strong>Cosequin DS / Dasuquin</strong></td><td>3 chewable tablets</td><td>Glucosamine HCl 600 mg · Chondroitin 300 mg · MSM 250 mg (per tablet)</td></tr>
+      <tr class="totals"><td>Stack total · daily</td><td>—</td><td>Glucosamine ~3,050 mg · Chondroitin ~1,050 mg · MSM ~1,150 mg · HA 21 mg · <span class="b" style="color:var(--burgundy)">combined EPA + DHA ~132 mg</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small mt-2">The omega-3 line is the single highest-leverage finding of the supplement review. See next slide.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 2.4 · Supplements</span></div>
+</section>
+
+<!-- ============================================================
+     8 · OMEGA-3 GAP
+     ============================================================ -->
+<section data-screen-label="08 Omega-3 Gap">
+  <div class="slide-mark"><span class="acc">08</span> · Key Finding</div>
+  <span class="chip warn">Highest-leverage gap</span>
+  <h2 class="slide-h">Omega-3 intake is<br>about 6% of target.</h2>
+  <div class="gap-viz">
+    <div class="gbar">
+      <div class="current"></div>
+      <div class="target"></div>
+    </div>
+    <div class="labels">
+      <div><strong>Current</strong> · ~132 mg combined EPA + DHA / day</div>
+      <div><strong>Cardiac-indicated</strong> · ~2,300 mg / day</div>
+    </div>
+  </div>
+  <p class="body" style="max-width:52ch; margin-top:60px">Lenox &amp; Bauer dosing (40 mg EPA + 25 mg DHA per kg/day, <em>JVIM</em> 2013) applied to Luke's 35.9 kg yields the target. <span class="tag verified">verified — veterinary consensus</span></p>
+  <p class="body" style="max-width:52ch">Closing this gap is the most actionable lever the supplement review identifies — relevant to cardiac strain, cachexia attenuation, and chronic-inflammation modulation.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 6.3 · The Omega-3 Gap</span></div>
+</section>
+
+<!-- ============================================================
+     9 · LASIX DOSE THRESHOLD
+     ============================================================ -->
+<section data-screen-label="09 Lasix Threshold">
+  <div class="slide-mark"><span class="acc">09</span> · Cardiac Context</div>
+  <span class="chip warn">ACVIM threshold question</span>
+  <h2 class="slide-h">Luke sits at the<br>Stage D dose threshold.</h2>
+  <div class="threshold-viz">
+    <div class="scale">
+      <div class="marker-line" style="left:50%"><span class="lbl">ACVIM 8 mg/kg threshold</span></div>
+      <div class="marker-line" style="left:52.5%; background:var(--accent)"><span class="v" style="color:var(--accent)">Luke · 8.4</span></div>
+    </div>
+    <div class="axis">
+      <span>0 mg/kg/day</span>
+      <span>4</span>
+      <span>8 mg/kg</span>
+      <span>12</span>
+      <span>16</span>
+    </div>
+  </div>
+  <p class="body" style="max-width:54ch; margin-top:80px">ACVIM 2019 identifies furosemide doses above 8 mg/kg/day as the Stage D refractory CHF threshold <span class="b">when standard adjunctive cardiac medications are on board</span>. Luke is at the threshold without echocardiographic confirmation and without pimobendan, ACE inhibitor, or spironolactone.</p>
+  <p class="body" style="max-width:54ch">The Stage D framing isn't literally applicable. The dose level is high enough that the conversation about adjunctive therapy is the natural next clinical question. <span class="tag open">open item — cardiology consult</span></p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 8 · Cardiovascular Context</span></div>
+</section>
+
+<!-- ============================================================
+     10 · LABS: RENAL TREND
+     ============================================================ -->
+<section data-screen-label="10 Renal Trend">
+  <div class="slide-mark"><span class="acc">10</span> · Lab Trajectory</div>
+  <div class="eyebrow">Renal Markers</div>
+  <h2 class="slide-h">Twelve months of<br>renal trajectory.</h2>
+  <div class="traj">
+    <div class="marker">Creatinine<span class="sub">mg/dL · ref 0.5–1.5</span></div>
+    <div class="points">
+      <div class="pt ok">1.0<span class="date">Sep 2024</span></div>
+      <div class="pt ok">1.2<span class="date">Mar 2025</span></div>
+      <div class="pt flag">1.8 H<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <div class="traj">
+    <div class="marker">BUN<span class="sub">mg/dL · ref 9–31</span></div>
+    <div class="points">
+      <div class="pt ok">19<span class="date">Sep 2024</span></div>
+      <div class="pt ok">31<span class="date">Mar 2025</span></div>
+      <div class="pt flag">43 H<span class="date">Sep 2025</span></div>
+      <div class="pt flag">35 H<span class="date">Mar 2026</span></div>
+    </div>
+  </div>
+  <div class="traj">
+    <div class="marker">SDMA<span class="sub">µg/dL · ref 0–14</span></div>
+    <div class="points">
+      <div class="pt ok">11<span class="date">Sep 2024</span></div>
+      <div class="pt">—<span class="date">Mar 2025</span></div>
+      <div class="pt ok">13<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <div class="traj">
+    <div class="marker">Phosphorus<span class="sub">mg/dL · ref 2.5–6.1</span></div>
+    <div class="points">
+      <div class="pt ok">4.3<span class="date">Sep 2024</span></div>
+      <div class="pt ok">5.2<span class="date">Mar 2025</span></div>
+      <div class="pt ok">5.1<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <p class="small mt-2">Phosphorus sits inside the IDEXX reference range but above the IRIS Stage 2 renal-protective target of &lt; 4.6 mg/dL. Chloride 106 (low) consistent with chronic furosemide.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 2.6 · Laboratory Values</span></div>
+</section>
+
+<!-- ============================================================
+     11 · LABS: HEPATIC + GI
+     ============================================================ -->
+<section data-screen-label="11 Hepatic Trend">
+  <div class="slide-mark"><span class="acc">11</span> · Lab Trajectory</div>
+  <div class="eyebrow">Hepatic &amp; GI Markers</div>
+  <h2 class="slide-h">One spike, one creep,<br>both resolved or in range.</h2>
+  <div class="traj">
+    <div class="marker">ALT<span class="sub">U/L · ref 18–121</span></div>
+    <div class="points">
+      <div class="pt ok">46<span class="date">Sep 2024</span></div>
+      <div class="pt ok">121<span class="date">Mar 2025</span></div>
+      <div class="pt flag">128 H<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <div class="traj">
+    <div class="marker">Bilirubin · Total<span class="sub">mg/dL · ref 0.0–0.3</span></div>
+    <div class="points">
+      <div class="pt ok">0.1<span class="date">Sep 2024</span></div>
+      <div class="pt flag">1.4 H<span class="date">Mar 2025</span></div>
+      <div class="pt ok">0.1<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <div class="traj">
+    <div class="marker">Lipase<span class="sub">U/L · ref 0–250</span></div>
+    <div class="points">
+      <div class="pt ok">~normal<span class="date">Sep 2024</span></div>
+      <div class="pt flag">1,382 H<span class="date">Mar 2025</span></div>
+      <div class="pt ok">110<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <div class="traj">
+    <div class="marker">Hematocrit<span class="sub">% · ref 41.0–60.0</span></div>
+    <div class="points">
+      <div class="pt flag">32.0 L<span class="date">Sep 2023</span></div>
+      <div class="pt ok">53.2<span class="date">Sep 2024</span></div>
+      <div class="pt ok">53.2<span class="date">Sep 2025</span></div>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 2.6 · Laboratory Values</span></div>
+</section>
+
+<!-- ============================================================
+     12 · SECTION DIVIDER — Part 5
+     ============================================================ -->
+<section data-screen-label="12 Part 5 Divider" class="slide-divider">
+  <div class="slide-mark"><span class="acc">PART · 05</span></div>
+  <div class="part-num">Part 05</div>
+  <h1 class="part-title">The body,<br>system by system.</h1>
+  <p class="part-tagline">For each system, three questions: What is known. What is not known. What would change the picture.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>Eight systems · §5.1–§5.8</span></div>
+</section>
+
+<!-- ============================================================
+     13 · CARDIAC
+     ============================================================ -->
+<section data-screen-label="13 Cardiac">
+  <div class="slide-mark"><span class="acc">13</span> · System 01 / 08</div>
+  <div class="eyebrow">§ 5.1 · Cardiac</div>
+  <h2 class="slide-h">Cardiac.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>300 mg/day furosemide, 3+3 divided. Presumptive cardiac diagnosis rests on empirical response.</p>
+      <p>May 14, 2025: 24–36 h respiratory event — most acute documented episode.</p>
+      <p><span class="b">No echo has ever been performed.</span> Lasix not safe to discontinue.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>The cardiac anatomy — DCM, MMVD, or other?</p>
+      <p>NT-proBNP, troponin, whole-blood taurine — not measured.</p>
+      <p>Fractional shortening — unknown.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p>Echocardiogram with fractional shortening, LA size, mitral assessment.</p>
+      <p>NT-proBNP to characterize strain without echo.</p>
+      <p>Resting sleeping respiratory rate as the daily home metric.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.1 · Cardiac</span></div>
+</section>
+
+<!-- ============================================================
+     14 · RENAL
+     ============================================================ -->
+<section data-screen-label="14 Renal">
+  <div class="slide-mark"><span class="acc">14</span> · System 02 / 08</div>
+  <div class="eyebrow">§ 5.2 · Renal</div>
+  <h2 class="slide-h">Renal.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>IRIS Stage 2 CKD. Creatinine trend 1.0 → 1.2 → 1.8 over twelve months.</p>
+      <p>Phosphorus 5.1 — above IRIS &lt;4.6 target.</p>
+      <p>Sep 2025 sample carried hemolysis 2+ &amp; lipemia 1+ (artifact candidates).</p>
+      <p>Both carprofen and furosemide stress the kidneys; the team has named the trade-off.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Current urinalysis (USG, UPC ratio).</p>
+      <p>Current GFR or kidney imaging.</p>
+      <p>Current dietary phosphorus intake — manufacturer analysis not obtained.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p><span class="b">UPC ratio + urinalysis</span> — highest-yield next step, explicitly named by IDEXX.</p>
+      <p>Current Chem17 to establish 2026 trend.</p>
+      <p>Phosphorus calculation from current food label.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.2 · Renal</span></div>
+</section>
+
+<!-- ============================================================
+     15 · HEPATIC
+     ============================================================ -->
+<section data-screen-label="15 Hepatic">
+  <div class="slide-mark"><span class="acc">15</span> · System 03 / 08</div>
+  <div class="eyebrow">§ 5.3 · Hepatic</div>
+  <h2 class="slide-h">Hepatic.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>ALT trend 46 → 121 → 128 U/L — within or just above reference.</p>
+      <p>One bilirubin spike (1.4 mg/dL · Mar 2025) — resolved to 0.1 by Sep 2025.</p>
+      <p>Dr. G framed the spike as "early changes to gallbladder, potentially liver."</p>
+      <p>ALP and GGT have remained in range.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Whether ALT creep is carprofen-driven, multi-medication burden, or chance.</p>
+      <p>Bile-acid panel — not performed.</p>
+      <p>Abdominal ultrasound — deferred (May 2025) in favor of QoL focus.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p>Bile-acid panel to distinguish hepatocellular vs. cholestatic patterns.</p>
+      <p>Repeat ALT at next bloodwork.</p>
+      <p>Ultrasound if/when QoL framing shifts.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.3 · Hepatic</span></div>
+</section>
+
+<!-- ============================================================
+     16 · MUSCULOSKELETAL & PAIN
+     ============================================================ -->
+<section data-screen-label="16 MSK & Pain">
+  <div class="slide-mark"><span class="acc">16</span> · System 04 / 08</div>
+  <div class="eyebrow">§ 5.4 · Musculoskeletal &amp; Pain</div>
+  <h2 class="slide-h">Musculoskeletal &amp; pain.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>Multi-modal protocol: carprofen 3 tab/day, amantadine 100 mg/day, Librela 20 mg SC monthly.</p>
+      <p>Librela response documented — "working well" (Mar 2026 visit).</p>
+      <p>No lameness appreciated on recent in-clinic exams.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Specific joint structure — no hindlimb X-rays on record.</p>
+      <p>Whether pain is osteoarthritic, neurogenic, soft-tissue, or combined.</p>
+      <p>Rehab-vet input — hydrotherapy / manual therapy not engaged.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p><span class="b">Reconcile the right-rear vs. left-rear discrepancy</span> at the next visit.</p>
+      <p>Hindlimb radiographs to characterize joint structure.</p>
+      <p>Rehab-vet plan as a non-pharmacologic lever.</p>
+    </div>
+  </div>
+  <p class="small mt-2"><span class="tag conflict">data conflict — unresolved</span> Owner reports right-rear as primary limiter (May 2026); May 2025 summary records right rear; March 2026 summary records left back leg. This document uses owner observation pending reconciliation.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.4 · Musculoskeletal</span></div>
+</section>
+
+<!-- ============================================================
+     17 · NEUROLOGIC
+     ============================================================ -->
+<section data-screen-label="17 Neurologic">
+  <div class="slide-mark"><span class="acc">17</span> · System 05 / 08</div>
+  <div class="eyebrow">§ 5.5 · Neurologic</div>
+  <h2 class="slide-h">Neurologic.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>No formal neurologic diagnosis on record.</p>
+      <p>March 9, 2026 exam: "normal neurological exam."</p>
+      <p>No documented seizures, ataxia, vestibular signs, or focal deficits.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Whether hindlimb signs have a neurogenic component (lumbosacral, IVDD, degenerative myelopathy).</p>
+      <p>Detailed neurologic exam beyond the routine annual.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p>If hindlimb function worsens — focused neurologic exam at the next visit.</p>
+      <p>Proprioceptive signs (knuckling, toenail drag, crossing limbs) can distinguish orthopedic from neurogenic — tracked in § 7.1.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.5 · Neurologic</span></div>
+</section>
+
+<!-- ============================================================
+     18 · DERMATOLOGIC
+     ============================================================ -->
+<section data-screen-label="18 Dermatologic">
+  <div class="slide-mark"><span class="acc">18</span> · System 06 / 08</div>
+  <div class="eyebrow">§ 5.6 · Dermatologic</div>
+  <h2 class="slide-h">Dermatologic.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>History of skin allergies in young adulthood (acute prednisone management).</p>
+      <p>Long-standing yeast considerations drove the 2024 Wild Biome consultation.</p>
+      <p>Monthly Cytopoint (80–90 mg SC) managing pruritus successfully.</p>
+      <p>Current lesions: 2 FNA-confirmed lipomas; resolved ear-base hematoma; 2 mm cheek mass under monitoring.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Whether the right lateral cheek mass is a benign skin tag or low-grade mast cell tumor — without aspirate.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p>FNA of the cheek mass if it changes (per the team's recommendation).</p>
+      <p>Continued documentation of new masses — size, location, date.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.6 · Dermatologic</span></div>
+</section>
+
+<!-- ============================================================
+     19 · GI & NUTRITION
+     ============================================================ -->
+<section data-screen-label="19 GI & Nutrition">
+  <div class="slide-mark"><span class="acc">19</span> · System 07 / 08</div>
+  <div class="eyebrow">§ 5.7 · GI &amp; Nutrition</div>
+  <h2 class="slide-h">GI &amp; nutrition.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>GDV (bloat) is a recognized breed-level risk in Weimaraners.</p>
+      <p>Simethicone 250 mg AM as symptomatic gas management.</p>
+      <p>Household maintains GDV vigilance: smaller meals, water timing, post-meal exercise restraint.</p>
+      <p>March 2025 lipase spike (1,382 U/L · &gt;5× upper ref) — resolved to 110 by Sep 2025. No clinical signs in interval.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Full nutrient analysis of current food — phosphorus, sodium, protein per 100 kcal.</p>
+      <p>Whether the lipase elevation had a cause beyond chance (dietary fat, gallbladder, medication effect).</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p>Obtain the current food's analysis from the manufacturer.</p>
+      <p>Repeat lipase periodically with any GI signs.</p>
+      <p>The Wild Biome re-consultation will address most of the dietary unknowns.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.7 · GI &amp; Nutrition</span></div>
+</section>
+
+<!-- ============================================================
+     20 · BEHAVIORAL & COGNITIVE
+     ============================================================ -->
+<section data-screen-label="20 Behavioral">
+  <div class="slide-mark"><span class="acc">20</span> · System 08 / 08</div>
+  <div class="eyebrow">§ 5.8 · Behavioral &amp; Cognitive</div>
+  <h2 class="slide-h">Behavioral &amp; cognitive.</h2>
+  <div class="three-col">
+    <div class="known-col">
+      <h4>What is known</h4>
+      <p>Engaged with the snack-board; daily carrot-request pattern is a household-tracked QoL signal.</p>
+      <p>Continues to participate in daily rituals — AM Lasix in bread, food acceptance, sleep adjacent to owner, midnight potty walks.</p>
+      <p>No documented cognitive decline signs.</p>
+    </div>
+    <div>
+      <h4>What is not known</h4>
+      <p>Whether subclinical cognitive change is present below daily-observation threshold.</p>
+      <p>Validated screening (DISHAA, CCDR) — not formally applied.</p>
+    </div>
+    <div>
+      <h4>What would change the picture</h4>
+      <p>Periodic informal DISHAA screening: <span class="b">D</span>isorientation, <span class="b">I</span>nteractions, <span class="b">S</span>leep-wake, <span class="b">H</span>ousetraining, <span class="b">A</span>ctivity, <span class="b">A</span>nxiety.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 5.8 · Behavioral &amp; Cognitive</span></div>
+</section>
+
+<!-- ============================================================
+     21 · PART 7 DIVIDER
+     ============================================================ -->
+<section data-screen-label="21 Part 7 Divider" class="slide-divider">
+  <div class="slide-mark"><span class="acc">PART · 07</span></div>
+  <div class="part-num">Part 07</div>
+  <h1 class="part-title">Mobility,<br>stamina,<br>quality of life.</h1>
+  <p class="part-tagline">Three buckets, kept structurally distinct. Hindlimb symptoms; whole-body stamina; quality-of-life indicators.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 7 · Mobility &amp; Symptom Profile</span></div>
+</section>
+
+<!-- ============================================================
+     22 · MOBILITY SYMPTOM PROFILE
+     ============================================================ -->
+<section data-screen-label="22 Mobility Profile">
+  <div class="slide-mark"><span class="acc">22</span> · Symptom Profile</div>
+  <div class="eyebrow">Hindlimb &amp; Stamina</div>
+  <h2 class="slide-h">The lived clinical picture<br>at home.</h2>
+  <div class="cols mt-3">
+    <div>
+      <h3 class="subh">Hindlimb signs</h3>
+      <ul class="bullets">
+        <li>Right rear is the primary mobility limiter; bilateral involvement at times <span class="tag owner">owner-observed</span></li>
+        <li>Difficulty rising from rest, particularly after extended lying down</li>
+        <li>Reluctance to take stairs; managed at home with strategic placement</li>
+        <li>Stoic presentation in clinic — exam may not capture home limitation</li>
+        <li>No documented knuckling, toenail drag, or limb-crossing — no clear neurogenic signal</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="subh">Whole-body stamina</h3>
+      <ul class="bullets">
+        <li>Sustained interest in daily walk routine; pace adapted to comfort</li>
+        <li>Recovery time after activity has lengthened</li>
+        <li>Respiratory rate has been within Lasix-managed range — owner watching at rest</li>
+        <li>Maintains weight at BCS 5/9 ideal; further loss should trigger workup <span class="tag verified">verified</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 7.1–7.2 · Mobility &amp; Stamina</span></div>
+</section>
+
+<!-- ============================================================
+     23 · QUALITY OF LIFE
+     ============================================================ -->
+<section data-screen-label="23 Quality of Life">
+  <div class="slide-mark"><span class="acc">23</span> · Quality of Life</div>
+  <div class="eyebrow">§ 7.3 · QoL Indicators</div>
+  <h2 class="slide-h">The household tracks<br>seven QoL signals.</h2>
+  <div class="known">
+    <span class="eyebrow">Current state · all positive</span>
+    <p><span class="b">Appetite.</span> Engaged with both the daily food regimen and the snack-board. Requests carrots after midnight potty walks — a household-tracked ritual.</p>
+    <p><span class="b">Hydration.</span> Maintained through the warm-soup preparation method that doubles as food and medication carrier.</p>
+    <p><span class="b">Mobility.</span> Hindlimb-limited but functional; daily walks continue; in-clinic exams find no overt lameness.</p>
+    <p><span class="b">Social engagement.</span> Sleeps adjacent to the owner; participates in household rhythms; recognizes familiar people.</p>
+    <p><span class="b">Respiratory comfort.</span> Stable on current Lasix regimen; no documented decompensation since the May 2025 event.</p>
+    <p><span class="b">Pain control.</span> Multi-modal regimen producing documented benefit; Librela continues to "work well."</p>
+    <p><span class="b">Cognitive engagement.</span> No documented decline signs; continues to initiate daily rituals.</p>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 7.3 · QoL Indicators</span></div>
+</section>
+
+<!-- ============================================================
+     24 · PART 11 DIVIDER
+     ============================================================ -->
+<section data-screen-label="24 Part 11 Divider" class="slide-divider">
+  <div class="slide-mark"><span class="acc">PART · 11</span></div>
+  <div class="part-num">Part 11</div>
+  <h1 class="part-title">The asks.</h1>
+  <p class="part-tagline">Two audiences, two requests. Each has a specific clinical decision attached to it.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 11 · The Asks</span></div>
+</section>
+
+<!-- ============================================================
+     25 · WILD BIOME ASK
+     ============================================================ -->
+<section data-screen-label="25 Wild Biome Ask">
+  <div class="slide-mark"><span class="acc">25</span> · Ask 01 of 02</div>
+  <div class="eyebrow">§ 11.3 · For the Wild Biome team</div>
+  <h2 class="slide-h">Wild Biome ask.</h2>
+  <p class="body" style="max-width:54ch">Luke's diet has not been formally reviewed since the original consultation in Feb–Apr 2024. Clinical picture has changed: presumptive cardiac disease on chronic furosemide, IRIS Stage 2 CKD, phosphorus above renal-protective target, mildly elevated ALT, gradual weight loss.</p>
+  <ol class="numbered mt-3">
+    <li><span class="b">A complete food selection</span> appropriate for the current clinical picture — phosphorus, sodium, protein density, fat content.</li>
+    <li><span class="b">A supplement-stack review</span> against the current market — what stays, what changes, what's added.</li>
+    <li><span class="b">An assessment of the joint-and-mobility products</span> showing up in targeted advertising (Part 9).</li>
+    <li><span class="b">A coherent feeding plan</span> Luke can stay on for the remainder of his life.</li>
+  </ol>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 11.3 · Wild Biome</span></div>
+</section>
+
+<!-- ============================================================
+     26 · THORNWOOD ASK
+     ============================================================ -->
+<section data-screen-label="26 Thornwood Ask">
+  <div class="slide-mark"><span class="acc">26</span> · Ask 02 of 02</div>
+  <div class="eyebrow">§ 11.4 · For the Thornwood team</div>
+  <h2 class="slide-h">Thornwood ask.</h2>
+  <p class="body" style="max-width:54ch">The Compendium assembles bloodwork trajectory, current diagnoses, medication regimen, and lived clinical picture into a single reference. The ask is for a holistic view rather than item-by-item triage.</p>
+  <ol class="numbered mt-3">
+    <li><span class="b">A fresh look at the complete picture</span> — three threads, one dog, one plan.</li>
+    <li><span class="b">A medication review</span> once Wild Biome's recommendations are in hand.</li>
+    <li><span class="b">A view on diagnostic next steps</span> — UPC ratio, echo, NT-proBNP, bile-acid panel — and which would most improve the care plan.</li>
+    <li><span class="b">The team's perspective on the July 2026 Montana trip</span> at ~4,820 ft for July–August.</li>
+    <li><span class="b">An explicit end-of-life framework</span> the household can act on.</li>
+  </ol>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 11.4 · Thornwood</span></div>
+</section>
+
+<!-- ============================================================
+     27 · MONTANA TRIP
+     ============================================================ -->
+<section data-screen-label="27 Montana Trip">
+  <div class="slide-mark"><span class="acc">27</span> · Travel Plan</div>
+  <span class="chip">July – August 2026</span>
+  <h2 class="slide-h">The Montana trip<br>begins July 2026.</h2>
+  <div class="stat-row">
+    <div class="stat">
+      <div class="label">Arrival</div>
+      <div class="value">Jul 2026</div>
+      <div class="delta">duration: July through August</div>
+    </div>
+    <div class="stat">
+      <div class="label">Bozeman elevation</div>
+      <div class="value">4,820<span class="unit">ft</span></div>
+      <div class="delta flag">↑ from sea-level baseline</div>
+    </div>
+    <div class="stat">
+      <div class="label">Pre-travel work</div>
+      <div class="value">Open</div>
+      <div class="delta">echo · NT-proBNP · UPC pending team view</div>
+    </div>
+  </div>
+  <p class="body mt-3" style="max-width:54ch">Pre-travel workup is the natural moment to resolve the largest open items — cardiac characterization, current urinalysis, and a phosphorus-aware diet plan. The Bozeman provider receives the Compendium as the basis for an introductory visit; Part 13 contains topic-by-topic synthesis pages for follow-up questions.</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 13.7 · Travel &amp; Altitude</span></div>
+</section>
+
+<!-- ============================================================
+     28 · END OF LIFE FRAMEWORK
+     ============================================================ -->
+<section data-screen-label="28 End of Life">
+  <div class="slide-mark"><span class="acc">28</span> · Framework Request</div>
+  <div class="eyebrow">§ 12.3 · End-of-Life Framework</div>
+  <h2 class="slide-h">A framework the<br>household can act on.</h2>
+  <div class="cols-2-3">
+    <div>
+      <p class="pull">Three thresholds — respiratory, mobility, engagement — agreed in advance.<span class="src">§ 12.3 · The Ask</span></p>
+    </div>
+    <div>
+      <ul class="bullets">
+        <li><span class="b">Respiratory threshold.</span> A defined resting sleeping respiratory rate above which decompensation is presumed, and the call goes out.</li>
+        <li><span class="b">Mobility threshold.</span> The point at which hindlimb limitation crosses from "managed" to "diminishing daily life."</li>
+        <li><span class="b">Engagement threshold.</span> Loss of the daily rituals that the household has documented as Luke's QoL signal — the snack-board, the carrot request, the AM bread.</li>
+        <li><span class="b">Defined-in-advance.</span> The household wants to make the call from a known framework rather than improvise under pressure.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 12.3 · End-of-Life Framework</span></div>
+</section>
+
+<!-- ============================================================
+     29 · OPEN ITEMS
+     ============================================================ -->
+<section data-screen-label="29 Open Items">
+  <div class="slide-mark"><span class="acc">29</span> · Active Questions</div>
+  <div class="eyebrow">§ 15.2 · Open Items</div>
+  <h2 class="slide-h">Active questions<br>for the next visit.</h2>
+  <table class="tbl mt-2">
+    <thead><tr><th>Domain</th><th>Open question</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Renal</strong></td><td>Urinalysis with UPC ratio — IDEXX-recommended after Sep 2025 hemolysis/lipemia.</td><td><span class="tag open">open · highest yield</span></td></tr>
+      <tr><td><strong>Cardiac</strong></td><td>Echocardiogram; NT-proBNP; whole-blood taurine.</td><td><span class="tag open">open · pre-Montana?</span></td></tr>
+      <tr><td><strong>MSK</strong></td><td>Right rear vs. left rear — reconcile the documented discrepancy.</td><td><span class="tag conflict">data conflict — unresolved</span></td></tr>
+      <tr><td><strong>Hepatic</strong></td><td>Bile-acid panel; repeat ALT.</td><td><span class="tag open">open</span></td></tr>
+      <tr><td><strong>Nutrition</strong></td><td>Manufacturer nutrient analysis for current food — phosphorus, sodium.</td><td><span class="tag open">open</span></td></tr>
+      <tr><td><strong>Vaccines</strong></td><td>Lyme due since 2021 — intentionally discontinued or simply lapsed?</td><td><span class="tag open">open · clarify</span></td></tr>
+      <tr><td><strong>Pharmacology</strong></td><td>Carprofen dose reduction — discussed Sep 2025, not yet enacted.</td><td><span class="tag needs">needs confirmation</span></td></tr>
+      <tr><td><strong>Behavioral</strong></td><td>Baseline DISHAA screening for CCD.</td><td><span class="tag open">open · low-cost</span></td></tr>
+    </tbody>
+  </table>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 15.2 · Open Items</span></div>
+</section>
+
+<!-- ============================================================
+     30 · VERIFICATION TAXONOMY
+     ============================================================ -->
+<section data-screen-label="30 Verification">
+  <div class="slide-mark"><span class="acc">30</span> · Methodology</div>
+  <div class="eyebrow">Verification Taxonomy</div>
+  <h2 class="slide-h">Every clinical claim<br>carries a verification tag.</h2>
+  <div class="cols mt-2">
+    <div>
+      <table class="tbl">
+        <thead><tr><th>Tag</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag verified">verified</span></td><td>Traceable to a primary clinical source.</td></tr>
+          <tr><td><span class="tag verified">verified — consensus</span></td><td>IRIS, ACVIM, AAHA, WSAVA literature.</td></tr>
+          <tr><td><span class="tag verified">verified — regulatory</span></td><td>FDA / USDA / regulatory standard.</td></tr>
+          <tr><td><span class="tag owner">owner-observed</span></td><td>Reported by the owner — source transparency, not a downgrade.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table class="tbl">
+        <thead><tr><th>Tag</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag needs">needs confirmation</span></td><td>Plausible by signal; specific test or document named.</td></tr>
+          <tr><td><span class="tag open">open item</span></td><td>Active question for the next visit, lab, or consultation.</td></tr>
+          <tr><td><span class="tag conflict">data conflict</span></td><td>Sources disagree; resolution path stated.</td></tr>
+          <tr><td><span class="tag model">model-inferred</span></td><td>Pattern drawn across sources rather than from one. Used sparingly.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium</span><span>§ 16.2 · Methodology</span></div>
+</section>
+
+<!-- ============================================================
+     31 · CLOSING
+     ============================================================ -->
+<section data-screen-label="31 Closing" class="slide-end">
+  <div class="end-mark">❦</div>
+  <h2>One dog,<br>one plan.</h2>
+  <p>Three threads — cardiac, renal, musculoskeletal — that interact at the medication level. A current state worth assembling, a near-term trip to plan for, and a small set of decisions the team can make together.</p>
+  <p class="mt-3"><span class="eyebrow">Companion documents</span><br>Luke At A Glance · 1-pager v2.0 &nbsp;·&nbsp; Luke's Council · thought experiment v1.0</p>
+  <div class="slide-foot"><span class="doc">Luke Medical Compendium · v3.0 · May 14, 2026</span><span>End · 31 / 31</span></div>
+</section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>

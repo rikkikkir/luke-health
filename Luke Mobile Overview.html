@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Luke — Health Overview</title>
+<meta name="theme-color" content="#f5f1e9" />
+<meta name="color-scheme" content="only light" />
+<meta name="supported-color-schemes" content="light" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="luke-mobile.css" />
+<template id="__bundler_thumbnail" data-bg-color="#f5f1e9">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#f5f1e9" />
+    <g transform="translate(415 250) scale(1.7)" fill="#4a6480">
+      <path d="M14 138c8-6 18-9 28-9 6 0 11 2 14 6l6 8 4-2c2-9 6-17 13-22 6-4 13-5 21-4l5 1 3-9c2-7 8-13 16-15l9-2 6-6c4-4 9-7 15-8 7-1 14 0 20 4 4 3 7 7 8 11 1 5 0 9-2 13-3 4-7 7-12 7l-7 1 1 6c0 7-3 13-9 17l-3 2 3 6c2 5 1 11-2 16-4 6-10 9-17 9l-66 1c-9 0-18 0-26-2-7-2-13-6-18-12-3-4-5-9-5-14 0-1 0-2-1-3z" />
+    </g>
+    <text x="600" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#1a1f2b" font-style="italic">Luke</text>
+  </svg>
+</template>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <span class="wm mono">LUKE<b>·</b>V</span>
+    <span class="status mono"><span class="dot"></span>Stable geriatric</span>
+  </div>
+
+  <!-- ============ CHIP NAV ============ -->
+  <nav class="chipnav" aria-label="Sections">
+    <a href="#glance" class="on">Glance</a>
+    <a href="#dx">Diagnoses</a>
+    <a href="#weight">Weight</a>
+    <a href="#kidney">Bloodwork</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#diet">Diet</a>
+    <a href="#meds">Meds</a>
+    <a href="#team">Care team</a>
+  </nav>
+
+  <!-- ============ HERO / AT A GLANCE ============ -->
+  <header class="hero" id="glance">
+    <div class="kick mono">
+      <span>Thornwood · #4677</span>
+      <span>Ada, MI</span>
+    </div>
+
+    <div class="portrait has-photo" aria-hidden="true">
+      <img src="luke-photo.jpeg" alt="Luke, a blue Weimaraner, resting on a dog bed on a screened porch in the woods" />
+      <div class="scrim"></div>
+      <div class="cap mono"><span>Luke V.</span><span>Blue Weim.</span></div>
+      <div class="cap-b mono"><span>DOB 05.31.14</span><span>BCS 5/9</span></div>
+    </div>
+
+    <h1 class="serif">Luke<span class="von serif">VonDog</span></h1>
+    <p class="sub serif">A blue Weimaraner, twelve years old — eleven of them in Rikki's care.</p>
+
+    <div class="vitals">
+      <div class="v"><div class="num serif">79.1<small>lb</small></div><div class="lab mono">Weight · Mar ’26</div></div>
+      <div class="v"><div class="num serif">5<small>/9</small></div><div class="lab mono">Body condition</div></div>
+      <div class="v"><div class="num serif">12<small>yr</small></div><div class="lab mono">Age · b. May 31 ’14</div></div>
+      <div class="v"><div class="num serif">6<small>active</small></div><div class="lab mono">Diagnoses</div></div>
+    </div>
+
+    <p class="statusline">Stable geriatric. Down <strong>~19 lb</strong> from the May 2025 peak of 98 lb (which was partly fluid). The vet’s read: <strong>this is a good weight — keep watching it.</strong></p>
+
+    <ul class="facts">
+      <li><span class="k mono">Breed</span><span class="vv">Blue Weimaraner · neutered male</span></li>
+      <li><span class="k mono">Born</span><span class="vv">May 31, 2014 <em>· owner-confirmed</em></span></li>
+      <li><span class="k mono">Adopted</span><span class="vv">Great Lakes Weim. Rescue · ~Dec 2015 at ~18 mo</span></li>
+      <li><span class="k mono">Home</span><span class="vv">Ada, Michigan</span></li>
+      <li><span class="k mono">Vets</span><span class="vv">Thornwood Veterinary · Drs. Grusling &amp; Denney</span></li>
+      <li><span class="k mono">On file</span><span class="vv">Patient #4677 · 10 yrs <em>(since Jan 2016)</em></span></li>
+      <li><span class="k mono">Upcoming</span><span class="vv">Bozeman, MT · Jul–Aug 2026 <em>(~4,820 ft)</em></span></li>
+    </ul>
+  </header>
+
+  <!-- ============ DIAGNOSES ============ -->
+  <section id="dx">
+    <div class="sechd">
+      <span class="n mono">01</span>
+      <h2 class="serif">Active diagnoses</h2>
+      <span class="agg mono">six threads · tap to open</span>
+    </div>
+
+    <div class="dx">
+      <article class="dxcard open">
+        <div class="head">
+          <div class="lead"><div class="nm serif">Chronic kidney disease</div><div class="sys mono">Renal</div></div>
+          <span class="stage alert">IRIS 2</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="body"><div class="inner">
+          <p>First staged <strong>Sep 11, 2025</strong>. Creatinine 1.8, SDMA 13 (top of range). Phosphorus 5.1 — above the IRIS Stage 2 target of &lt;4.6, so phosphorus restriction matters.</p>
+          <div class="marker mono">No urinalysis since <b>Sep 2023</b> — open item. A urine protein:creatinine ratio is the recommended next step.</div>
+        </div></div>
+      </article>
+
+      <article class="dxcard">
+        <div class="head">
+          <div class="lead"><div class="nm serif">Cardiac disease</div><div class="sys mono">Cardiac</div></div>
+          <span class="stage watch">Presumptive</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="body"><div class="inner">
+          <p>Lasix-responsive. <strong>No echocardiogram has ever been performed</strong>, so DCM vs. MMVD vs. other is unconfirmed. Earlier food drafts called it DCM — that was an overstatement.</p>
+          <div class="marker mono">VHS <b>11.39 / 11.34</b> (ref 8.7–10.7) · on Lasix since Nov 2023</div>
+        </div></div>
+      </article>
+
+      <article class="dxcard">
+        <div class="head">
+          <div class="lead"><div class="nm serif">Hindlimb osteoarthritis</div><div class="sys mono">Orthopedic</div></div>
+          <span class="stage watch">Chronic</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="body"><div class="inner">
+          <p>Right rear primary. Librela-responsive; the carprofen escalation in 2025 was walked back after CKD was identified.</p>
+          <div class="marker mono">Librela monthly (irregular) · carprofen <b>150 mg/day</b></div>
+        </div></div>
+      </article>
+
+      <article class="dxcard">
+        <div class="head">
+          <div class="lead"><div class="nm serif">Hepatocellular changes</div><div class="sys mono">Hepatic</div></div>
+          <span class="stage watch">Mild</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="body"><div class="inner">
+          <p>ALT trending 72 → 46 → 121 → <strong>128</strong> (ref 10–125). Mild bilirubin elevation flagged Mar 2025. Edge of range, no acute concern.</p>
+          <div class="marker mono">In-clinic lipase spike <b>3,134</b> on Feb 21, 2024</div>
+        </div></div>
+      </article>
+
+      <article class="dxcard">
+        <div class="head">
+          <div class="lead"><div class="nm serif">Skin lesions — monitor</div><div class="sys mono">Cutaneous</div></div>
+          <span class="stage ok">Benign</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="body"><div class="inner">
+          <p>Lipomas, a cyst, and a new <strong>~2 mm right-cheek mass</strong>. Possibly a skin tag; some features of a mast cell tumor. Shrunk and flattened by Mar 20, 2026.</p>
+          <div class="marker mono">Aspirate <b>if it changes.</b> Last seen Mar 20, 2026.</div>
+        </div></div>
+      </article>
+
+      <article class="dxcard">
+        <div class="head">
+          <div class="lead"><div class="nm serif">Atopic skin disease</div><div class="sys mono">Atopic</div></div>
+          <span class="stage watch">Lifelong</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="body"><div class="inner">
+          <p>Chronic itch and paw-licking, managed for a decade with Apoquel, Cytopoint, Benadryl, and Zyrtec. First allergy workup was at the very first visit, Jan 2016.</p>
+          <div class="marker mono">First Apoquel <b>Aug 2017</b> · first Cytopoint <b>Sep 2018</b></div>
+        </div></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ WEIGHT ============ -->
+  <section id="weight">
+    <div class="sechd">
+      <span class="n mono">02</span>
+      <h2 class="serif">Weight over time</h2>
+      <span class="agg mono">2016 → 2026 · lb</span>
+    </div>
+
+    <div class="legend">
+      <span><i class="band" style="background:#cde0d0"></i>Ideal 78–82</span>
+      <span><i style="background:#b8472f"></i>Crisis peak</span>
+      <span><i style="background:#4e7d60"></i>Today</span>
+    </div>
+
+    <div class="chartcard">
+      <div id="weight-chart"></div>
+      <div class="tap-hint mono">Tap any point for date &amp; weight</div>
+    </div>
+    <p class="note">Most of the ~19 lb loss happened between May and September 2025 — before the food-supply gap. The whitefish stretches continued the loss but did not start it.</p>
+  </section>
+
+  <!-- ============ BLOODWORK / KIDNEY ============ -->
+  <section id="kidney">
+    <div class="sechd">
+      <span class="n mono">03</span>
+      <h2 class="serif">Kidney bloodwork</h2>
+      <span class="agg mono">last lab · Sep 11 2025</span>
+    </div>
+
+    <div class="legend">
+      <span><i class="band" style="background:#cde0d0"></i>Reference range</span>
+      <span><i style="background:#b8472f"></i>Above ref</span>
+      <span><i style="background:#8a6a3a"></i>IRIS target</span>
+    </div>
+
+    <div class="kgrid">
+      <div class="kcard">
+        <div class="ktop"><span class="knm mono">Creatinine</span><span class="kflag alert">High</span></div>
+        <div class="kval serif">1.8<small>mg/dL</small></div>
+        <div class="kref mono">ref 0.5–1.5</div>
+        <div id="k-crea"></div>
+        <div class="knote">The number that defined his CKD — 0.8 → 1.8 over two years, marking IRIS Stage 2.</div>
+      </div>
+
+      <div class="kcard">
+        <div class="ktop"><span class="knm mono">SDMA</span><span class="kflag watch">Top</span></div>
+        <div class="kval serif">13<small>µg/dL</small></div>
+        <div class="kref mono">ref 0–14</div>
+        <div id="k-sdma"></div>
+        <div class="knote">A sensitive early kidney marker. Climbed 5 → 8 → 11 → 13; now at the top of normal.</div>
+      </div>
+
+      <div class="kcard">
+        <div class="ktop"><span class="knm mono">BUN</span><span class="kflag alert">High</span></div>
+        <div class="kval serif">35<small>mg/dL</small></div>
+        <div class="kref mono">ref 9–31</div>
+        <div id="k-bun"></div>
+        <div class="knote">Up with kidney disease, but also nudged by his high-protein cooked diet.</div>
+      </div>
+
+      <div class="kcard">
+        <div class="ktop"><span class="knm mono">Phosphorus</span><span class="kflag watch">&gt;4.6</span></div>
+        <div class="kval serif">5.1<small>mg/dL</small></div>
+        <div class="kref mono">ref 2.5–6.1 · IRIS &lt;4.6</div>
+        <div id="k-phos"></div>
+        <div class="knote">“In range” on the lab sheet, but above the IRIS Stage 2 target of 4.6 (dashed line).</div>
+      </div>
+    </div>
+    <p class="note">Read together, these four markers are the picture behind the IRIS Stage 2 diagnosis. A urinalysis (last done Sep 2023) is the recommended next step.</p>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline">
+    <div class="sechd">
+      <span class="n mono">04</span>
+      <h2 class="serif">A life in care</h2>
+      <span class="agg mono"><span class="tag H">H</span>health <span class="tag F">F</span>food</span>
+    </div>
+
+    <div class="tl">
+      <div class="yr">
+        <div class="yrhd"><span class="y serif">2014</span><span class="ys mono">Born &amp; adopted</span></div>
+        <div class="ev"><span class="when mono">May 31</span><span class="txt"><span class="tag HF">HF</span><strong>Luke is born.</strong></span></div>
+        <div class="ev"><span class="when mono">~Dec ’15</span><span class="txt"><span class="tag F">F</span><strong>Adopted</strong> from Great Lakes Weimaraner Rescue at ~18 months. The first ~1.5 years’ diet is unrecoverable.</span></div>
+      </div>
+
+      <div class="yr major">
+        <div class="yrhd"><span class="y serif">2016</span><span class="ys mono">Allergy onset</span></div>
+        <div class="ev"><span class="when mono">Jan 20</span><span class="txt"><span class="tag HF">HF</span><strong>First Thornwood visit.</strong> Skin/allergy workup begins — raw, self-traumatized feet.</span></div>
+        <div class="ev key"><span class="when mono">Nov</span><span class="txt"><span class="tag HF">HF</span><strong>Prednisone trial — the switch flips.</strong> After this course Luke turns from a casual eater into being <strong>intensely food-motivated</strong> — the origin of the counter-surfing.</span></div>
+      </div>
+
+      <div class="yr">
+        <div class="yrhd"><span class="y serif">2017–19</span><span class="ys mono">Apoquel · dental · quiet</span></div>
+        <div class="ev"><span class="when mono">Aug ’17</span><span class="txt"><span class="tag H">H</span>First <strong>Apoquel</strong> for dermatitis; an acute vomiting episode (pancreatitis / acorns on the differential).</span></div>
+        <div class="ev"><span class="when mono">’18</span><span class="txt"><span class="tag H">H</span>First <strong>Cytopoint</strong> (Sep) · first dental cleaning, minimal disease.</span></div>
+      </div>
+
+      <div class="yr">
+        <div class="yrhd"><span class="y serif">2020</span><span class="ys mono">Sam · home-cooking turn</span></div>
+        <div class="ev"><span class="when mono">~2020</span><span class="txt"><span class="tag HF">HF</span><strong>Sam</strong>, a second Weimaraner, joins the household.</span></div>
+        <div class="ev"><span class="when mono">~May</span><span class="txt"><span class="tag F">F</span><strong>Diet Era 2:</strong> intuitive home-cooking begins — quinoa, eggs, yogurt, pork, turkey. <em class="flagword">Iams kibble recurs</em> across the period.</span></div>
+        <div class="ev"><span class="when mono">Aug</span><span class="txt"><span class="tag H">H</span>Pet-sitter trauma visit: eye hemorrhage, ear wounds, an aural hematoma.</span></div>
+      </div>
+
+      <div class="yr major">
+        <div class="yrhd"><span class="y serif">2023</span><span class="ys mono">The cardiac year · Sam</span></div>
+        <div class="ev key"><span class="when mono">Feb 8</span><span class="txt"><span class="tag HF">HF</span><strong>Sam dies of GDV (bloat).</strong> The anchor event behind the diet rethink and the GDV vigilance that follows.</span></div>
+        <div class="ev key"><span class="when mono">Oct 30</span><span class="txt"><span class="tag H">H</span><strong>First cardiac signal.</strong> Chest radiographs show an enlarged heart, VHS 11.39 (ref 8.7–10.7).</span></div>
+        <div class="ev"><span class="when mono">Nov 3</span><span class="txt"><span class="tag H">H</span><strong>Furosemide (Lasix) first prescribed</strong> — strong response.</span></div>
+      </div>
+
+      <div class="yr">
+        <div class="yrhd"><span class="y serif">2024</span><span class="ys mono">Wild Biome · Steve’s · Librela</span></div>
+        <div class="ev"><span class="when mono">Mar 11</span><span class="txt"><span class="tag F">F</span><strong>Wild Biome consult</strong> (email, Amanda Jessup CPN) → <strong>Diet Era 3:</strong> Steve’s Real Food Pork.</span></div>
+        <div class="ev"><span class="when mono">Mar</span><span class="txt"><span class="tag F">F</span>Pill delivery moves from bread to <strong>goat cheese</strong> (still the vehicle today).</span></div>
+        <div class="ev"><span class="when mono">Mar 14</span><span class="txt"><span class="tag H">H</span>First <strong>Librela</strong> injection for OA pain.</span></div>
+      </div>
+
+      <div class="yr major">
+        <div class="yrhd"><span class="y serif">2025</span><span class="ys mono">Kidney disease · the peak</span></div>
+        <div class="ev key"><span class="when mono">May 14</span><span class="txt"><span class="tag H">H</span><strong>Acute respiratory &amp; pain crisis.</strong> Weight peaks at <strong>98 lb</strong> (partly fluid). Amantadine added; a quality-of-life conversation.</span></div>
+        <div class="ev key"><span class="when mono">Sep 11</span><span class="txt"><span class="tag H">H</span><strong>CKD identified — IRIS Stage 2.</strong> Creatinine 1.8. <em class="flagword">No urine obtained.</em></span></div>
+        <div class="ev"><span class="when mono">~Nov</span><span class="txt"><span class="tag F">F</span><strong>Diet Era 4 (“food chaos”):</strong> Steve’s stops shipping; an unstable rotation begins.</span></div>
+      </div>
+
+      <div class="yr">
+        <div class="yrhd"><span class="y serif">2026</span><span class="ys mono">Stable geriatric · now</span></div>
+        <div class="ev key"><span class="when mono">Mar 4/9</span><span class="txt"><span class="tag H">H</span><strong>Annual physical — “stable geriatric.”</strong> 79.1 lb, BCS 5/9. New ~2 mm cheek mass (<em class="flagword">monitor</em>).</span></div>
+        <div class="ev"><span class="when mono">Jul–Aug</span><span class="txt"><span class="tag HF">HF</span>Planned travel to Bozeman, MT (~4,820 ft) — <em class="flagword">no altitude protocol on file yet.</em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIET ERAS ============ -->
+  <section id="diet">
+    <div class="sechd">
+      <span class="n mono">05</span>
+      <h2 class="serif">Five diet eras</h2>
+      <span class="agg mono">birth → today</span>
+    </div>
+
+    <div class="eras">
+      <div class="era e0">
+        <div class="ehd"><span class="enum mono">Era 0 · Unknown</span><span class="edate mono">birth – Dec 2015</span></div>
+        <div class="enm serif">Pre-adoption</div>
+        <div class="edesc">Diet for the first ~1.5 years is unknown and unrecoverable.</div>
+      </div>
+      <div class="era e1">
+        <div class="ehd"><span class="enum mono">Era 1 · Kibble</span><span class="edate mono">2016 – May 2020</span></div>
+        <div class="enm serif">Kirkland · Nature’s Domain</div>
+        <div class="edesc">Salmon early on, then Turkey &amp; Sweet Potato. Grain-free, legume/potato-heavy, free-fed.</div>
+      </div>
+      <div class="era e2">
+        <div class="ehd"><span class="enum mono">Era 2 · Home-cooking</span><span class="edate mono">May 2020 – Mar 2024</span></div>
+        <div class="enm serif">Intuitive home-cooking + Iams</div>
+        <div class="edesc">Quinoa, eggs, yogurt, pork, turkey. Iams kibble recurs — gassy on it. Memory and record disagree here.</div>
+      </div>
+      <div class="era e3">
+        <div class="ehd"><span class="enum mono">Era 3 · Steve’s Real Food</span><span class="edate mono">Mar 2024 – ~Dec 2025</span></div>
+        <div class="enm serif">Steve’s Pork · the sous-vide soup</div>
+        <div class="edesc">The most stable era. An overnight warm-soup ritual that was hydration system, palatability tool, routine, and medication anchor in one.</div>
+      </div>
+      <div class="era e4">
+        <div class="ehd"><span class="enum mono">Era 4 · Supply gap<span class="enow">now</span></span><span class="edate mono">~Dec 2025 – present</span></div>
+        <div class="enm serif">“Food chaos”</div>
+        <div class="edesc">Steve’s stops shipping new product; an unstable rotation of whitefish, beef, lamb/emu and pork nuggets, with refusals and gaps. A balanced 20 lb pork box is on order.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEDICATIONS ============ -->
+  <section id="meds">
+    <div class="sechd">
+      <span class="n mono">06</span>
+      <h2 class="serif">Current medications</h2>
+      <span class="agg mono">reconciled · May 2026</span>
+    </div>
+
+    <div class="medgroup">
+      <div class="gl mono">Daily — chronic</div>
+
+      <div class="med critical">
+        <div><div class="mn serif">Lasix</div><div class="mg mono">furosemide · loop diuretic</div></div>
+        <div class="mdose mono">300 mg/day<br />q12h</div>
+        <div class="mrole">Presumptive cardiac disease. ~8.4 mg/kg/day — at or above the ACVIM Stage-D threshold.</div>
+        <div class="pin mono">Do not stop — risk of an acute respiratory event</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Rimadyl</div><div class="mg mono">carprofen · NSAID</div></div>
+        <div class="mdose mono">150 mg/day</div>
+        <div class="mrole">Osteoarthritis pain. Escalated to ~225 mg in 2025, walked back after CKD was found. Do not re-escalate without nephrology input.</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Amantadine</div><div class="mg mono">NMDA antagonist</div></div>
+        <div class="mdose mono">100 mg/day</div>
+        <div class="mrole">Adjunct pain control, added during the May 2025 crisis.</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Simethicone</div><div class="mg mono">Gas-X</div></div>
+        <div class="mdose mono">250 mg AM</div>
+        <div class="mrole">A standing daily dose for GDV vigilance — not as-needed (owner-confirmed). Sam died of bloat.</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Joint support</div><div class="mg mono">Wuffes + Cosequin DS</div></div>
+        <div class="mdose mono">daily</div>
+        <div class="mrole">Glucosamine ~3,050 mg · chondroitin ~1,050 mg · MSM ~1,150 mg · HA 21 mg.</div>
+      </div>
+    </div>
+
+    <div class="medgroup">
+      <div class="gl mono">Periodic — by injection</div>
+
+      <div class="med">
+        <div><div class="mn serif">Librela</div><div class="mg mono">bedinvetmab · anti-NGF mAb</div></div>
+        <div class="mdose mono">20 mg / mo</div>
+        <div class="mrole">Osteoarthritis pain. Intended monthly; administered irregularly. “Doing better since.”</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Cytopoint</div><div class="mg mono">lokivetmab</div></div>
+        <div class="mdose mono">80 mg / ~2 mo</div>
+        <div class="mrole">Atopic itch control. Intended ~every two months; administered irregularly.</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Simparica Trio</div><div class="mg mono">parasite prevention</div></div>
+        <div class="mdose mono">monthly</div>
+        <div class="mrole">Heartworm / flea / tick. (Sentinel was used in earlier years.)</div>
+      </div>
+    </div>
+
+    <div class="medgroup">
+      <div class="gl mono">As needed · gaps</div>
+
+      <div class="med">
+        <div><div class="mn serif">Apoquel · Zyrtec · Benadryl</div><div class="mg mono">antihistamine / immunomodulator</div></div>
+        <div class="mdose mono">PRN</div>
+        <div class="mrole">For allergy flares.</div>
+      </div>
+
+      <div class="med">
+        <div><div class="mn serif">Omega-3 (EPA+DHA)</div><div class="mg mono">fish oil</div></div>
+        <div class="mdose mono">~132 mg/day</div>
+        <div class="mrole">Only ~6% of the ~2,300 mg cardiac-indicated dose — a clear opportunity if cardiac status is confirmed.</div>
+      </div>
+    </div>
+
+    <p class="note">All pills are given wrapped in goat cheese (owner-confirmed). Luke is a documented counter-surfer — secure all NSAIDs and trash.</p>
+  </section>
+
+  <!-- ============ CARE TEAM ============ -->
+  <section id="team">
+    <div class="sechd">
+      <span class="n mono">07</span>
+      <h2 class="serif">Care team</h2>
+      <span class="agg mono">primary · ER · nutrition</span>
+    </div>
+
+    <div class="team">
+      <div class="tcard">
+        <div class="tt"><span class="role">Primary</span><span class="tnm serif">Thornwood Veterinary Clinic &amp; Kennel</span></div>
+        <p>Both <strong>Dr. K. Grusling</strong> and <strong>Dr. K. Denney</strong> have seen Luke across the years.</p>
+        <div class="line mono">Patient #4677 · on file since Jan 20, 2016</div>
+      </div>
+
+      <div class="tcard">
+        <div class="tt"><span class="role em">Emergency</span><span class="tnm serif">Animal Emergency Clinic — Grand Rapids</span></div>
+        <p>The emergency line for crises and after-hours. <strong>Underlying charts are missing</strong> for three visits (Aug 2021, Feb 2022, Dec 2025) — worth requesting.</p>
+        <div class="line mono">5 documented emergencies · 4 at AEC</div>
+      </div>
+
+      <div class="tcard">
+        <div class="tt"><span class="role">Nutrition</span><span class="tnm serif">Wild Biome — nutritional consult</span></div>
+        <p>Conducted entirely by email in Mar 2024 by <strong>Amanda Jessup, CPN</strong>. Off kibble; avoid chicken; “cooling/neutral” proteins; raw, led by Steve’s Real Food.</p>
+        <div class="line mono">Consult Mar 11–13, 2024</div>
+      </div>
+
+      <div class="tcard">
+        <div class="tt"><span class="role op">Open item</span><span class="tnm serif">Holistic veterinarian</span></div>
+        <p>Mentioned at the Mar 2023 annual exam (“back from a holistic veterinarian”). <strong>Name, dates, and any guidance are not on file.</strong></p>
+        <div class="line mono">Action: ask for name, dates, recommendations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="fwm serif">Luke &amp; the Record</div>
+    <p>Compiled May 21, 2026 · merged from the Thornwood veterinary record, the food history, and owner answers.</p>
+    <p>Labs: IDEXX in-clinic (Catalyst) &amp; IDEXX Reference Lab. Reference intervals differ slightly by lab.</p>
+    <p class="priv">Home address, phone, and payment data deliberately omitted so this can be shared.</p>
+  </footer>
+
+</div>
+
+<script src="luke-mobile.js"></script>
+</body>
+</html>

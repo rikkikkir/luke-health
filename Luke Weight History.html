@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke — Complete Weight History</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e6; --paper-2:#efe9da; --paper-card:#ffffff; --paper-card-2:#f0eadb;
+  --ink:#1a1916; --ink-2:#353029; --ink-mute:#6b6457;
+  --rule:#d8cfba; --rule-soft:#e7dec9;
+  --accent:#2a4a52; --accent-soft:#6e8e92; --accent-deep:#1d343a;
+  --burgundy:#6b2a2a; --ochre:#8a6a1e; --moss:#4a5d2b;
+}
+*{box-sizing:border-box;}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:#13211f; color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif;
+  font-feature-settings:"kern","onum";
+  line-height:1.5;
+}
+.sheet{
+  max-width:1120px; margin:0 auto; background:var(--paper);
+  min-height:100vh;
+  padding:clamp(28px,5vw,68px) clamp(20px,5vw,72px) 90px;
+  box-shadow:0 0 80px rgba(0,0,0,.5);
+}
+.mono{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+.eyebrow{
+  font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--accent); font-weight:500;
+}
+h1{
+  font-family:"Newsreader",serif; font-weight:500; line-height:1.04;
+  font-size:clamp(38px,6.5vw,68px); margin:.28em 0 .1em; letter-spacing:-.01em;
+  color:var(--ink);
+}
+h1 em{ font-style:italic; color:var(--accent); }
+.lede{
+  font-size:clamp(17px,2.1vw,21px); color:var(--ink-2); max-width:62ch;
+  margin:.4em 0 0; text-wrap:pretty;
+}
+.rule{ height:1px; background:var(--rule); border:0; margin:38px 0; }
+
+/* ---- summary stats ---- */
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  margin-top:40px;
+}
+.stat{ background:var(--paper-card); padding:20px 22px; }
+.stat .k{ font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-mute); }
+.stat .v{ font-family:"Newsreader",serif; font-size:clamp(28px,3.6vw,40px); font-weight:500; color:var(--ink); margin-top:6px; line-height:1; }
+.stat .v small{ font-size:.42em; color:var(--ink-mute); font-family:"JetBrains Mono",monospace; letter-spacing:.04em; }
+.stat .sub{ font-size:13px; color:var(--ink-mute); margin-top:6px; }
+
+/* ---- section heading ---- */
+.sec-head{ display:flex; align-items:baseline; gap:14px; margin:64px 0 6px; }
+.sec-head h2{ font-family:"Newsreader",serif; font-weight:500; font-size:clamp(24px,3.2vw,32px); margin:0; color:var(--ink); }
+.sec-head .num{ font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--accent); letter-spacing:.12em; }
+.sec-note{ font-size:15px; color:var(--ink-mute); margin:4px 0 0; max-width:64ch; }
+
+/* ---- chart ---- */
+.chart-wrap{ margin-top:26px; background:var(--paper-card); border:1px solid var(--rule); padding:20px clamp(8px,2vw,24px) 14px; }
+.chart-wrap svg{ display:block; width:100%; height:auto; }
+.legend{ display:flex; flex-wrap:wrap; gap:18px 26px; margin-top:8px; padding:0 14px 4px; font-size:13px; color:var(--ink-mute); }
+.legend span{ display:inline-flex; align-items:center; gap:8px; }
+.legend i{ width:22px; height:0; border-top:2px solid var(--accent); display:inline-block; }
+.legend i.dot{ width:9px; height:9px; border-radius:50%; border:0; background:var(--accent); }
+.legend i.flag{ width:9px; height:9px; border-radius:50%; border:0; background:var(--burgundy); }
+
+/* ---- table ---- */
+table{ width:100%; border-collapse:collapse; margin-top:22px; font-size:15.5px; }
+caption{ text-align:left; font-size:13px; color:var(--ink-mute); margin-bottom:10px; }
+thead th{
+  font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--ink-mute); font-weight:500;
+  text-align:left; padding:0 14px 10px; border-bottom:1.5px solid var(--ink-2);
+}
+thead th.num, tbody td.num{ text-align:right; }
+tbody td{ padding:11px 14px; border-bottom:1px solid var(--rule-soft); vertical-align:top; color:var(--ink-2); }
+tbody tr:hover{ background:var(--paper-card-2); }
+td.date{ font-family:"JetBrains Mono",monospace; font-size:14px; color:var(--ink); white-space:nowrap; }
+td.wt{ font-family:"JetBrains Mono",monospace; font-weight:600; color:var(--ink); font-size:16px; }
+td.by{ font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink-mute); }
+td.ctx{ color:var(--ink-mute); font-size:14.5px; }
+.tag{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:3px; margin-left:6px; vertical-align:1px; }
+.tag.peak{ background:#ecd6d0; color:var(--burgundy); }
+.tag.flag{ background:#f3e5c2; color:var(--ochre); }
+.tag.dx{ background:#d8e3ea; color:var(--accent-deep); }
+.tag.now{ background:#e3ead8; color:var(--moss); }
+tr.gap td{ background:var(--paper-2); }
+tr.gap td .y{ font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.1em; color:var(--ink-mute); text-transform:uppercase; }
+
+.foot{ margin-top:54px; padding-top:20px; border-top:1px solid var(--rule); font-size:13.5px; color:var(--ink-mute); max-width:74ch; }
+.foot strong{ color:var(--ink-2); font-weight:600; }
+a{ color:var(--accent); }
+
+@media (max-width:620px){
+  td.ctx{ display:none; }
+  thead th.ctx{ display:none; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <p class="eyebrow">Luke VonDog · Thornwood Veterinary Clinic · weight log</p>
+  <h1>Every recorded weight,<br><em>2016 – 2026</em></h1>
+  <p class="lede">A complete extraction of every weight measurement found across Luke's veterinary records and visit summaries — thirty-eight numbered weighings over ten years, plus one visit where weight was not recorded. Values are pulled verbatim from the clinic's visit logs and exam notes.</p>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><div class="k">Measurements</div><div class="v">38</div><div class="sub">across 39 visits, 2016–2026</div></div>
+    <div class="stat"><div class="k">Most recent</div><div class="v">79.1<small> lb</small></div><div class="sub">Mar 4 2026 · BCS 5/9, ideal</div></div>
+    <div class="stat"><div class="k">Highest</div><div class="v">98.0<small> lb</small></div><div class="sub">May 14 2025 · partly fluid</div></div>
+    <div class="stat"><div class="k">Lowest recorded</div><div class="v">58.0<small> lb</small></div><div class="sub">May 25 2016 · likely an error</div></div>
+    <div class="stat"><div class="k">Typical adult range</div><div class="v">73–90<small> lb</small></div><div class="sub">excluding the two outliers</div></div>
+  </section>
+
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>The curve</h2>
+  </div>
+  <p class="sec-note">Weight over time. The long rise into 2023–2024, the May 2025 peak (when the abdomen was distended — part of that figure was fluid, not lean mass), and the steady ~20 lb loss down to a stable 79.1 lb are all visible. Two readings sit outside the believable band and are marked.</p>
+
+  <div class="chart-wrap">
+    <svg id="chart" viewBox="0 0 1040 480" role="img" aria-label="Line chart of Luke's weight from 2016 to 2026"></svg>
+    <div class="legend">
+      <span><i class="dot"></i> Recorded weight</span>
+      <span><i></i> Trend across visits</span>
+      <span><i class="flag"></i> Flagged reading (peak / probable error)</span>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>Every measurement</h2>
+  </div>
+  <p class="sec-note">Chronological. "Recorded by" is the clinic staff initials on the visit log. Weights are taken from the clinic's weight field; exam-note and visit-summary figures agree with these throughout.</p>
+
+  <table>
+    <caption>Source: Thornwood Veterinary Clinic &amp; Kennel records (Luke_Delaine_FULL transcript). Sentence-case context is summarised from each visit's reason-for-visit.</caption>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th class="num">Weight</th>
+        <th>By</th>
+        <th class="ctx">Visit context</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <p class="foot">
+    <strong>Notes on the data.</strong>
+    The <strong>58.0 lb on May 25 2016</strong> (logged by an unnamed staff code) sits ~15 lb below the readings immediately before and after it (68.5 lb in April, 73.4 lb in June) and is almost certainly a recording error.
+    The <strong>98.0 lb on May 14 2025</strong> was taken at an acute respiratory and pain crisis when Luke's abdomen was distended — the vet's note treats part of that weight as fluid, not true mass.
+    The <strong>Jan 20 2016</strong> new-patient skin check (one month after adoption) has a blank weight field — no number was recorded.
+    From the May 2025 peak, Luke lost about 20 lb on the Steve's pork diet; at the March 2026 annual the vet called 79.1 lb &ldquo;a great weight for him&rdquo; and asked to keep watching it.
+  </p>
+</main>
+
+<script>
+// ── Data: every weight measurement, chronological ───────────────────────────
+// date = ISO, w = pounds (null = not recorded), by = staff, ctx = reason, flag = special
+const DATA = [
+  {d:"2016-01-20", w:null, by:"—",  ctx:"New-patient skin check, ~1 month after adoption from rescue", year:"2016"},
+  {d:"2016-04-22", w:68.5, by:"JK", ctx:"Exam — recurring foot/skin irritation"},
+  {d:"2016-05-25", w:58.0, by:"4",  ctx:"Visit log", flag:"err"},
+  {d:"2016-06-24", w:73.4, by:"JK", ctx:"Broke a nail; skin recheck"},
+  {d:"2016-09-01", w:77.2, by:"JK", ctx:"Licking feet raw, 10–14 days"},
+  {d:"2016-11-15", w:75.8, by:"JK", ctx:"Foot rash never fully cleared; prednisone trial era"},
+
+  {d:"2017-01-26", w:82.6, by:"JK", ctx:"Wellness — no questions or concerns", year:"2017"},
+  {d:"2017-08-04", w:78.9, by:"KG", ctx:"Evaluate feet — chewing & licking again"},
+  {d:"2017-08-29", w:77.8, by:"JK", ctx:"Vomiting since AM, lethargic"},
+
+  {d:"2018-01-16", w:78.5, by:"JK", ctx:"Recently ripped toenail; otherwise well", year:"2018"},
+  {d:"2018-05-15", w:72.5, by:"JK", ctx:"LDV booster"},
+  {d:"2018-05-22", w:72.5, by:"JK", ctx:"Recheck — swollen lymph nodes"},
+  {d:"2018-06-22", w:73.0, by:"KG", ctx:"Lymph nodes appear normal"},
+  {d:"2018-09-10", w:73.0, by:"JK", ctx:"Annual — severe paw licking & chewing"},
+  {d:"2018-11-16", w:75.0, by:"KG", ctx:"Apoquel refill / skin"},
+
+  {d:"2019-01-08", w:77.1, by:"JK", ctx:"Chronic digger — nails breaking", year:"2019"},
+
+  {d:"2020-02-05", w:79.4, by:"KG", ctx:"Cefpodoxime — skin/infection", year:"2020"},
+  {d:"2020-07-16", w:82.0, by:"KG", ctx:"Small bump on right rear leg, 6–8 months"},
+  {d:"2020-08-17", w:80.0, by:"HC", ctx:"Seen after pet-sitter period"},
+  {d:"2020-10-21", w:85.0, by:"KG", ctx:"Pre-surgical / mass removal"},
+
+  {d:"2022-04-11", w:73.3, by:"KG", ctx:"Growth by right ear, present since June 2021", year:"2022"},
+  {d:"2022-04-19", w:76.0, by:"KG", ctx:"Minor procedure — growth removal under sedation"},
+
+  {d:"2023-03-20", w:79.5, by:"MA", ctx:"Physical + vaccines; also seeing a holistic vet", year:"2023"},
+  {d:"2023-04-03", w:84.0, by:"MA", ctx:"Influenza vaccine"},
+  {d:"2023-05-23", w:80.4, by:"MA", ctx:"Cytopoint, nail trim, anal glands, growth checks"},
+  {d:"2023-08-23", w:86.3, by:"KD", ctx:"Cytopoint"},
+  {d:"2023-09-06", w:88.5, by:"MA", ctx:"Itching continued after Cytopoint"},
+  {d:"2023-10-30", w:87.0, by:"MA", ctx:"Masses noticed growing; bloodwork"},
+  {d:"2023-12-18", w:83.0, by:"KG", ctx:"Recheck coughing; pain-management options"},
+
+  {d:"2024-01-08", w:88.6, by:"JB", ctx:"Right-ear hematoma", year:"2024"},
+  {d:"2024-02-21", w:90.1, by:"SLP",ctx:"Visit log"},
+  {d:"2024-03-14", w:87.5, by:"KG", ctx:"Heart & lungs check; alternative pain management"},
+  {d:"2024-05-07", w:87.5, by:"KG", ctx:"Broken canine tooth, ear hematoma, dermal mass"},
+  {d:"2024-12-02", w:89.3, by:"KG", ctx:"Right rear-limb pain; Lasix increased to 200 mg/day"},
+
+  {d:"2025-05-14", w:98.0, by:"KD", ctx:"Acute respiratory & pain crisis — abdomen distended", flag:"peak", year:"2025"},
+  {d:"2025-06-25", w:90.0, by:"JB", ctx:"Amantadine refill / pain follow-up"},
+  {d:"2025-08-01", w:89.0, by:"KD", ctx:"New bumps on ear, groin, armpits checked"},
+  {d:"2025-09-11", w:87.4, by:"GV", ctx:"Senior bloodwork — CKD / IRIS Stage 2 first identified", flag:"dx"},
+
+  {d:"2026-03-04", w:79.1, by:"GV", ctx:"Annual physical — \u201Cstable geriatric,\u201D BCS 5/9 (ideal)", flag:"now", year:"2026"},
+];
+
+// ── Table ───────────────────────────────────────────────────────────────────
+const tagFor = {err:'<span class="tag flag">likely error</span>', peak:'<span class="tag peak">peak · fluid</span>', dx:'<span class="tag dx">CKD dx</span>', now:'<span class="tag now">current</span>'};
+const tbody = document.getElementById('tbody');
+let lastYear = null;
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(iso){ const [y,m,da]=iso.split('-').map(Number); return `${months[m-1]} ${da}, ${y}`; }
+DATA.forEach(r=>{
+  const yr = r.d.slice(0,4);
+  if(yr!==lastYear){
+    // detect gap year(s) with no data between
+    lastYear = yr;
+  }
+  const tr=document.createElement('tr');
+  const tag = r.flag?tagFor[r.flag]:'';
+  tr.innerHTML = `<td class="date">${fmtDate(r.d)}</td>`+
+    `<td class="num wt">${r.w===null?'—':r.w.toFixed(1)}</td>`+
+    `<td class="by">${r.by}</td>`+
+    `<td class="ctx">${r.ctx}${tag}</td>`;
+  tbody.appendChild(tr);
+});
+
+// ── Chart ─────────────────────────────────────────────────────────────────────
+(function(){
+  const svg = document.getElementById('chart');
+  const NS = "http://www.w3.org/2000/svg";
+  const W=1040, H=480;
+  const m = {t:24, r:24, b:46, l:48};
+  const plotW = W-m.l-m.r, plotH = H-m.t-m.b;
+
+  const pts = DATA.filter(r=>r.w!==null);
+  const t0 = new Date("2016-01-01").getTime();
+  const t1 = new Date("2026-06-01").getTime();
+  const yMin=55, yMax=100;
+  const x = t => m.l + (t-t0)/(t1-t0)*plotW;
+  const y = v => m.t + (yMax-v)/(yMax-yMin)*plotH;
+  const xd = iso => x(new Date(iso).getTime());
+
+  function el(tag,attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
+
+  // gridlines (weight)
+  for(let v=60; v<=100; v+=10){
+    svg.appendChild(el("line",{x1:m.l,y1:y(v),x2:W-m.r,y2:y(v),stroke:"#d8cfba","stroke-width":1}));
+    const t=el("text",{x:m.l-10,y:y(v)+4,"text-anchor":"end","font-size":12,fill:"#6b6457","font-family":"'JetBrains Mono',monospace"});
+    t.textContent=v; svg.appendChild(t);
+  }
+  // year ticks
+  for(let yr=2016; yr<=2026; yr++){
+    const xc=xd(yr+"-01-01");
+    svg.appendChild(el("line",{x1:xc,y1:m.t,x2:xc,y2:m.t+plotH,stroke:"#e7dec9","stroke-width":1}));
+    const t=el("text",{x:xc,y:H-m.b+22,"text-anchor":"middle","font-size":12,fill:"#6b6457","font-family":"'JetBrains Mono',monospace"});
+    t.textContent="'"+String(yr).slice(2); svg.appendChild(t);
+  }
+  // ideal-ish band reference label
+  const lbl=el("text",{x:W-m.r,y:y(100)-6,"text-anchor":"end","font-size":11,fill:"#8a6a1e","font-family":"'JetBrains Mono',monospace"});
+  lbl.textContent="lb"; svg.appendChild(lbl);
+
+  // trend line (all real points)
+  const dPath = pts.map((p,i)=> (i?'L':'M')+xd(p.d).toFixed(1)+' '+y(p.w).toFixed(1)).join(' ');
+  const path = el("path",{d:dPath,fill:"none",stroke:"#2a4a52","stroke-width":2.4,"stroke-linejoin":"round","stroke-linecap":"round"});
+  svg.appendChild(path);
+  const len = path.getTotalLength ? path.getTotalLength() : 3000;
+  path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
+  path.style.transition="stroke-dashoffset 1500ms cubic-bezier(.33,0,.2,1)";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ path.style.strokeDashoffset=0; }));
+
+  // dots + key labels
+  const annotate = {
+    "2016-05-25":{txt:"58.0 — outlier",dy:-14,col:"#6b2a2a"},
+    "2025-05-14":{txt:"98.0 peak (fluid)",dy:-14,col:"#6b2a2a"},
+    "2025-09-11":{txt:"CKD / IRIS 2",dy:26,col:"#1d343a"},
+    "2026-03-04":{txt:"79.1 now",dy:24,col:"#4a5d2b"},
+  };
+  pts.forEach(p=>{
+    const cx=xd(p.d), cy=y(p.w);
+    const isFlag = p.flag==='err'||p.flag==='peak';
+    const c=el("circle",{cx:cx,cy:cy,r:isFlag?4.5:3.2,fill:isFlag?"#6b2a2a":"#2a4a52",stroke:"#f6f1e6","stroke-width":1.4});
+    c.style.opacity=0; c.style.transition="opacity 500ms ease "+(600+Math.random()*600)+"ms";
+    svg.appendChild(c); requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.opacity=1));
+    const a=annotate[p.d];
+    if(a){
+      const tx=el("text",{x:cx,y:cy+a.dy,"text-anchor":"middle","font-size":12.5,fill:a.col,"font-family":"'JetBrains Mono',monospace","font-weight":600});
+      tx.textContent=a.txt; tx.style.opacity=0; tx.style.transition="opacity 600ms ease 1400ms";
+      svg.appendChild(tx); requestAnimationFrame(()=>requestAnimationFrame(()=>tx.style.opacity=1));
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke — Test-by-Test Health Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<template id="__bundler_thumbnail" data-bg-color="#2a4a52">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2a4a52"/>
+    <g transform="translate(360 250)" fill="none" stroke="#f6f1e6" stroke-width="10" stroke-linecap="round">
+      <polyline points="0,200 90,140 180,170 270,70 360,110 480,30"/>
+    </g>
+    <circle cx="840" cy="280" r="16" fill="#f6f1e6"/>
+    <text x="600" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="78" fill="#f6f1e6">Luke</text>
+    <text x="600" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#cdd8d4" letter-spacing="6">TEST REFERENCE</text>
+  </svg>
+</template>
+<style>
+:root{
+  --paper:#f6f1e6; --paper-2:#efe9da; --paper-card:#ffffff; --paper-card-2:#f0eadb;
+  --ink:#1a1916; --ink-2:#353029; --ink-mute:#6b6457;
+  --rule:#d8cfba; --rule-soft:#e7dec9;
+  --accent:#2a4a52; --accent-soft:#6e8e92; --accent-deep:#1d343a;
+  --burgundy:#6b2a2a; --ochre:#8a6a1e; --moss:#4a5d2b; --plum:#5c3b5e; --cobalt:#234956;
+  --band:#e3ead8; --band-line:#3b5021;
+  --sidebar:312px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:#13211f; color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif; line-height:1.55;
+  font-feature-settings:"kern","onum";
+}
+.mono{font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums;}
+a{color:var(--accent); text-decoration:none;}
+
+/* ---------------- layout ---------------- */
+.shell{ display:grid; grid-template-columns:var(--sidebar) 1fr; max-width:1320px; margin:0 auto; background:var(--paper); box-shadow:0 0 90px rgba(0,0,0,.5); min-height:100vh; }
+
+/* ---------------- sidebar ---------------- */
+.side{ position:sticky; top:0; align-self:start; height:100vh; overflow:hidden; display:flex; flex-direction:column;
+  background:var(--accent-deep); color:#e7eeec; border-right:1px solid #16282d; }
+.side .brand{ padding:26px 24px 16px; border-bottom:1px solid rgba(255,255,255,.08); }
+.side .brand .ey{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--accent-soft); }
+.side .brand h1{ font-family:"Newsreader",serif; font-weight:500; font-size:25px; margin:8px 0 2px; color:#fff; letter-spacing:-.01em; line-height:1.05;}
+.side .brand .sub{ font-size:12.5px; color:#9fb4b1; }
+.side .filter{ padding:12px 18px; border-bottom:1px solid rgba(255,255,255,.08); }
+.side .filter input{ width:100%; background:#16282d; border:1px solid #2c474d; color:#e7eeec; border-radius:8px;
+  padding:8px 11px; font-family:"Source Serif 4",serif; font-size:13.5px; }
+.side .filter input::placeholder{ color:#6f8a87; }
+.side .filter input:focus{ outline:none; border-color:var(--accent-soft); box-shadow:0 0 0 3px rgba(110,142,146,.25); }
+.side nav{ overflow-y:auto; padding:8px 10px 30px; flex:1; }
+.side nav .grp{ font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:#7f9794; padding:14px 12px 5px; }
+.side nav a{ display:flex; align-items:center; gap:9px; padding:6px 12px; border-radius:7px; color:#d6e1de;
+  font-size:13.5px; line-height:1.25; }
+.side nav a:hover{ background:rgba(255,255,255,.06); }
+.side nav a.active{ background:var(--accent); color:#fff; }
+.side nav a .dot{ width:7px; height:7px; border-radius:50%; flex:none; }
+.side nav a .nm{ flex:1; }
+.side nav a .fl{ font-family:"JetBrains Mono",monospace; font-size:9px; padding:1px 5px; border-radius:4px; flex:none; }
+.fl.H{ background:#5a2420; color:#f0c7c0; } .fl.L{ background:#5a4a18; color:#f0dfae; }
+.fl.OK{ color:#8fb39c; } .fl.Q{ background:#5a4a18; color:#f0dfae; }
+.side .foot{ padding:12px 22px; font-size:10.5px; color:#7f9794; border-top:1px solid rgba(255,255,255,.08); font-family:"JetBrains Mono",monospace; }
+
+/* ---------------- main ---------------- */
+main{ padding:0 0 80px; min-width:0; }
+.cover{ padding:64px 70px 40px; border-bottom:1px solid var(--rule); }
+.cover .ey{ font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); }
+.cover h2{ font-family:"Newsreader",serif; font-weight:500; font-size:clamp(36px,5vw,58px); margin:.3em 0 .15em; letter-spacing:-.015em; line-height:1.02; }
+.cover h2 em{ font-style:italic; color:var(--accent); }
+.cover p{ font-size:19px; color:var(--ink-2); max-width:64ch; text-wrap:pretty; }
+.cover .legend{ display:flex; flex-wrap:wrap; gap:18px 26px; margin-top:26px; font-size:13px; color:var(--ink-mute); }
+.cover .legend span{ display:inline-flex; align-items:center; gap:8px; }
+.cover .legend i{ width:26px; height:12px; border-radius:3px; display:inline-block; }
+
+/* TOC */
+.toc{ padding:38px 70px 8px; }
+.toc h3{ font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 16px; }
+.toc-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+.toc-grid a{ background:var(--paper-card); padding:11px 14px; display:flex; align-items:center; gap:10px; color:var(--ink); }
+.toc-grid a:hover{ background:var(--paper-card-2); }
+.toc-grid a .dot{ width:8px; height:8px; border-radius:50%; flex:none; }
+.toc-grid a .nm{ flex:1; font-size:14px; }
+.toc-grid a .ab{ font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--ink-mute); }
+
+/* test section */
+.test{ padding:54px 70px 8px; border-top:1px solid var(--rule); scroll-margin-top:10px; }
+.test:first-of-type{ border-top:0; }
+.t-head{ display:flex; align-items:flex-start; gap:16px; }
+.t-badge{ font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:600; letter-spacing:.04em;
+  color:#fff; padding:7px 11px; border-radius:9px; white-space:nowrap; margin-top:5px; }
+.t-head .ht{ flex:1; }
+.t-cat{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+.t-head h3{ font-family:"Newsreader",serif; font-weight:500; font-size:32px; margin:3px 0 0; letter-spacing:-.01em; line-height:1.05; }
+.t-current{ text-align:right; white-space:nowrap; }
+.t-current .val{ font-family:"Newsreader",serif; font-size:34px; font-weight:600; line-height:1; }
+.t-current .val small{ font-size:.4em; color:var(--ink-mute); font-family:"JetBrains Mono",monospace; }
+.t-current .pill{ display:inline-block; margin-top:7px; font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.08em;
+  text-transform:uppercase; padding:3px 9px; border-radius:20px; }
+.pill.OK{ background:var(--band); color:var(--band-line); }
+.pill.H{ background:#ecd6d0; color:var(--burgundy); }
+.pill.L{ background:#f3e5c2; color:var(--ochre); }
+.pill.Q{ background:#e2dce8; color:var(--plum); }
+
+.t-prose{ display:grid; grid-template-columns:1fr 1fr; gap:30px; margin:24px 0 6px; }
+.t-prose > *{ min-width:0; }
+.t-prose .blk h4{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 6px; }
+.t-prose .blk p{ margin:0; font-size:15.5px; color:var(--ink-2); }
+.t-prose .blk p em{ font-style:normal; color:var(--burgundy); }
+.t-prose .blk p strong{ color:var(--ink); }
+
+.t-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:30px; margin-top:22px; align-items:start; }
+.t-grid > *{ min-width:0; }
+.chart-card{ background:var(--paper-card); border:1px solid var(--rule); border-radius:10px; padding:16px 18px 10px; }
+.chart-card .ch-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+.chart-card .ch-head .nm{ font-family:"Newsreader",serif; font-size:15px; }
+.chart-card .ch-head .ref{ font-family:"JetBrains Mono",monospace; font-size:10px; color:var(--ink-mute); }
+.chart-card svg{ display:block; width:100%; height:auto; overflow:visible; }
+
+table.data{ width:100%; border-collapse:collapse; font-size:13.5px; }
+table.data th{ font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-mute); text-align:left; padding:0 10px 7px; border-bottom:1.5px solid var(--ink-2); font-weight:500; }
+table.data td{ padding:7px 10px; border-bottom:1px solid var(--rule-soft); color:var(--ink-2); vertical-align:top; }
+table.data td.d{ font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; }
+table.data td.v{ font-family:"JetBrains Mono",monospace; font-weight:600; color:var(--ink); }
+table.data td.v .tag{ font-size:9px; padding:1px 5px; border-radius:4px; margin-left:5px; }
+.tag.H{ background:#ecd6d0; color:var(--burgundy); } .tag.L{ background:#f3e5c2; color:var(--ochre); }
+.tag.Q{ background:#e2dce8; color:var(--plum); }
+table.data td.r{ font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-mute); }
+table.data td.nt{ font-size:12px; color:var(--ink-mute); }
+table.data tr.extra td{ background:var(--paper-2); }
+
+.watch{ grid-column:1 / -1; margin-top:4px; display:flex; gap:11px; align-items:flex-start;
+  background:var(--paper-card-2); border-left:3px solid var(--ochre); border-radius:0 8px 8px 0; padding:12px 16px; }
+.watch .lab{ font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ochre); margin-top:2px; white-space:nowrap; }
+.watch p{ margin:0; font-size:14px; color:var(--ink-2); }
+
+/* urinalysis */
+.ua-table{ width:100%; border-collapse:collapse; font-size:13.5px; margin-top:18px; }
+.ua-table th{ font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-mute);
+  text-align:left; padding:8px 12px; border-bottom:1.5px solid var(--ink-2); font-weight:500; }
+.ua-table td{ padding:8px 12px; border-bottom:1px solid var(--rule-soft); color:var(--ink-2); }
+.ua-table td:first-child{ font-weight:600; color:var(--ink); }
+.ua-table td.mono{ font-family:"JetBrains Mono",monospace; font-size:12.5px; }
+.ua-note{ font-size:13px; color:var(--ink-mute); margin-top:12px; max-width:80ch; }
+
+footer{ padding:40px 70px; color:var(--ink-mute); font-size:13px; border-top:1px solid var(--rule); margin-top:40px; }
+footer b{ color:var(--ink-2); }
+
+@media (max-width:900px){
+  .shell{ grid-template-columns:1fr; }
+  .side{ position:static; height:auto; max-height:none; }
+  .side nav{ max-height:340px; }
+  .t-prose,.t-grid{ grid-template-columns:1fr; }
+  .cover,.toc,.test,footer{ padding-left:26px; padding-right:26px; }
+}
+
+/* flags & watch-list */
+.flags{ padding:36px 70px 4px; }
+.flags h3{ font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-mute); margin:0 0 14px; }
+.flags .lead{ font-size:16.5px; color:var(--ink-2); max-width:76ch; margin:0 0 8px; text-wrap:pretty; }
+.flags .lead b{ color:var(--ink); }
+.flags h4.sub{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:26px 0 12px; }
+.flag-cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px; }
+.fcard{ background:var(--paper-card); border:1px solid var(--rule); border-left-width:3px; border-radius:9px; padding:13px 16px; display:block; color:var(--ink); }
+.fcard:hover{ background:var(--paper-card-2); }
+.fcard.H{ border-left-color:var(--burgundy); }
+.fcard.L{ border-left-color:var(--ochre); }
+.fcard.W{ border-left-color:var(--accent-soft); }
+.fcard .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.fcard .nm{ font-family:"Newsreader",serif; font-size:18px; line-height:1.12; }
+.fcard .st{ font-family:"JetBrains Mono",monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; padding:2px 8px; border-radius:20px; white-space:nowrap; margin-top:3px; }
+.st.H{ background:#ecd6d0; color:var(--burgundy); } .st.L{ background:#f3e5c2; color:var(--ochre); } .st.W{ background:#dee7e5; color:var(--cobalt); }
+.fcard .vrow{ font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-mute); margin:5px 0 7px; }
+.fcard .vrow b{ color:var(--ink); font-size:15px; }
+.fcard .why{ margin:0; font-size:13px; color:var(--ink-2); }
+.flaghist{ width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+.flaghist th{ font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-mute); text-align:left; padding:0 10px 7px; border-bottom:1.5px solid var(--ink-2); font-weight:500; }
+.flaghist td{ padding:6px 10px; border-bottom:1px solid var(--rule-soft); color:var(--ink-2); }
+.flaghist td.d{ font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; }
+.flaghist td.v{ font-family:"JetBrains Mono",monospace; font-weight:600; color:var(--ink); white-space:nowrap; }
+.flaghist td.v .tag{ font-size:9px; padding:1px 5px; border-radius:4px; margin-left:5px; }
+.flaghist td.r{ font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-mute); }
+
+/* print */
+@media print{
+  .flags{ padding:18px 0 8px; break-after:page; }
+  body{ background:#fff; }
+  .shell{ display:block; box-shadow:none; max-width:none; }
+  .side{ display:none; }
+  .cover{ padding:0 0 24px; }
+  .toc{ break-after:page; padding:0 0 8px; }
+  .test{ break-before:page; break-inside:avoid; padding:24px 0 8px; border-top:0; }
+  .t-grid{ break-inside:avoid; }
+  footer{ padding:18px 0; }
+  a{ color:var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="ey">Thornwood Vet · 2016–2026</div>
+      <h1>Luke, test&nbsp;by&nbsp;test</h1>
+      <div class="sub">Weimaraner · 12 yr · every recorded result</div>
+    </div>
+    <div class="filter"><input id="filter" type="text" placeholder="Filter tests…" aria-label="Filter tests"></div>
+    <nav id="nav"></nav>
+    <div class="foot">Most-recent value shown per item.</div>
+  </aside>
+
+  <main>
+    <section class="cover">
+      <div class="ey">A reference for Luke's caregivers</div>
+      <h2>Every test, <em>one page each</em>.</h2>
+      <p>One page for each thing Luke's vets have measured — what it is, how it bears on his body, and every value on file with its reference range. Read the plain-language line first; the data and clinical detail follow. Out-of-range readings are flagged so the picture is easy to scan.</p>
+      <div class="legend">
+        <span><i style="background:var(--band)"></i> reference range</span>
+        <span><i style="background:var(--accent)"></i> in range</span>
+        <span><i style="background:var(--burgundy)"></i> above range (H)</span>
+        <span><i style="background:var(--ochre)"></i> below range / flagged (L)</span>
+      </div>
+    </section>
+
+    <section class="toc">
+      <h3>Contents · alphabetical</h3>
+      <div class="toc-grid" id="toc"></div>
+    </section>
+
+    <div id="sections"></div>
+
+    <footer>
+      <b>About this document.</b> Compiled verbatim from Luke's Thornwood Veterinary Clinic &amp; Kennel patient-history record. Two labs were used over the years — IDEXX in-clinic (Catalyst) and the IDEXX Reference Laboratory — and their reference intervals differ slightly, so each value carries the flag its own lab assigned. Reference bands shown on charts use the most representative interval; consult the table notes for specifics. This is a caregiver reference, not a substitute for veterinary interpretation.
+    </footer>
+  </main>
+</div>
+
+<script src="luke-labs-data.js"></script>
+<script>
+(function(){
+  const DATA = window.LUKE_LABS;
+  const MONS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const CATCOLOR = {
+    "Body":"#2a4a52","Kidney":"#6b2a2a","Liver":"#8a6a1e","Pancreas":"#5c3b5e",
+    "Proteins":"#234956","Electrolytes":"#2f6d6e","Metabolic":"#4a5d2b","Thyroid":"#7a5a2a",
+    "Red cells":"#7a2a3a","White cells":"#355a3a","Platelets":"#3a4a7a","Clotting":"#5a4a6a","Urine":"#2a6a6a"
+  };
+  const catColor = c => CATCOLOR[c] || "#2a4a52";
+
+  function parseDate(d){ const [y,m,da]=d.split("-").map(Number); return y + (m-1)/12 + (da||1)/365; }
+  function fmtMon(d){ const [y,m]=d.split("-"); return MONS[+m-1]+" '"+y.slice(2); }
+  function fmtFull(d){ const [y,m,da]=d.split("-").map(Number); return MONS[m-1]+" "+(da||1)+", "+y; }
+  function lastNumeric(series){ for(let i=series.length-1;i>=0;i--){ if(typeof series[i].v==="number") return series[i]; } return null; }
+  function num(n){ return (Math.round(n*100)/100).toString(); }
+
+  /* ---------- chart ---------- */
+  function drawChart(t){
+    const W=520, H=210, m={t:24,r:18,b:30,l:42};
+    const pw=W-m.l-m.r, ph=H-m.t-m.b;
+    const pts=t.series.filter(s=>typeof s.v==="number");
+    const vals=pts.map(s=>s.v);
+    let lo=Math.min(t.refLow, ...vals), hi=Math.max(t.refHigh, ...vals);
+    const padv=(hi-lo)*0.12 || (hi*0.1)||1; lo-=padv; hi+=padv;
+    if(lo<0 && t.refLow>=0) lo=0;
+    const y=v=> m.t + (hi-v)/(hi-lo)*ph;
+    const dnums=pts.map(s=>parseDate(s.d));
+    let dmin=Math.min(...dnums), dmax=Math.max(...dnums);
+    if(dmin===dmax){ dmin-=0.6; dmax+=0.6; }
+    const x=d=> m.l + (parseDate(d)-dmin)/(dmax-dmin)*pw;
+    const svgns=[];
+    // ref band
+    const yT=Math.max(m.t,y(t.refHigh)), yB=Math.min(m.t+ph,y(t.refLow));
+    svgns.push(`<rect x="${m.l}" y="${yT.toFixed(1)}" width="${pw}" height="${Math.max(0,(yB-yT)).toFixed(1)}" fill="var(--band)" opacity="0.7"/>`);
+    svgns.push(`<text x="${m.l+pw-2}" y="${(yT+11).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="var(--band-line)" opacity=".85">ref ${num(t.refLow)}–${num(t.refHigh)}</text>`);
+    // y ticks (lo,hi)
+    [lo,hi].forEach(v=>{ svgns.push(`<text x="${m.l-7}" y="${(y(v)+3).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#9a927f">${num(v)}</text>`); });
+    // baseline
+    svgns.push(`<line x1="${m.l}" y1="${m.t+ph}" x2="${m.l+pw}" y2="${m.t+ph}" stroke="#d8cfba"/>`);
+    // x year ticks
+    const y0=Math.ceil(dmin), y1=Math.floor(dmax);
+    for(let yr=y0; yr<=y1; yr++){ if((y1-y0)>8 && yr%2) continue; const xc=m.l+(yr-dmin)/(dmax-dmin)*pw;
+      svgns.push(`<text x="${xc.toFixed(1)}" y="${H-12}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#9a927f">${String(yr).slice(2).padStart(2,'0')==='00'?yr:"'"+String(yr).slice(2)}</text>`); }
+    // line
+    if(pts.length>1){
+      const dl=pts.map((s,i)=>(i?'L':'M')+x(s.d).toFixed(1)+','+y(s.v).toFixed(1)).join(' ');
+      svgns.push(`<path d="${dl}" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>`);
+    }
+    // points + labels
+    const labelIdx=new Set();
+    pts.forEach((s,i)=>{ if(s.f) labelIdx.add(i); });
+    labelIdx.add(0); labelIdx.add(pts.length-1);
+    pts.forEach((s,i)=>{
+      const cx=x(s.d), cy=y(s.v);
+      let fill="var(--accent)", r=3.4;
+      if(s.f==="H"){fill="var(--burgundy)";r=4.6;}
+      else if(s.f==="L"){fill="var(--ochre)";r=4.6;}
+      else if(s.f==="?"){fill="var(--ochre)";r=4.2;}
+      svgns.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${fill}" stroke="var(--paper-card)" stroke-width="1.2"/>`);
+      if(labelIdx.has(i) && pts.length<=14){
+        const above = cy>m.t+18;
+        const ly = above ? cy-9 : cy+15;
+        const col = s.f==="H"?"var(--burgundy)": s.f==="L"||s.f==="?"?"var(--ochre)":"var(--ink)";
+        svgns.push(`<text x="${cx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="600" fill="${col}">${num(s.v)}${s.f==="?"?"?":""}</text>`);
+      }
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.name} over time">${svgns.join("")}</svg>`;
+  }
+
+  /* ---------- table ---------- */
+  function tableFor(t){
+    let rows="";
+    t.series.forEach(s=>{
+      const tag = s.f==="H"?'<span class="tag H">H</span>':s.f==="L"?'<span class="tag L">L</span>':s.f==="?"?'<span class="tag Q">?</span>':'';
+      const val = (typeof s.v==="number")? num(s.v) : s.v;
+      const note = (t.pointNote&&t.pointNote[s.d])||"";
+      rows+=`<tr><td class="d">${fmtFull(s.d)}</td><td class="v">${val}${tag}</td><td class="r">${num(t.refLow)}–${num(t.refHigh)}</td><td class="nt">${note}</td></tr>`;
+    });
+    if(t.extraRows){ t.extraRows.forEach(e=>{
+      rows+=`<tr class="extra"><td class="d">${fmtFull(e.d)}</td><td class="v">${e.v}</td><td class="r">${e.label}</td><td class="nt">${e.note||""}</td></tr>`;
+    });}
+    return `<table class="data"><thead><tr><th>Date</th><th>Value</th><th>Ref / assay</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  /* ---------- build ordered list (alphabetical) ---------- */
+  const items = DATA.tests.slice();
+  // attach UA as a pseudo-item
+  const all = items.concat([{__ua:true, id:DATA.urine.id, name:DATA.urine.name, cat:DATA.urine.cat}]);
+  all.sort((a,b)=> a.name.localeCompare(b.name));
+
+  /* ---------- nav + toc ---------- */
+  const nav=document.getElementById("nav"), toc=document.getElementById("toc");
+  let navHTML="", tocHTML="";
+  all.forEach(it=>{
+    const col=catColor(it.cat);
+    let flClass="OK", flTxt="";
+    if(!it.__ua){ const ln=lastNumeric(it.series); if(ln){ if(ln.f==="H"){flClass="H";flTxt="H";} else if(ln.f==="L"){flClass="L";flTxt="L";} else if(ln.f==="?"){flClass="Q";flTxt="?";} } }
+    navHTML+=`<a href="#${it.id}" data-id="${it.id}" data-name="${(it.name+' '+(it.abbr||'')).toLowerCase()}"><span class="dot" style="background:${col}"></span><span class="nm">${it.name}</span>${flTxt?`<span class="fl ${flClass}">${flTxt}</span>`:''}</a>`;
+    tocHTML+=`<a href="#${it.id}"><span class="dot" style="background:${col}"></span><span class="nm">${it.name}</span><span class="ab">${it.abbr||''}</span></a>`;
+  });
+  nav.innerHTML=navHTML; toc.innerHTML=tocHTML;
+
+  /* ---------- sections ---------- */
+  const secWrap=document.getElementById("sections");
+  let html="";
+  all.forEach(it=>{
+    if(it.__ua){ html+=renderUA(DATA.urine); return; }
+    const col=catColor(it.cat);
+    const ln=lastNumeric(it.series);
+    let pillClass="OK", pillTxt="in range";
+    if(ln){ if(ln.f==="H"){pillClass="H";pillTxt="above range";} else if(ln.f==="L"){pillClass="L";pillTxt="below range";} else if(ln.f==="?"){pillClass="Q";pillTxt="check note";} }
+    const curVal = ln? num(ln.v) : "—";
+    const watch = it.watch? `<div class="watch"><span class="lab">Watch</span><p>${it.watch}</p></div>`:"";
+    html+=`<section class="test" id="${it.id}">
+      <div class="t-head">
+        <span class="t-badge" style="background:${col}">${it.abbr||""}</span>
+        <div class="ht"><div class="t-cat">${it.cat}</div><h3>${it.name}</h3></div>
+        <div class="t-current"><div class="val">${curVal}<small> ${it.unit||""}</small></div><div class="pill ${pillClass}">${pillTxt}</div></div>
+      </div>
+      <div class="t-prose">
+        <div class="blk"><h4>What it measures</h4><p>${it.about}</p></div>
+        <div class="blk"><h4>How it affects Luke</h4><p>${it.impact}</p></div>
+      </div>
+      <div class="t-grid">
+        <div class="chart-card"><div class="ch-head"><span class="nm">${it.name}</span><span class="ref">${it.refNote||""}</span></div>${drawChart(it)}</div>
+        <div>${tableFor(it)}</div>
+        ${watch}
+      </div>
+    </section>`;
+  });
+  secWrap.innerHTML=html;
+
+  /* ---------- flags & watch-list ---------- */
+  (function buildFlags(){
+    const curFlag=[], watchOnly=[], hist=[];
+    items.forEach(t=>{
+      const ln=lastNumeric(t.series);
+      const isCur = ln && (ln.f==="H"||ln.f==="L");
+      if(isCur) curFlag.push({t,ln});
+      else if(t.watch) watchOnly.push({t,ln});
+      t.series.forEach(s=>{ if(s.f && typeof s.v==="number") hist.push({t,s}); });
+    });
+    hist.sort((a,b)=> a.s.d<b.s.d?1:-1);
+
+    function card(t, ln, kind){
+      const stTxt = kind==="H"?"High now":kind==="L"?"Low now":"Watch";
+      const why = t.watch || ("Most recent value is "+(kind==="H"?"above":"below")+" the reference range — see the "+t.name+" page.");
+      const v = ln? num(ln.v)+" "+(t.unit||"") : "";
+      const when = ln? " · latest "+fmtMon(ln.d) : "";
+      return `<a class="fcard ${kind}" href="#${t.id}">
+        <div class="top"><span class="nm">${t.name}</span><span class="st ${kind}">${stTxt}</span></div>
+        <div class="vrow"><b>${v}</b>${when} · ref ${num(t.refLow)}–${num(t.refHigh)}</div>
+        <p class="why">${why}</p></a>`;
+    }
+    let cur="", wat="";
+    curFlag.forEach(o=> cur+=card(o.t,o.ln,o.ln.f));
+    watchOnly.forEach(o=> wat+=card(o.t,o.ln,"W"));
+    const histRows = hist.map(o=>{
+      const f=o.s.f, tag = f==="H"?'<span class="tag H">H</span>':f==="L"?'<span class="tag L">L</span>':'<span class="tag Q">?</span>';
+      const note = (o.t.pointNote&&o.t.pointNote[o.s.d])? ` <span style="color:var(--ink-mute)">— ${o.t.pointNote[o.s.d]}</span>`:"";
+      return `<tr><td class="d">${fmtFull(o.s.d)}</td><td>${o.t.name}${note}</td><td class="v">${num(o.s.v)} ${o.t.unit||""}${tag}</td><td class="r">ref ${num(o.t.refLow)}–${num(o.t.refHigh)}</td></tr>`;
+    }).join("");
+
+    const sec=document.createElement("section");
+    sec.className="flags"; sec.id="flags";
+    sec.innerHTML=`<h3>Flags &amp; watch-list</h3>
+      <p class="lead">Luke's clearest pattern is <b>chronic kidney disease (IRIS Stage 2)</b> — creatinine, BUN and SDMA have all trended upward, and phosphorus runs near the CKD target. Most other systems are stable. Below are the values <b>outside their range on the most recent panel</b>, the markers his team is <b>actively watching</b>, and <b>every flagged reading on file</b>.</p>
+      <h4 class="sub">Out of range on the most recent panel</h4>
+      <div class="flag-cards">${cur||'<p class="why" style="color:var(--ink-mute)">Nothing was outside range on the latest panel.</p>'}</div>
+      <h4 class="sub">On the watch-list — trending or clinically relevant</h4>
+      <div class="flag-cards">${wat}</div>
+      <h4 class="sub">Every flagged reading on file · ${hist.length}</h4>
+      <table class="flaghist"><thead><tr><th>Date</th><th>Test</th><th>Value</th><th>Reference</th></tr></thead><tbody>${histRows}</tbody></table>`;
+    const tocSec=document.querySelector(".toc");
+    tocSec.parentNode.insertBefore(sec, tocSec);
+
+    const navTop=document.createElement("a");
+    navTop.href="#flags"; navTop.dataset.id="flags"; navTop.dataset.name="flags watch-list concerning high low out of range";
+    navTop.innerHTML='<span class="dot" style="background:var(--burgundy)"></span><span class="nm">Flags &amp; watch-list</span>';
+    nav.insertBefore(navTop, nav.firstChild);
+
+    const tocTop=document.createElement("a");
+    tocTop.href="#flags";
+    tocTop.innerHTML='<span class="dot" style="background:var(--burgundy)"></span><span class="nm">Flags &amp; watch-list</span><span class="ab">'+(curFlag.length)+' now</span>';
+    toc.insertBefore(tocTop, toc.firstChild);
+  })();
+
+  function renderUA(u){
+    const col=catColor(u.cat);
+    let head=`<th>Test</th>`+u.columns.map(c=>`<th>${c}</th>`).join("")+`<th>Why it matters</th>`;
+    let body=u.rows.map(r=>`<tr><td>${r[0]}</td><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td style="color:var(--ink-mute);font-size:12.5px">${r[3]||""}</td></tr>`).join("");
+    return `<section class="test" id="${u.id}">
+      <div class="t-head">
+        <span class="t-badge" style="background:${col}">UA</span>
+        <div class="ht"><div class="t-cat">${u.cat}</div><h3>${u.name}</h3></div>
+      </div>
+      <div class="t-prose">
+        <div class="blk"><h4>What it measures</h4><p>${u.about}</p></div>
+        <div class="blk"><h4>How it affects Luke</h4><p>${u.impact}</p></div>
+      </div>
+      <table class="ua-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+      <p class="ua-note">${u.note}</p>
+    </section>`;
+  }
+
+  /* ---------- filter ---------- */
+  const filter=document.getElementById("filter");
+  filter.addEventListener("input",()=>{
+    const q=filter.value.trim().toLowerCase();
+    nav.querySelectorAll("a").forEach(a=>{ a.style.display = (!q || a.dataset.name.includes(q))?"flex":"none"; });
+  });
+
+  /* ---------- scroll-spy ---------- */
+  const navLinks={}; nav.querySelectorAll("a").forEach(a=>navLinks[a.dataset.id]=a);
+  if("IntersectionObserver" in window){
+    const obs=new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{ if(e.isIntersecting){
+        Object.values(navLinks).forEach(a=>a.classList.remove("active"));
+        const a=navLinks[e.target.id]; if(a){ a.classList.add("active");
+          const nr=nav.getBoundingClientRect(), ar=a.getBoundingClientRect();
+          if(ar.top<nr.top) nav.scrollTop -= (nr.top-ar.top)+8;
+          else if(ar.bottom>nr.bottom) nav.scrollTop += (ar.bottom-nr.bottom)+8;
+        }
+      }});
+    },{rootMargin:"-20% 0px -70% 0px"});
+    secWrap.querySelectorAll(".test").forEach(s=>obs.observe(s));
+  }
+})();
+</script>
+</body>
+</html>

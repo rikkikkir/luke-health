@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — The Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e6;
+    --paper-2: #efe9da;
+    --paper-card: #fffdf8;
+    --ink: #1a1916;
+    --ink-2: #353029;
+    --ink-mute: #6b6457;
+    --rule: #d8cfba;
+    --rule-soft: #e7dec9;
+    --accent: #2a4a52;
+    --accent-soft: #6e8e92;
+    --burgundy: #6b2a2a;
+    --ochre: #8a6a1e;
+    --moss: #4a5d2b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    font-variant-numeric: oldstyle-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: radial-gradient(circle at 20% 30%, rgba(0,0,0,0.012) 0, transparent 60%),
+                      radial-gradient(circle at 80% 70%, rgba(0,0,0,0.012) 0, transparent 55%);
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* Masthead */
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: center;
+  }
+  .eyebrow .acc { color: var(--accent); }
+  .eyebrow .sep { color: var(--rule); }
+  h1.title {
+    font-family: "Newsreader", serif;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin: 22px 0 0;
+  }
+  h1.title em { font-style: italic; color: var(--accent); }
+  .dek {
+    max-width: 44rem;
+    margin-top: 26px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .dek strong { font-weight: 600; color: var(--ink); }
+  .patient {
+    margin-top: 30px;
+    padding: 16px 20px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .patient b { color: var(--accent); font-weight: 600; }
+
+  .rule-full {
+    height: 2px;
+    background: var(--ink);
+    margin: 54px 0 0;
+  }
+
+  /* Section */
+  section { margin-top: 56px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .sec-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sec-title {
+    font-family: "Newsreader", serif;
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .sec-note {
+    font-size: 15.5px;
+    color: var(--ink-mute);
+    font-style: italic;
+    margin-left: auto;
+    text-align: right;
+    max-width: 22rem;
+  }
+
+  /* Document cards */
+  .cards { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  a.card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 8px 24px;
+    padding: 22px 24px;
+    background: var(--paper-card);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s ease;
+  }
+  a.card:hover { background: #fff; }
+  a.card:hover .doc-name { color: var(--accent); }
+  a.card:hover .go { color: var(--accent); transform: translateX(3px); }
+  .doc-name {
+    font-family: "Newsreader", serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    transition: color 0.15s ease;
+  }
+  .doc-desc {
+    grid-column: 1 / 2;
+    margin-top: 7px;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    max-width: 40rem;
+    text-wrap: pretty;
+  }
+  .doc-meta {
+    grid-column: 1 / 2;
+    margin-top: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    color: var(--ink-mute);
+    background: var(--paper);
+  }
+  .tag.fmt { color: var(--accent); border-color: var(--accent-soft); }
+  .go {
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 20px;
+    color: var(--ink-mute);
+    transition: color 0.15s ease, transform 0.15s ease;
+    align-self: center;
+  }
+
+  /* Variants — de-emphasized */
+  section.variants { margin-top: 64px; padding-top: 40px; border-top: 1px dashed var(--rule); }
+  .var-group { margin-bottom: 26px; }
+  .var-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 10px;
+  }
+  .var-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  a.chip {
+    font-family: "Source Serif 4", serif;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--ink-2);
+    padding: 6px 13px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    transition: all 0.15s ease;
+  }
+  a.chip:hover { background: #fff; color: var(--accent); border-color: var(--accent-soft); }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer .acc { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 48px 22px 80px; }
+    .sec-note { display: none; }
+    .sec-head { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Library Index">
+
+  <header>
+    <div class="eyebrow">
+      <span class="acc">The Archive</span>
+      <span class="sep">·</span>
+      <span>Luke VonDog</span>
+      <span class="sep">·</span>
+      <span>2016 – 2026</span>
+    </div>
+    <h1 class="title">The <em>Library</em>.</h1>
+    <p class="dek">Every document assembled from Luke's veterinary record, in one place. <strong>Start at the top</strong> — the comprehensive references come first, then the everyday-care set, decks, timelines, reports, and single-topic deep-dives. Print, offline, and earlier versions are gathered at the bottom so they stay out of the way.</p>
+    <div class="patient">
+      <b>Luke VonDog</b> &nbsp;·&nbsp; Blue Weimaraner, neutered male &nbsp;·&nbsp; 12 yr &nbsp;·&nbsp; 35.9 kg / 79.1 lb &nbsp;·&nbsp; BCS 5/9<br>
+      Owner <b>Rikki Delaine</b> &nbsp;·&nbsp; Thornwood Veterinary Clinic &amp; Kennel &nbsp;·&nbsp; Patient #4677
+    </div>
+  </header>
+
+  <div class="rule-full"></div>
+
+  <!-- 1 · Start here -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Start here</span>
+      <span class="sec-note">The two complete references — everything else expands on these.</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="Luke Medical Compendium.html">
+        <span class="doc-name">Luke Medical Compendium</span>
+        <span class="go">→</span>
+        <span class="doc-desc">The master care reference. Identity, diagnoses, every lab trend, medications, diet history, system-by-system analysis, open questions, and an explicit end-of-life framework. 16 parts.</span>
+        <span class="doc-meta"><span class="tag fmt">Reference</span><span class="tag">Long-form</span><span class="tag">Scroll</span></span>
+      </a>
+      <a class="card" href="Luke%20Care%20Dossier.html">
+        <span class="doc-name">Luke &amp; the Record — Care Dossier</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A warm, readable hand-off: "Luke at a glance," vital signs, and a twelve-year life-in-care narrative. Built for a new clinician or caregiver meeting Luke for the first time.</span>
+        <span class="doc-meta"><span class="tag fmt">Dossier</span><span class="tag">At-a-glance</span></span>
+      </a>
+      <a class="card" href="Luke%20Quick%20Reference%20Card.html">
+        <span class="doc-name">Quick Reference Card</span>
+        <span class="go">→</span>
+        <span class="doc-desc">One page: diagnoses, all medications and doses, emergency contacts, and the two rules that keep him safe. Print it and put it on the fridge or hand it to a sitter.</span>
+        <span class="doc-meta"><span class="tag fmt">Reference card</span><span class="tag">Print</span><span class="tag">New</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2 · Everyday care -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Everyday care</span>
+      <span class="sec-note">The practical, day-to-day sheets — for a sitter, a new vet, or the fridge door.</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="Luke%20Bozeman%20Travel%20Brief.html">
+        <span class="doc-name">Bozeman Travel Brief</span>
+        <span class="go">→</span>
+        <span class="doc-desc">One-page hand-off for any Montana clinic: diagnoses, all medications and doses, critical rules, altitude considerations at 4,820 ft, and Thornwood contacts. Designed for July–August 2026.</span>
+        <span class="doc-meta"><span class="tag fmt">Travel brief</span><span class="tag">Print</span><span class="tag">New</span></span>
+      </a>
+      <a class="card" href="Luke%20Diet%20%26%20Feeding.html">
+        <span class="doc-name">What Luke Eats — A Feeding Guide</span>
+        <span class="go">→</span>
+        <span class="doc-desc">Food is Luke's love language and the one lever that touches every condition. What he eats now, the four rules his body sets (heart, kidney, pancreas, skin), and the snack board sorted into keep, limit, and cut.</span>
+        <span class="doc-meta"><span class="tag fmt">Care guide</span><span class="tag">Diet</span><span class="tag">New</span></span>
+      </a>
+      <a class="card" href="Luke%20Daily%20Care.html">
+        <span class="doc-name">Daily Care &amp; Medication Card</span>
+        <span class="go">→</span>
+        <span class="doc-desc">Everything Luke takes, when, and why — on one page anyone can follow. Medications and doses, the two safety rules, supplements, the shape of a day on a non-24-hour rhythm, and vaccines due.</span>
+        <span class="doc-meta"><span class="tag fmt">Care card</span><span class="tag">Medications</span><span class="tag">New</span></span>
+      </a>
+      <a class="card" href="Luke%20Watch%20List.html">
+        <span class="doc-name">What to Watch For</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A calm, scannable watch-list: the "call now" red flags, the lumps being monitored, the trends to track (weight, breathing, the carrot count), a quick daily check, and who to call.</span>
+        <span class="doc-meta"><span class="tag fmt">Watch list</span><span class="tag">Red flags</span><span class="tag">New</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3 · Decks -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Presentation decks</span>
+      <span class="sec-note">Slide format — built to walk someone through the case.</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="Luke Medical Compendium Deck.html">
+        <span class="doc-name">Luke Medical Compendium — Care Conference Deck</span>
+        <span class="go">→</span>
+        <span class="doc-desc">The Medical Compendium rebuilt as a thirty-one-view slide deck for a care conference: cover, patient ID, the three threads, and the full lab trajectory, one idea per slide.</span>
+        <span class="doc-meta"><span class="tag fmt">Slide deck</span><span class="tag">31 views</span></span>
+      </a>
+      <a class="card" href="Luke_Visualization_Deck.html">
+        <span class="doc-name">Other Ways the Record Could Be Drawn</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A visualization-ideas deck — companion to the Verbatim Timeline. Explores alternate ways to chart the same data: heatmaps, trajectories, and small multiples. Includes full written concept notes as a scrollable appendix.</span>
+        <span class="doc-meta"><span class="tag fmt">Slide deck</span><span class="tag">Concepts</span><span class="tag">+ Concept notes</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3 · Timelines -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Timelines &amp; chronology</span>
+      <span class="sec-note">The record in time order — from raw notes to charted events.</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="Luke_Verbatim_Timeline_v2.html">
+        <span class="doc-name">All of Luke VonDog's Data — Verbatim Timeline</span>
+        <span class="go">→</span>
+        <span class="doc-desc">Every visit summary, email, brief note, and phone log on file, transcribed verbatim and arranged in order. Nothing summarized. Opens with the numerical ledger, then the prose year by year. Sticky side-navigation for jumping between sections and years.</span>
+        <span class="doc-meta"><span class="tag fmt">Timeline</span><span class="tag">Verbatim</span><span class="tag">Most detail</span></span>
+      </a>
+      <a class="card" href="Luke_Timeline_LeftRail.html">
+        <span class="doc-name">A Medical Timeline</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A curated chronology of the key events — births, surgeries, acute episodes, regimen pivots — paired with charts for weight, renal markers, liver values, heart score, and hematology.</span>
+        <span class="doc-meta"><span class="tag fmt">Timeline</span><span class="tag">With charts</span></span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 4 · Reports & summaries -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Reports &amp; summaries</span>
+      <span class="sec-note">Structured clinical write-ups at a few different lengths.</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="Luke_Health_Report.html">
+        <span class="doc-name">Comprehensive Health Report</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A five-page data dossier: identity, diagnoses, medications, weight and renal trends, liver and metabolic chemistry, full hematology, urinalysis, T4, vaccines, and visits.</span>
+        <span class="doc-meta"><span class="tag fmt">Report</span><span class="tag">5 pages</span><span class="tag">Data-heavy</span></span>
+      </a>
+      <a class="card" href="Luke_Overview.html">
+        <span class="doc-name">Medical Overview — 2 pages</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A two-page care summary: the three threads, current regimen, key lab values, and open items. The quickest complete picture.</span>
+        <span class="doc-meta"><span class="tag fmt">Summary</span><span class="tag">2 pages</span></span>
+      </a>
+      <a class="card" href="Luke_Health_Chronicle.html">
+        <span class="doc-name">A Chronicle of the Body</span>
+        <span class="go">→</span>
+        <span class="doc-desc">Thirty months of weight, bloodwork, and clinical events told as one narrative — the cardiac, renal, and musculoskeletal threads woven into prose rather than tables.</span>
+        <span class="doc-meta"><span class="tag fmt">Narrative</span><span class="tag">Essay</span></span>
+      </a>
+      <a class="card" href="Luke%20Mobile%20Overview.html">
+        <span class="doc-name">Mobile Health Overview</span>
+        <span class="go">→</span>
+        <span class="doc-desc">A phone-sized overview built for quick reference at the clinic or on the road — the essentials, formatted for a small screen.</span>
+        <span class="doc-meta"><span class="tag fmt">Summary</span><span class="tag">Mobile</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5 · Deep dives -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">Single-topic deep-dives</span>
+      <span class="sec-note">One subject, followed all the way down.</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="Luke%20Open%20Items.html">
+        <span class="doc-name">Open Items</span>
+        <span class="go">→</span>
+        <span class="doc-desc">Every unresolved clinical question extracted from the Compendium and organized by system: cardiac, renal, nutrition, MSK, medications, behavioral, travel, and administrative. 22 items prioritized.</span>
+        <span class="doc-meta"><span class="tag fmt">Tracker</span><span class="tag">22 items</span><span class="tag">New</span></span>
+      </a>
+      <a class="card" href="Luke%20Test%20Reference.html">
+        <span class="doc-name">Test-by-Test Health Reference</span>
+        <span class="go">→</span>
+        <span class="doc-desc">Every laboratory test in the record explained one at a time — what it measures, Luke's values over time, and how each sits against its reference interval.</span>
+        <span class="doc-meta"><span class="tag fmt">Reference</span><span class="tag">Labs</span></span>
+      </a>
+      <a class="card" href="Luke%20Weight%20History.html">
+        <span class="doc-name">Complete Weight History</span>
+        <span class="go">→</span>
+        <span class="doc-desc">All 38 recorded weights from 2016 to 2026 — most recent, highest, lowest, the typical adult range, and the outliers, with the story behind the big swings.</span>
+        <span class="doc-meta"><span class="tag fmt">Reference</span><span class="tag">Weight</span></span>
+      </a>
+    </div>
+  </section>
+
+
+
+  <!-- Variants -->
+  <section class="variants">
+    <div class="sec-head">
+      <span class="sec-num">+</span>
+      <span class="sec-title">Variants &amp; exports</span>
+      <span class="sec-note">Same documents, alternate formats. Skip unless you need them.</span>
+    </div>
+
+    <div class="var-group">
+      <div class="var-label">Print-optimized</div>
+      <div class="var-list">
+        <a class="chip" href="Luke_Health_Report.html">Health Report (use Cmd/Ctrl+P)</a>
+        <a class="chip" href="Luke_Verbatim_Timeline_v2.html">Verbatim Timeline (use Cmd/Ctrl+P)</a>
+      </div>
+    </div>
+
+    <div class="var-group">
+      <div class="var-label">No-JavaScript fallbacks</div>
+      <div class="var-list">
+        <a class="chip" href="Luke%20Verbatim%20Timeline%20(No-JS).html">Verbatim Timeline — No-JS</a>
+      </div>
+    </div>
+
+    <div class="var-group">
+      <div class="var-label">Standalone bundles (offline, single file)</div>
+      <div class="var-list">
+        <a class="chip" href="Luke%20Mobile%20Overview%20(Standalone).html">Mobile Overview — Standalone</a>
+        <a class="chip" href="Luke%20Verbatim%20Timeline%20(Standalone).html">Verbatim Timeline — Standalone</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="acc">LUKE VONDOG</span> · DOCUMENT LIBRARY</span>
+    <span>SOURCE: THORNWOOD VETERINARY RECORD · 2016–2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

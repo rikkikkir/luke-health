@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — What to Watch For</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e6; --paper-2: #efe9da; --paper-card: #fffdf8;
+    --ink: #1a1916; --ink-2: #353029; --ink-mute: #6b6457;
+    --rule: #d8cfba; --rule-soft: #e7dec9;
+    --accent: #2a4a52; --accent-soft: #6e8e92;
+    --burgundy: #6b2a2a; --ochre: #8a6a1e; --moss: #4a5d2b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif; font-size: 18px; line-height: 1.55;
+    font-variant-numeric: oldstyle-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.5; mix-blend-mode: multiply;
+    background-image: radial-gradient(circle at 20% 30%, rgba(0,0,0,0.012) 0, transparent 60%), radial-gradient(circle at 80% 70%, rgba(0,0,0,0.012) 0, transparent 55%); }
+  .wrap { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; padding: 72px 40px 120px; }
+
+  .topnav { font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 40px; }
+  .topnav a { color: var(--ink-mute); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; transition: color 0.15s; }
+  .topnav a:hover { color: var(--accent); }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; }
+  .eyebrow .acc { color: var(--burgundy); }
+  .eyebrow .sep { color: var(--rule); }
+  h1.title { font-family: "Newsreader", serif; font-weight: 400; font-size: clamp(42px, 7vw, 76px); line-height: 1.0; letter-spacing: -0.015em; margin: 20px 0 0; }
+  h1.title em { font-style: italic; color: var(--burgundy); }
+  .dek { max-width: 42rem; margin-top: 24px; font-size: 20px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  .dek strong { font-weight: 600; color: var(--ink); }
+  .rule-full { height: 2px; background: var(--ink); margin: 48px 0 0; }
+
+  section { margin-top: 54px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 22px; }
+  .sec-num { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--burgundy); font-weight: 600; }
+  .sec-title { font-family: "Newsreader", serif; font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+  .sec-note { font-size: 15px; color: var(--ink-mute); font-style: italic; margin-left: auto; text-align: right; max-width: 22rem; }
+  p.body { margin-top: 14px; max-width: 44rem; text-wrap: pretty; }
+  p.body strong { font-weight: 600; }
+
+  /* Emergency block */
+  .emergency { margin-top: 36px; border: 2px solid var(--burgundy); background: #fbf4ef; }
+  .emergency .ehead { padding: 20px 28px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 14px; }
+  .emergency .ehead .badge { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--burgundy); padding: 5px 11px; font-weight: 600; white-space: nowrap; }
+  .emergency .ehead .t { font-family: "Newsreader", serif; font-size: 23px; font-weight: 500; letter-spacing: -0.01em; }
+  .egrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); }
+  .eitem { background: #fbf4ef; padding: 20px 22px 22px; }
+  .eitem .sym { font-family: "Newsreader", serif; font-size: 20px; font-weight: 500; color: var(--burgundy); letter-spacing: -0.01em; }
+  .eitem .d { margin-top: 7px; font-size: 14.5px; color: var(--ink-2); line-height: 1.4; }
+  .efoot { padding: 18px 28px; border-top: 1px solid var(--rule); font-size: 16px; color: var(--ink-2); }
+  .efoot b { color: var(--burgundy); font-weight: 600; }
+
+  /* Lumps to monitor */
+  .lumps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .lump { background: var(--paper-card); padding: 22px 24px 24px; border-top: 4px solid var(--c); }
+  .lump .loc { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+  .lump h4 { font-family: "Newsreader", serif; font-size: 21px; font-weight: 500; margin-top: 7px; line-height: 1.15; letter-spacing: -0.01em; }
+  .lump p { margin-top: 10px; font-size: 15px; color: var(--ink-2); line-height: 1.45; text-wrap: pretty; }
+  .lump .flag { margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--c); border-top: 1px solid var(--rule-soft); padding-top: 10px; line-height: 1.4; }
+
+  /* Trend watches */
+  .watches { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .watch { background: var(--paper-card); padding: 24px 26px 26px; }
+  .watch .k { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .watch h4 { font-family: "Newsreader", serif; font-size: 22px; font-weight: 500; margin-top: 7px; letter-spacing: -0.01em; }
+  .watch p { margin-top: 10px; font-size: 15.5px; color: var(--ink-2); line-height: 1.45; text-wrap: pretty; }
+  .watch p b { font-weight: 600; color: var(--ink); }
+  .watch .num { font-variant-numeric: oldstyle-nums; }
+
+  /* Daily checklist */
+  .checks { border: 1px solid var(--rule); background: var(--paper-card); padding: 8px 28px; }
+  .crow { display: flex; align-items: flex-start; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--rule-soft); }
+  .crow:last-child { border-bottom: none; }
+  .crow .box { width: 18px; height: 18px; border: 1.5px solid var(--accent-soft); flex: none; margin-top: 3px; }
+  .crow .ctext { font-size: 16.5px; color: var(--ink-2); line-height: 1.4; }
+  .crow .ctext b { font-weight: 600; color: var(--ink); }
+  .crow .freq { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); white-space: nowrap; padding-top: 4px; }
+
+  /* Contacts */
+  .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .contact { background: var(--paper-card); padding: 24px 28px; }
+  .contact .k { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; }
+  .contact .name { font-family: "Newsreader", serif; font-size: 22px; font-weight: 500; margin-top: 8px; letter-spacing: -0.01em; }
+  .contact .line { margin-top: 6px; font-size: 15.5px; color: var(--ink-2); }
+  .contact .tel { font-family: "JetBrains Mono", monospace; font-size: 18px; color: var(--burgundy); margin-top: 8px; letter-spacing: 0.01em; }
+  .contact .fill { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink-mute); margin-top: 8px; border: 1px dashed var(--rule); padding: 7px 10px; display: inline-block; }
+
+  /* Closing dignity note */
+  .closing { margin-top: 50px; padding: 28px 30px; background: var(--paper-2); border: 1px solid var(--rule); border-left: 4px solid var(--burgundy); }
+  .closing .lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burgundy); font-weight: 600; }
+  .closing p { margin-top: 10px; font-family: "Newsreader", serif; font-size: 20px; font-style: italic; font-weight: 300; line-height: 1.55; color: var(--ink-2); max-width: 46rem; text-wrap: pretty; }
+
+  footer { margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--rule); font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer .acc { color: var(--burgundy); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 44px 22px 80px; }
+    .sec-note { display: none; }
+    .egrid, .lumps, .watches, .contacts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="What to Watch For">
+
+  <nav class="topnav"><a href="index.html">← The Library</a></nav>
+
+  <header>
+    <div class="eyebrow">
+      <span class="acc">Watch List</span>
+      <span class="sep">·</span>
+      <span>Luke VonDog</span>
+      <span class="sep">·</span>
+      <span>For home &amp; sitters</span>
+    </div>
+    <h1 class="title">What to <em>Watch For</em>.</h1>
+    <p class="dek">A calm, scannable guide to the signs that matter in an aging dog with a heart and kidney history. <strong>The red box is the "call now" list.</strong> Below it: the lumps being monitored, the trends to track, and a short daily check — so a small change is caught early, not late.</p>
+  </header>
+
+  <div class="rule-full"></div>
+
+  <!-- Emergency -->
+  <section style="margin-top:36px">
+    <div class="emergency">
+      <div class="ehead">
+        <span class="badge">Seek care now</span>
+        <span class="t">If you see any of these, don't wait.</span>
+      </div>
+      <div class="egrid">
+        <div class="eitem"><div class="sym">Trouble breathing</div><div class="d">Fast, labored, or distressed breathing — or any struggle to breathe. His most serious risk.</div></div>
+        <div class="eitem"><div class="sym">Collapse</div><div class="d">Fainting, sudden weakness, or an inability to get up.</div></div>
+        <div class="eitem"><div class="sym">Pale gums</div><div class="d">Gums that look white, grey, or blue rather than healthy pink.</div></div>
+        <div class="eitem"><div class="sym">Repeated vomiting</div><div class="d">Especially with a tense or swelling belly — a bloat concern in a deep-chested dog.</div></div>
+        <div class="eitem"><div class="sym">Marked lethargy</div><div class="d">Unusually flat, unresponsive, or not himself in a way that doesn't pass.</div></div>
+        <div class="eitem"><div class="sym">Belly distension</div><div class="d">A swelling or hard abdomen, with restlessness or retching — call immediately.</div></div>
+      </div>
+      <div class="efoot">During clinic hours, call <b>Thornwood</b>. Otherwise, go straight to the <b>emergency veterinary hospital</b> — these signs are the ones the clinic named directly.</div>
+    </div>
+  </section>
+
+  <!-- Lumps -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Lumps being watched</span>
+      <span class="sec-note">All currently benign or low-concern. The job is to notice change.</span>
+    </div>
+    <div class="lumps">
+      <div class="lump" style="--c: var(--ochre)">
+        <div class="loc">Right cheek</div>
+        <h4>The new cheek bump</h4>
+        <p>A ~2 mm soft pink growth, present and unchanged for months. Likely a benign skin tag — but it carries some features of a mast cell tumor, so it's the one to watch closely.</p>
+        <div class="flag">Watch for growth <b>or</b> shrinking. If it changes, have it aspirated.</div>
+      </div>
+      <div class="lump" style="--c: var(--moss)">
+        <div class="loc">Armpit &amp; groin</div>
+        <h4>The fatty lumps</h4>
+        <p>Small firm lumps in the right armpit and flank fold, sampled in August 2025 and confirmed as <b>lipomas</b> — harmless fatty growths. They shouldn't bother him.</p>
+        <div class="flag">Note any that grow or change shape.</div>
+      </div>
+      <div class="lump" style="--c: var(--accent)">
+        <div class="loc">Base of left ear</div>
+        <h4>The ear swelling</h4>
+        <p>A hematoma (a fluid pocket) was drained in August 2025. It may slowly refill as the body reabsorbs it — that's expected.</p>
+        <div class="flag">Fine to monitor unless it bothers him or grows quickly.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trend watches -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Trends to track</span>
+      <span class="sec-note">Slow changes that say as much as any single bad day.</span>
+    </div>
+    <div class="watches">
+      <div class="watch">
+        <div class="k">Weight</div>
+        <h4>Holding at the ideal</h4>
+        <p>Luke came down about <b class="num">20 lb</b> from his May 2025 peak to a healthy <b class="num">79.1 lb</b> — exactly where the team wants him. That drop was a <b>good</b> thing. But further <b>unintentional</b> loss from here should prompt a closer look.</p>
+      </div>
+      <div class="watch">
+        <div class="k">Breathing at rest</div>
+        <h4>The resting breath rate</h4>
+        <p>Because of his heart, his breathing when fully at rest or asleep is worth a glance. <b>Calm, even, unlabored</b> is the baseline. A sustained climb in resting rate, or any effort to breathe, is an early heart-fluid warning.</p>
+      </div>
+      <div class="watch">
+        <div class="k">Carrot count</div>
+        <h4>His own QoL meter</h4>
+        <p>The number of carrots Luke asks for each day is the household's quietest, most reliable signal. <b>A drop in carrot count tends to come hours to days before</b> any other sign he's feeling off. Keep counting.</p>
+      </div>
+      <div class="watch">
+        <div class="k">Appetite &amp; mobility</div>
+        <h4>Eating &amp; moving</h4>
+        <p>He's a devoted eater — a <b>real loss of appetite</b> is out of character and worth noting. With his arthritis, track whether he's rising, walking, and settling about as usual, or noticeably more sore.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily checklist -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">The quick daily check</span>
+      <span class="sec-note">Thirty seconds of noticing. Most days, all green.</span>
+    </div>
+    <div class="checks">
+      <div class="crow"><span class="box"></span><span class="ctext"><b>Breathing</b> looks calm and unlabored at rest</span><span class="freq">daily</span></div>
+      <div class="crow"><span class="box"></span><span class="ctext"><b>Ate his meals</b> and worked the snack board — carrots requested</span><span class="freq">daily</span></div>
+      <div class="crow"><span class="box"></span><span class="ctext">Took <b>both Lasix doses</b> ~12 hours apart, plus the rest of his meds</span><span class="freq">daily</span></div>
+      <div class="crow"><span class="box"></span><span class="ctext">Moving, rising, and settling about as usual — <b>gums pink</b></span><span class="freq">daily</span></div>
+      <div class="crow"><span class="box"></span><span class="ctext"><b>Cheek bump</b> looks the same — no growth or shrinking</span><span class="freq">weekly</span></div>
+      <div class="crow"><span class="box"></span><span class="ctext"><b>Weight</b> steady — no quiet drift down</span><span class="freq">weekly</span></div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Who to call</span>
+      <span class="sec-note">Keep both numbers where a sitter can find them.</span>
+    </div>
+    <div class="contacts">
+      <div class="contact">
+        <div class="k">During clinic hours</div>
+        <div class="name">Thornwood Veterinary Clinic &amp; Kennel</div>
+        <div class="line">1501 Buttrick Ave. SE · Ada, MI 49301</div>
+        <div class="tel">(616) 676-1251</div>
+      </div>
+      <div class="contact">
+        <div class="k">After hours · emergencies</div>
+        <div class="name">Local emergency veterinary hospital</div>
+        <div class="line">For nights, weekends, and the red-box signs above.</div>
+        <div class="fill">Fill in: ER name &amp; phone __________</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dignity note -->
+  <div class="closing">
+    <div class="lbl">A gentle note on quality of life</div>
+    <p>Luke is a stable geriatric dog who is, by every measure, well cared for. The goal of this page is comfort and early notice — not alarm. The clinic has also said, plainly and kindly, that if an emergent event happens or his quality of life is truly declining, it is reasonable to let him go peacefully. Watching closely is how that decision, when it comes, gets to be made with love rather than in a rush.</p>
+  </div>
+
+  <footer>
+    <span><span class="acc">LUKE VONDOG</span> · WHAT TO WATCH FOR</span>
+    <span>SOURCE: THORNWOOD VETERINARY RECORD · OWNER NOTES</span>
+  </footer>
+
+</div>
+</body>
+</html>

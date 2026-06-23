@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — Medical Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:       #f6f1e6;
+  --paper-2:     #efe9da;
+  --paper-card:  #ffffff;
+  --ink:         #1a1916;
+  --ink-2:       #353029;
+  --ink-mute:    #6b6457;
+  --ink-faint:   #9a9180;
+  --rule:        #d8cfba;
+  --rule-soft:   #e7dec9;
+  --accent:      #2a4a52;   /* teal — visits */
+  --ochre:       #8a6a1e;   /* labs */
+  --burgundy:    #6b2a2a;   /* acute */
+  --plum:        #5c3b5e;   /* medication */
+  --moss:        #4a5d2b;   /* weight / preventive */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #2a2620;
+  font-family: "Source Serif 4", Georgia, serif;
+  color: var(--ink);
+  font-feature-settings: "kern", "onum";
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 920px;
+  margin: 28px auto;
+  background: var(--paper);
+  padding: 48px 56px 40px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.page::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(120,90,40,0.05), transparent 40%),
+    radial-gradient(at 92% 96%, rgba(60,80,80,0.05), transparent 40%);
+}
+
+/* ===== HEADER ===== */
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 32px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+}
+.eyebrow .acc { color: var(--accent); }
+
+h1.title {
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+h1.title em { font-style: normal; color: var(--accent); }
+
+.sub {
+  font-family: "Newsreader", serif;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.meta-stamp {
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  line-height: 1.8;
+}
+.meta-stamp .v { color: var(--ink); font-weight: 600; }
+
+/* ===== INTRO / LEGEND ===== */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.intro h2 {
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+.intro h2 em { color: var(--accent); font-style: normal; }
+.intro p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 10px;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.legend .sw {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend .sw.fut {
+  background: var(--paper);
+  border: 1.5px dashed var(--ink-faint);
+}
+
+/* ===== AT-A-GLANCE STATS ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 36px;
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+}
+.stat {
+  padding: 14px 18px;
+  border-right: 1px solid var(--rule);
+}
+.stat:last-child { border-right: none; }
+.stat .l {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+.stat .v {
+  font-family: "Newsreader", serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.stat .v .u {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-left: 3px;
+}
+.stat .d {
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  padding-left: 154px;          /* date col (130) + gap to rail */
+  padding-bottom: 8px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 154px;
+  width: 2px;
+  background: var(--ink);
+}
+
+/* Year band — wide horizontal divider that breaks the rail */
+.year-band {
+  position: relative;
+  margin: 4px 0 18px -154px;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: 154px 1fr;
+  align-items: center;
+  z-index: 2;
+}
+.year-band:first-child { margin-top: 0; }
+.year-band .yr {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 5px 14px;
+  display: inline-block;
+  justify-self: end;
+  margin-right: -14px;     /* span across the rail */
+  border-radius: 2px;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.year-band .rule {
+  height: 1px;
+  background: var(--rule);
+  margin-left: 28px;
+}
+
+/* Event row */
+.event {
+  position: relative;
+  margin: 14px 0 18px;
+  display: block;
+}
+
+/* Date pill — outside the rail to the LEFT */
+.event .date {
+  position: absolute;
+  left: -154px;
+  top: 3px;
+  width: 130px;
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-right: 6px;
+  line-height: 1.35;
+}
+.event .date .sub {
+  display: block;
+  color: var(--ink-mute);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+  font-size: 9px;
+}
+
+/* Marker dot on the rail */
+.event .dot {
+  position: absolute;
+  left: -16px;             /* relative to .timeline padding-left → on rail */
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  z-index: 2;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+/* Color by type */
+.event.visit   .dot { background: var(--accent);  border-color: var(--accent); }
+.event.lab     .dot { background: var(--ochre);   border-color: var(--ochre); }
+.event.acute   .dot { background: var(--burgundy);border-color: var(--burgundy); width: 18px; height: 18px; left: -18px; top: 4px; }
+.event.med     .dot { background: var(--plum);    border-color: var(--plum); }
+.event.weight  .dot { background: var(--moss);    border-color: var(--moss); }
+.event.prev    .dot { background: var(--paper); border-color: var(--ink-mute); }
+.event.future  .dot { background: var(--paper); border-color: var(--ink-mute); border-style: dashed; }
+
+/* Card */
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  padding: 12px 16px 13px;
+  margin-left: 4px;
+  border-left: 3px solid var(--ink);
+  position: relative;
+}
+.event.visit   .card { border-left-color: var(--accent); }
+.event.lab     .card { border-left-color: var(--ochre); }
+.event.acute   .card { border-left-color: var(--burgundy); background: #fbf5ef; }
+.event.med     .card { border-left-color: var(--plum); }
+.event.weight  .card { border-left-color: var(--moss); }
+.event.prev    .card { border-left-color: var(--ink-mute); background: transparent; border-style: dashed; border-left-style: solid; }
+.event.future  .card { border: 1px dashed var(--ink-faint); background: transparent; opacity: 0.92; }
+
+.card .type {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 4px;
+}
+.event.visit   .card .type { color: var(--accent); }
+.event.lab     .card .type { color: var(--ochre); }
+.event.acute   .card .type { color: var(--burgundy); }
+.event.med     .card .type { color: var(--plum); }
+.event.weight  .card .type { color: var(--moss); }
+
+.card .ti {
+  font-family: "Newsreader", serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.22;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.card .det {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0;
+}
+.card .det b { color: var(--ink); font-weight: 600; }
+.card .det .mn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-2);
+  letter-spacing: 0.01em;
+}
+
+/* Optional small chips for vitals */
+.vitals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+}
+.vit {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+.vit b { color: var(--ink); font-weight: 600; }
+.vit.flag { background: #ecd6d0; color: #6e2616; }
+.vit.flag b { color: #6e2616; }
+.vit.ok { background: #e3ead8; color: #3b5021; }
+.vit.ok b { color: #3b5021; }
+.vit.watch { background: #f3e5c2; color: #6e4d10; }
+.vit.watch b { color: #6e4d10; }
+
+/* Tag */
+.tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  vertical-align: 0.1em;
+  margin-left: 4px;
+}
+.tag.open   { background: #d8e3ea; color: #234956; border-color: rgba(35,73,86,0.2); }
+.tag.flag   { background: #f3e5c2; color: #6e4d10; border-color: rgba(110,77,16,0.2); }
+.tag.crit   { background: #ecd6d0; color: #6e2616; border-color: rgba(110,38,22,0.2); }
+
+/* ===== NUMBERS OVER TIME ===== */
+.numbers {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+}
+.numbers .nh {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+.numbers .nh h2 {
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  margin: 0 0 4px;
+}
+.numbers .nh h2 em { color: var(--accent); font-style: normal; }
+.numbers .nh p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.panel {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  padding: 18px 22px 18px;
+  margin-bottom: 22px;
+}
+.panel .ph {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule-soft);
+  padding-bottom: 9px;
+}
+.panel .ph .title {
+  font-family: "Newsreader", serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.panel .ph .title .src {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-left: 10px;
+  font-weight: 400;
+}
+.panel .ph .meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.panel .pn {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 12px 0 0;
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule);
+}
+.panel .pn b { color: var(--ink); font-weight: 600; }
+
+.chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-svg text { font-family: "JetBrains Mono", monospace; fill: var(--ink-mute); }
+.chart-svg .axis-line { stroke: var(--rule); stroke-width: 1; }
+.chart-svg .grid-line { stroke: var(--rule-soft); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart-svg .ref-band { fill: rgba(74,93,43,0.13); }
+.chart-svg .ref-line { stroke: rgba(74,93,43,0.45); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-svg .axis-tick { font-size: 9px; letter-spacing: 0.08em; }
+.chart-svg .point-lbl { font-size: 10px; font-weight: 600; fill: var(--ink); font-family: "Newsreader", serif; letter-spacing: 0; }
+.chart-svg .anno { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--ink-mute); }
+.chart-svg .anno-line { stroke: var(--ink-mute); stroke-width: 0.8; stroke-dasharray: 2 2; }
+
+/* Small multiples for renal */
+.smalls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.smalls .small {
+  padding: 6px 14px 10px;
+  border-right: 1px solid var(--rule-soft);
+}
+.smalls .small:last-child { border-right: none; }
+.smalls .small .lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.smalls .small .lbl .nm {
+  font-family: "Newsreader", serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.smalls .small .lbl .ref {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+.smalls .small .latest {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+  margin-top: 4px;
+}
+.smalls .small .latest .v { font-family: "Newsreader", serif; font-size: 13px; color: var(--ink); font-weight: 600; margin-right: 4px; }
+.smalls .small .latest.flag .v { color: var(--burgundy); }
+.smalls .small .latest.watch .v { color: var(--ochre); }
+.smalls .small .latest.ok .v { color: var(--moss); }
+
+/* Bullet rows for hematology */
+.bullets {
+  display: flex;
+  flex-direction: column;
+}
+.bullet-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.bullet-row:last-child { border-bottom: none; }
+.bullet-row .b-nm {
+  font-family: "Newsreader", serif;
+  font-size: 14px;
+  color: var(--ink);
+}
+.bullet-row .b-nm .ref {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* Two-column for VHS gauge + hematology */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 22px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+footer .doc { color: var(--ink); font-weight: 600; }
+footer .acc { color: var(--accent); }
+
+@media print {
+  html, body { background: #fff; }
+  .page { box-shadow: none; margin: 0 auto; width: 8.5in; padding: 0.45in 0.55in; }
+  @page { size: letter; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<article class="page" data-screen-label="Luke Timeline">
+  <header class="head">
+    <div>
+      <div class="eyebrow"><span class="acc">VETERINARY CHRONOLOGY</span> · LUKE MEDICAL COMPENDIUM · MAY 2026</div>
+      <h1 class="title">A medical <em>timeline</em>.</h1>
+      <div class="sub">Luke VonDog · 12 yr · Neutered male Weimaraner · BCS 5 / 9</div>
+    </div>
+    <div class="meta-stamp">
+      <div>Microchip · <span class="v">941000016858399</span></div>
+      <div>Thornwood Client · <span class="v">8077</span></div>
+      <div>Primary · <span class="v">K. Denney, DVM · Dr. G</span></div>
+    </div>
+  </header>
+
+  <div class="intro">
+    <div>
+      <h2>Ten years on a <em>single spine</em>.</h2>
+      <p>From rescue intake through today — every visit, lab panel, surgery, acute event, and medication change that matters, in the order it happened. Dates on the left. Color marks the kind of event. Read top-to-bottom.</p>
+    </div>
+    <div class="legend">
+      <span class="sw" style="background:var(--accent)"></span><span>Vet visit / exam</span>
+      <span class="sw" style="background:var(--ochre)"></span><span>Lab panel</span>
+      <span class="sw" style="background:var(--burgundy)"></span><span>Acute event</span>
+      <span class="sw" style="background:var(--plum)"></span><span>Medication change</span>
+      <span class="sw" style="background:var(--moss)"></span><span>Weight / preventive</span>
+      <span class="sw fut"></span><span>Future / scheduled</span>
+    </div>
+  </div>
+
+  <!-- At a glance -->
+  <div class="stats">
+    <div class="stat">
+      <div class="l">Span</div>
+      <div class="v">12 yro</div>
+      <div class="d">DOB May 2014 → May 2026</div>
+    </div>
+    <div class="stat">
+      <div class="l">Major events</div>
+      <div class="v">21</div>
+      <div class="d">visits · labs · surgery · acute · meds</div>
+    </div>
+    <div class="stat">
+      <div class="l">Weight today</div>
+      <div class="v">79.1<span class="u">lb</span></div>
+      <div class="d">↓ 18.9 lb in 10 mo · ideal</div>
+    </div>
+    <div class="stat">
+      <div class="l">Open questions</div>
+      <div class="v">4</div>
+      <div class="d">renal · liver · cheek mass · Lyme</div>
+    </div>
+  </div>
+
+  <!-- ===================== TIMELINE ===================== -->
+  <div class="timeline">
+
+    <!-- ============ ORIGIN ============ -->
+    <div class="year-band">
+      <span class="yr">2014 — 2015</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event weight">
+      <div class="date">MAY 31, 2014<span class="sub">date of birth</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Origin</div>
+        <h3 class="ti">Luke is born</h3>
+        <p class="det">Blue Weimaraner. Microchip 941000016858399. Adopted by the Delaine family roughly a year and a half later through a rescue group.</p>
+      </div>
+    </div>
+
+    <!-- ============ 2016 ============ -->
+    <div class="year-band">
+      <span class="yr">2016</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event visit">
+      <div class="date">JAN 20, 2016<span class="sub">first Thornwood visit</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Vet visit · rescue intake exam</div>
+        <h3 class="ti">First exam at Thornwood</h3>
+        <p class="det">"Owned 1 month — rescue group." Self-trauma erythema bilaterally in axillas, groin, medial flanks. Coat scar on dorso-lateral thoracolumbar area. Diet switch to Kirkland salmon discussed. <b>Cephalexin 500 mg BID × 14 d</b> dispensed for dermatitis.</p>
+        <div class="vitals">
+          <span class="vit"><b>Tentative dx</b> dermatitis</span>
+          <span class="vit"><b>Tx</b> Depo-Medrol 60 mg + PF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event acute">
+      <div class="date">APR 26, 2016<span class="sub">adverse reaction</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Acute · medication reaction</div>
+        <h3 class="ti">Adverse reaction to topical flea/tick (Vectra)</h3>
+        <p class="det">Listless, sad, abnormal tail position ("curls to the right") within hours of application. Dr. Knopp advised 24-hour watch, then wash off with Dawn if no change. Resolved without escalation.</p>
+      </div>
+    </div>
+
+    <!-- ============ 2018 ============ -->
+    <div class="year-band">
+      <span class="yr">2018</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event visit">
+      <div class="date">NOV 16, 2018<span class="sub">surgical</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Surgery · first dental cleaning</div>
+        <h3 class="ti">First dental cleaning under anesthesia</h3>
+        <p class="det">Butorphanol + acepromazine pre-med, propofol induction. No concerning pre-anesthetic bloodwork or UA. Recovery uneventful — "100% back to normal" by the following weekend.</p>
+      </div>
+    </div>
+
+    <!-- ============ 2020 ============ -->
+    <div class="year-band">
+      <span class="yr">2020</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event acute">
+      <div class="date">OCT 21, 2020<span class="sub">surgical · masses</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Surgery · dental + mass removals</div>
+        <h3 class="ti">Dental cleaning + 3 mass removals</h3>
+        <p class="det">Pre-op: one small dermal mass on top of head, one on left lateral thorax, and a 1 cm subdermal mass on R caudal pelvic limb. All three excised. Pre-anesthetic bloodwork clean. Hydromorphone + dexdomitor IV, Cerenia, Rimadyl pre-meds; 18g RCV IV catheter; 11.0 mm ETT.</p>
+        <div class="vitals">
+          <span class="vit"><b>Histopath</b> 3 of 3 benign</span>
+          <span class="vit"><b>Rimadyl</b> 3-day post-op</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2022 ============ -->
+    <div class="year-band">
+      <span class="yr">2022</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event visit">
+      <div class="date">APR 19, 2022<span class="sub">minor procedure</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Procedure · punch biopsy</div>
+        <h3 class="ti">6 mm punch biopsy of head growth</h3>
+        <p class="det">Sedation with butorphanol + dexdomitor IV. Growth excised with 6 mm punch, closed with 3-0 Monocryl single buried stitch + skin glue. Anal glands expressed (left was full), nails trimmed under sedation. Sample sent to IDEXX Reference. <b>Reported as benign.</b></p>
+        <div class="vitals">
+          <span class="vit"><b>Weight</b> 76.0 lb</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2023 ============ -->
+    <div class="year-band">
+      <span class="yr">2023</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event med">
+      <div class="date">SEP 6, 2023<span class="sub">allergy management</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Vet visit · pruritus flare</div>
+        <h3 class="ti">Cytopoint not holding · Apoquel started</h3>
+        <p class="det">"Aged significantly since Sam passed." Belly rash, red paws, eye discharge, face-rubbing, foot-licking. Augmentin × 2 doses given at home by partner. <b>Apoquel 16 mg BID × 7 d, then daily × 14 d</b> begun via outside pharmacy. Owner notes inflammed joints, day-to-day trouble.</p>
+        <div class="vitals">
+          <span class="vit"><b>Weight</b> 88.5 lb</span>
+          <span class="vit"><b>New med</b> Apoquel 16 mg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event lab">
+      <div class="date">SEP 7, 2023<span class="sub">earliest blood baseline</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">IDEXX panel · senior profile</div>
+        <h3 class="ti">Microcytic anemia documented</h3>
+        <p class="det">Earliest available blood baseline. Renal markers unremarkable. Anemia is the only outlier; it would resolve on every subsequent draw.</p>
+        <div class="vitals">
+          <span class="vit flag"><b>HCT</b> 32.0 L</span>
+          <span class="vit flag"><b>MCV</b> 50 L</span>
+          <span class="vit"><b>Platelets</b> 381</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event acute">
+      <div class="date">OCT 30, 2023<span class="sub">cardiac · lymphoma workup</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Major workup · radiographs · ultrasound · cytology</div>
+        <h3 class="ti">Enlarged heart & multi-site lymphadenopathy</h3>
+        <p class="det">L submandibular + both popliteal lymph nodes enlarged. 3-view thoracic radiographs: <b>VHS 11.39</b> (normal 8.7–10.7) — suspected heart disease. Moderately increased bronchointerstitial pattern. Abdominal ultrasound clean. Lymph-node FNA sent to rule out lymphoma. Rimadyl held pending results.</p>
+        <div class="vitals">
+          <span class="vit flag"><b>VHS</b> 11.39</span>
+          <span class="vit"><b>Suspected</b> heart disease</span>
+          <span class="vit watch"><b>R/o</b> lymphoma</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event med">
+      <div class="date">NOV 3, 2023<span class="sub">turning point</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Biopsy results · medication change</div>
+        <h3 class="ti">Lymphoma ruled out · Lasix trial begun</h3>
+        <p class="det">FNA cytology negative for lymphoma. Presumed cardiac diagnosis (no cardiology workup elected — cost). <b>Furosemide (Lasix) 50 mg trial started</b> — 14 tablets dispensed. Response to Lasix would later become one of the pillars of the working cardiac diagnosis.</p>
+        <div class="vitals">
+          <span class="vit ok">Lymphoma · ruled out</span>
+          <span class="vit"><b>New med</b> Furosemide 50 mg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2024 ============ -->
+    <div class="year-band">
+      <span class="yr">2024</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event visit">
+      <div class="date">MAY 7, 2024<span class="sub">multi-issue · cardiac follow-up</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Vet visit · cardiac recheck</div>
+        <h3 class="ti">Broken canine 104 · R ear hematoma · stable VHS</h3>
+        <p class="det">Recheck thoracic radiographs: <b>VHS stable at 11.34</b>, no heart failure, lungs normal. R-ear pinna drained (22g catheter, 1.0 mL Depo-Medrol). Cytopoint 90 mg SC. Fractured upper-right canine with pulp exposure noted — monitor for discoloration or licking. ~3-4 mm benign cyst R lateral stifle.</p>
+        <div class="vitals">
+          <span class="vit"><b>Weight</b> 87.5 lb</span>
+          <span class="vit ok"><b>VHS</b> 11.34 stable</span>
+          <span class="vit watch"><b>Fractured tooth</b> 104</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event lab">
+      <div class="date">SEP 21, 2024<span class="sub">stable baseline</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">IDEXX panel · annual</div>
+        <h3 class="ti">Anemia resolved · clean chemistry</h3>
+        <p class="det">The reference point against which the 2025 trajectory is read. Hematology fully normal. Renal markers comfortably inside range.</p>
+        <div class="vitals">
+          <span class="vit ok"><b>Creatinine</b> 1.0</span>
+          <span class="vit ok"><b>BUN</b> 19</span>
+          <span class="vit ok"><b>SDMA</b> 11</span>
+          <span class="vit ok"><b>ALT</b> 46</span>
+          <span class="vit ok"><b>Phos</b> 4.3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2025 ============ -->
+    <div class="year-band">
+      <span class="yr">2025</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event lab">
+      <div class="date">MAR 27, 2025<span class="sub">lipase spike</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">IDEXX panel</div>
+        <h3 class="ti">Lipase &gt; 5× upper reference</h3>
+        <p class="det">Pancreatitis-range lipase, mild bilirubin elevation. Dr. G noted "early changes to his gallbladder, potentially his liver." Both findings would resolve by September.</p>
+        <div class="vitals">
+          <span class="vit flag"><b>Lipase</b> 1,382</span>
+          <span class="vit flag"><b>Bilirubin</b> 1.4 H</span>
+          <span class="vit watch"><b>ALT</b> 121</span>
+          <span class="vit watch"><b>Creatinine</b> 1.2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIVOT EVENT: acute respiratory + amantadine start -->
+    <div class="event acute">
+      <div class="date">MAY 14, 2025<span class="sub">acute · regimen pivot</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Acute event · respiratory · pain</div>
+        <h3 class="ti">Labored breathing &amp; right-rear lameness</h3>
+        <p class="det">24–36 h of increased respiratory rate and effort with lethargy. Right-rear lameness flagged by owner. Ketamine 0.25 mL SQ given in clinic. <b>Amantadine 100 mg/day started.</b> Owner inquired about pelvic radiographs; Dr. Denney declined ("risks of sedation do not outweigh the benefits"). Xrays and ultrasound deferred in favor of quality of life.</p>
+        <div class="vitals">
+          <span class="vit"><b>Weight</b> 98.0 lb</span>
+          <span class="vit flag"><b>New med</b> Amantadine 100 mg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event visit">
+      <div class="date">JUN 25, 2025<span class="sub">Cytopoint</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Quick visit · injection only</div>
+        <h3 class="ti">Cytopoint 100 mg SQ scruff</h3>
+        <p class="det">Scheduled itch-management injection. No additional concerns flagged.</p>
+        <div class="vitals">
+          <span class="vit"><b>Weight</b> 90.0 lb</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event visit">
+      <div class="date">AUG 1, 2025<span class="sub">Thornwood</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Vet visit · lipoma cytology · ear hematoma</div>
+        <h3 class="ti">Lipoma cluster confirmed · ear hematoma drained</h3>
+        <p class="det">1.5 mL hemorrhagic fluid drained from L ear base. FNA of R axilla / R flank: <b>lipoma confirmed</b>. Cytopoint 90 mg SC, Librela 20 mg SC. Gabapentin discussed for future use — not started.</p>
+        <div class="vitals">
+          <span class="vit ok"><b>Weight</b> 89.0 lb</span>
+          <span class="vit ok">↓ 9 lb in 79 d</span>
+          <span class="vit"><b>Cytopoint</b> 90 mg</span>
+          <span class="vit"><b>Librela</b> 20 mg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event lab">
+      <div class="date">SEP 11, 2025<span class="sub">IDEXX · acc. 1919482016</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">IDEXX panel · renal threshold</div>
+        <h3 class="ti">Renal markers cross the threshold</h3>
+        <p class="det"><b>IRIS Stage 2 CKD established.</b> Bilirubin and lipase fully resolved. IDEXX note: sample with hemolysis 2+ and lipemia 1+; "recommended next step: urinalysis."</p>
+        <div class="vitals">
+          <span class="vit flag"><b>Creatinine</b> 1.8 H</span>
+          <span class="vit flag"><b>BUN</b> 43 H</span>
+          <span class="vit watch"><b>SDMA</b> 13</span>
+          <span class="vit watch"><b>Phos</b> 5.1</span>
+          <span class="vit flag"><b>ALT</b> 128 H</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event med">
+      <div class="date">SEP 12, 2025<span class="sub">email · Dr. Denney</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Medication discussion</div>
+        <h3 class="ti">Renal–pain trade-off named explicitly</h3>
+        <p class="det">Discussed lowering carprofen given creatinine rise. <b>Lasix not safe to stop</b>: "discontinuing Lasix is considered high-risk for a life-threatening respiratory event." Carprofen reduction discussed — not yet enacted as of March 2026. <span class="tag flag">needs confirmation</span></p>
+      </div>
+    </div>
+
+    <div class="event visit">
+      <div class="date">NOV 4, 2025<span class="sub">monitoring</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Owner-initiated check-in</div>
+        <h3 class="ti">New lateral bumps reported</h3>
+        <p class="det">Owner emailed photos of a few new "bumps" noted the prior week. Clinic advised monitor; pairs with prior lipoma findings.</p>
+      </div>
+    </div>
+
+    <!-- ============ 2026 ============ -->
+    <div class="year-band">
+      <span class="yr">2026</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="event prev">
+      <div class="date">FEB 9, 2026<span class="sub">preventive</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Lab · fecal float</div>
+        <h3 class="ti">Fecal — no parasites seen</h3>
+        <p class="det">Routine semi-annual screen.</p>
+      </div>
+    </div>
+
+    <div class="event visit">
+      <div class="date">FEB 20, 2026<span class="sub">Librela · ketamine</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Quick visit · pain management</div>
+        <h3 class="ti">Ketamine 0.2 mL SQ · medication pick-up</h3>
+        <p class="det">Brief in-clinic dose with refills of full regimen (Lasix, Rimadyl, Amantadine).</p>
+      </div>
+    </div>
+
+    <div class="event visit">
+      <div class="date">MAR 4, 2026<span class="sub">Librela · refills</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Quick visit</div>
+        <h3 class="ti">Librela 20 mg SC · refill pickup</h3>
+        <p class="det">Pain management on schedule. Owner picked up Rimadyl, Lasix, and Amantadine.</p>
+        <div class="vitals">
+          <span class="vit"><b>Weight</b> 79.1 lb</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event visit">
+      <div class="date">MAR 9, 2026<span class="sub">annual · vaccines</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Vet visit · annual physical</div>
+        <h3 class="ti">Stable geriatric · at ideal weight · new cheek mass</h3>
+        <p class="det">Cytopoint 80 mg SC. Vaccines: rabies (3 yr), canine influenza, leptospirosis, oral bordetella. New ~2 mm soft pink dermal mass on R lateral cheek — present 6 mo, monitor for growth. Dr. Denney: "If he continues to lose, we should look into that further."</p>
+        <div class="vitals">
+          <span class="vit ok"><b>Weight</b> 79.1 lb</span>
+          <span class="vit ok"><b>BCS</b> 5 / 9</span>
+          <span class="vit ok">↓ 18.9 lb in 10 mo</span>
+          <span class="vit watch"><b>BUN</b> 35 (in-house)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event med">
+      <div class="date">MAR 19 – 20, 2026<span class="sub">email · monitoring</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Client communication</div>
+        <h3 class="ti">Cheek lump — owner photo follow-up</h3>
+        <p class="det">Owner inquired about FNA cost for the new cheek mass; sent updated photos. Per Dr. Denney: lump has decreased, become flatter; reasonable to continue monitoring as long as Luke isn't bothered by it.</p>
+      </div>
+    </div>
+
+    <div class="event weight">
+      <div class="date">MAY 14, 2026<span class="sub">today</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Document of record</div>
+        <h3 class="ti">Luke Medical Compendium v3.0 issued</h3>
+        <p class="det">Care reference compiled for Thornwood, Wild Biome, and any future provider. Snapshot of the regimen, the trajectory, and the open questions sits as of this date.</p>
+      </div>
+    </div>
+
+    <!-- ===== FUTURE ===== -->
+    <div class="event future">
+      <div class="date">JUL – AUG 2026<span class="sub">travel</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Future · travel</div>
+        <h3 class="ti">Bozeman, Montana · ~ 4,820 ft</h3>
+        <p class="det">Two-month stay at altitude. Pre-travel window for an echo / NT-proBNP / urinalysis decision. Bozeman provider will receive Luke Medical Compendium as the basis for an introductory visit.</p>
+      </div>
+    </div>
+
+    <div class="event future">
+      <div class="date">AUG 9, 2026<span class="sub">due</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Future · preventive</div>
+        <h3 class="ti">Fecal exam (float, semi-annual)</h3>
+        <p class="det">Routine reminder from Thornwood.</p>
+      </div>
+    </div>
+
+    <div class="event future">
+      <div class="date">SEP 9, 2026<span class="sub">due</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Future · preventive</div>
+        <h3 class="ti">Bordetella oral booster</h3>
+        <p class="det">Semi-annual. Pairs with the next lab draw window.</p>
+      </div>
+    </div>
+
+    <div class="event future">
+      <div class="date">SEP 11, 2026<span class="sub">due</span></div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="type">Future · scheduled lab draw</div>
+        <h3 class="ti">Heartworm · Lyme · Anaplasma · Ehrlichia</h3>
+        <p class="det">Annual screen alongside repeat IDEXX panel. Lyme vaccine remains overdue since 2021 — <span class="tag open">clarify</span></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== NUMBERS OVER TIME ===================== -->
+  <section class="numbers" data-screen-label="Numbers over time">
+    <div class="nh">
+      <div>
+        <div class="eyebrow"><span class="acc">NUMBERS OVER TIME</span> · LAB &amp; VITAL TRENDS</div>
+        <h2>What the <em>numbers</em> say.</h2>
+        <p>Five views, one chronology. Each chart pulls from the labs and weights on the timeline above. Reference bands are shaded green; flags use the same color language as the events.</p>
+      </div>
+      <div class="legend">
+        <span class="sw" style="background:#e3ead8; border:1px solid rgba(74,93,43,0.3); border-radius:2px; height:10px"></span><span>Reference range</span>
+        <span class="sw" style="background:var(--ink)"></span><span>Measured value</span>
+        <span class="sw" style="background:var(--burgundy)"></span><span>Above reference</span>
+        <span class="sw" style="background:var(--moss)"></span><span>In reference / target</span>
+      </div>
+    </div>
+
+    <!-- ====== PANEL 1: BODY WEIGHT — full-width line chart ====== -->
+    <div class="panel">
+      <div class="ph">
+        <div class="title">Body weight <span class="src">lb · in-clinic scale</span></div>
+        <div class="meta">2016 – 2026 · 10 measurements</div>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 760 270" preserveAspectRatio="xMidYMid meet">
+        <!-- Ideal band -->
+        <rect class="ref-band" x="50" y="120" width="680" height="20"/>
+        <text x="725" y="134" text-anchor="end" class="anno" fill="#4a5d2b">IDEAL 78–82 LB</text>
+
+        <!-- Y grid -->
+        <line class="grid-line" x1="50" y1="30"  x2="730" y2="30"/>
+        <line class="grid-line" x1="50" y1="80"  x2="730" y2="80"/>
+        <line class="grid-line" x1="50" y1="180" x2="730" y2="180"/>
+
+        <!-- Y axis labels -->
+        <text x="44" y="34"  text-anchor="end" class="axis-tick">100</text>
+        <text x="44" y="84"  text-anchor="end" class="axis-tick">90</text>
+        <text x="44" y="134" text-anchor="end" class="axis-tick">80</text>
+        <text x="44" y="184" text-anchor="end" class="axis-tick">70</text>
+        <text x="44" y="234" text-anchor="end" class="axis-tick">60</text>
+
+        <!-- X axis -->
+        <line class="axis-line" x1="50" y1="230" x2="730" y2="230"/>
+        <g>
+          <line class="axis-line" x1="50"    y1="230" x2="50"    y2="234"/>
+          <line class="axis-line" x1="179.5" y1="230" x2="179.5" y2="234"/>
+          <line class="axis-line" x1="309"   y1="230" x2="309"   y2="234"/>
+          <line class="axis-line" x1="438.6" y1="230" x2="438.6" y2="234"/>
+          <line class="axis-line" x1="568.1" y1="230" x2="568.1" y2="234"/>
+          <line class="axis-line" x1="697.6" y1="230" x2="697.6" y2="234"/>
+          <text x="50"    y="248" text-anchor="middle" class="axis-tick">2016</text>
+          <text x="179.5" y="248" text-anchor="middle" class="axis-tick">2018</text>
+          <text x="309"   y="248" text-anchor="middle" class="axis-tick">2020</text>
+          <text x="438.6" y="248" text-anchor="middle" class="axis-tick">2022</text>
+          <text x="568.1" y="248" text-anchor="middle" class="axis-tick">2024</text>
+          <text x="697.6" y="248" text-anchor="middle" class="axis-tick">2026</text>
+        </g>
+
+        <!-- Event annotation lines -->
+        <line class="anno-line" x1="361.4" y1="24" x2="361.4" y2="230"/>
+        <text x="361.4" y="18" text-anchor="middle" class="anno">SURGERY '20</text>
+        <line class="anno-line" x1="557.3" y1="24" x2="557.3" y2="230"/>
+        <text x="557.3" y="18" text-anchor="middle" class="anno">LASIX '23</text>
+
+        <!-- Soft fill under line -->
+        <path d="M 70.1,187.5 L 203.5,167.5 L 458,150 L 547.4,87.5 L 590.7,92.5 L 656.8,40 L 664,80 L 670.4,85 L 677.6,93 L 709.3,134.5 L 709.3,230 L 70.1,230 Z"
+              fill="rgba(26,25,22,0.05)" stroke="none"/>
+        <!-- Line through data -->
+        <path d="M 70.1,187.5 L 203.5,167.5 L 458,150 L 547.4,87.5 L 590.7,92.5 L 656.8,40 L 664,80 L 670.4,85 L 677.6,93 L 709.3,134.5"
+              fill="none" stroke="#1a1916" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- Data points -->
+        <g>
+          <circle cx="70.1"  cy="187.5" r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+          <circle cx="203.5" cy="167.5" r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+          <circle cx="458"   cy="150"   r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+          <circle cx="547.4" cy="87.5"  r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+          <circle cx="590.7" cy="92.5"  r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+
+          <!-- Peak — highlighted -->
+          <circle cx="656.8" cy="40" r="5" fill="#6b2a2a" stroke="#6b2a2a"/>
+          <text x="656.8" y="32" text-anchor="middle" class="point-lbl" fill="#6b2a2a">98.0 lb</text>
+          <text x="656.8" y="270" text-anchor="middle" class="anno" fill="#6b2a2a">PEAK</text>
+
+          <circle cx="664"   cy="80" r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+          <circle cx="670.4" cy="85" r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+          <circle cx="677.6" cy="93" r="3.4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+
+          <!-- Current — highlighted -->
+          <circle cx="709.3" cy="134.5" r="5" fill="#4a5d2b" stroke="#4a5d2b"/>
+          <text x="709.3" y="150" text-anchor="middle" class="point-lbl" fill="#4a5d2b">79.1 lb</text>
+          <text x="709.3" y="270" text-anchor="middle" class="anno" fill="#4a5d2b">TODAY</text>
+        </g>
+      </svg>
+      <p class="pn">Weight crept up quietly through middle age, <b>peaked at 98 lb</b> on the day of the May 2025 acute event, and has tracked steadily down since. The current reading sits at the ideal — <b>any further unintentional loss should trigger workup</b>.</p>
+    </div>
+
+    <!-- ====== PANEL 2: RENAL — small multiples (sparklines) ====== -->
+    <div class="panel">
+      <div class="ph">
+        <div class="title">Renal markers <span class="src">IDEXX panels</span></div>
+        <div class="meta">SEP '24 → MAR '26</div>
+      </div>
+      <div class="smalls">
+        <!-- Creatinine -->
+        <div class="small">
+          <div class="lbl"><span class="nm">Creatinine</span><span class="ref">REF 0.5–1.5 mg/dL</span></div>
+          <svg class="chart-svg" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid meet">
+            <rect class="ref-band" x="30" y="32" width="190" height="40"/>
+            <line class="axis-line" x1="30" y1="92" x2="220" y2="92"/>
+            <text x="30"  y="106" text-anchor="middle" class="axis-tick">SEP '24</text>
+            <text x="220" y="106" text-anchor="middle" class="axis-tick">SEP '25</text>
+            <text x="24"  y="36"  text-anchor="end"    class="axis-tick">1.5</text>
+            <text x="24"  y="74"  text-anchor="end"    class="axis-tick">0.5</text>
+            <text x="24"  y="14"  text-anchor="end"    class="axis-tick">2.0</text>
+            <path d="M 30,52 L 97.2,44 L 156.7,20" fill="none" stroke="#1a1916" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="30"    cy="52" r="3" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+            <circle cx="97.2"  cy="44" r="3" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+            <circle cx="156.7" cy="20" r="4.5" fill="#6b2a2a"/>
+            <text x="156.7" y="14" text-anchor="middle" class="point-lbl" fill="#6b2a2a">1.8</text>
+          </svg>
+          <div class="latest flag"><span class="v">1.8</span> mg/dL · Sep '25 · above ref</div>
+        </div>
+
+        <!-- BUN -->
+        <div class="small">
+          <div class="lbl"><span class="nm">BUN</span><span class="ref">REF 9–31 mg/dL</span></div>
+          <svg class="chart-svg" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid meet">
+            <rect class="ref-band" x="30" y="50.7" width="190" height="29.3"/>
+            <line class="axis-line" x1="30" y1="92" x2="220" y2="92"/>
+            <text x="30"  y="106" text-anchor="middle" class="axis-tick">SEP '24</text>
+            <text x="220" y="106" text-anchor="middle" class="axis-tick">MAR '26</text>
+            <text x="24"  y="14" text-anchor="end" class="axis-tick">60</text>
+            <text x="24"  y="54" text-anchor="end" class="axis-tick">31</text>
+            <text x="24"  y="84" text-anchor="end" class="axis-tick">9</text>
+            <path d="M 30,66.7 L 97.2,50.7 L 156.7,34.7 L 220,45.3" fill="none" stroke="#1a1916" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="30"    cy="66.7" r="3"   fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+            <circle cx="97.2"  cy="50.7" r="3"   fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+            <circle cx="156.7" cy="34.7" r="4.5" fill="#6b2a2a"/>
+            <text x="156.7" y="28" text-anchor="middle" class="point-lbl" fill="#6b2a2a">43</text>
+            <circle cx="220"   cy="45.3" r="4"   fill="#8a6a1e"/>
+            <text x="220"  y="40" text-anchor="end" class="point-lbl" fill="#8a6a1e">35</text>
+          </svg>
+          <div class="latest watch"><span class="v">35</span> mg/dL · Mar '26 · pulled back</div>
+        </div>
+
+        <!-- SDMA -->
+        <div class="small">
+          <div class="lbl"><span class="nm">SDMA</span><span class="ref">REF 0–14 µg/dL</span></div>
+          <svg class="chart-svg" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid meet">
+            <rect class="ref-band" x="30" y="36" width="190" height="56"/>
+            <line class="axis-line" x1="30" y1="92" x2="220" y2="92"/>
+            <text x="30"  y="106" text-anchor="middle" class="axis-tick">SEP '24</text>
+            <text x="220" y="106" text-anchor="middle" class="axis-tick">SEP '25</text>
+            <text x="24"  y="14" text-anchor="end" class="axis-tick">20</text>
+            <text x="24"  y="40" text-anchor="end" class="axis-tick">14</text>
+            <text x="24"  y="84" text-anchor="end" class="axis-tick">5</text>
+            <path d="M 30,48 L 156.7,40" fill="none" stroke="#1a1916" stroke-width="1.5"/>
+            <circle cx="30"    cy="48" r="3"   fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+            <circle cx="156.7" cy="40" r="4.5" fill="#8a6a1e"/>
+            <text x="156.7" y="33" text-anchor="middle" class="point-lbl" fill="#8a6a1e">13</text>
+          </svg>
+          <div class="latest watch"><span class="v">13</span> µg/dL · Sep '25 · upper end</div>
+        </div>
+      </div>
+      <p class="pn">Creatinine crossed the IRIS Stage 2 threshold at Sep '25; BUN pulled back into the watch zone by March '26; SDMA tracks slowly toward the upper bound. <b>Urinalysis with UPC ratio remains the open follow-up.</b></p>
+    </div>
+
+    <!-- ====== PANEL 3: LIVER & PANCREATIC — strip plot ====== -->
+    <div class="panel">
+      <div class="ph">
+        <div class="title">Liver &amp; pancreatic <span class="src">the March 2025 episode</span></div>
+        <div class="meta">ALT · LIPASE · BILIRUBIN</div>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid meet">
+        <!-- Three vertical strips, side by side. Each is its own metric column. -->
+        <!-- Strip layout: width 220, centered at 130, 360, 590 -->
+
+        <!-- ===== STRIP 1: ALT (ref 18-121, scale 0-200, y_top=24, y_bot=200) ===== -->
+        <g>
+          <text x="130" y="14" text-anchor="middle" class="anno" fill="#1a1916" font-weight="600">ALT · U/L</text>
+          <!-- Ref band -->
+          <rect class="ref-band" x="80" y="103.2" width="100" height="82.4"/>
+          <!-- y axis ticks -->
+          <text x="74" y="28"  text-anchor="end" class="axis-tick">200</text>
+          <text x="74" y="107" text-anchor="end" class="axis-tick">121</text>
+          <text x="74" y="190" text-anchor="end" class="axis-tick">18</text>
+          <!-- baseline -->
+          <line class="axis-line" x1="80" y1="200" x2="180" y2="200"/>
+          <!-- ref upper line -->
+          <line class="ref-line" x1="80" y1="103.2" x2="180" y2="103.2"/>
+          <!-- Data points (stacked along central x=130) -->
+          <!-- Sep '24: 46 → y = 200 - 46/200*160 = 200-36.8=163.2 -->
+          <circle cx="130" cy="163.2" r="4" fill="#f6f1e6" stroke="#1a1916" stroke-width="1.5"/>
+          <text x="138" y="166" class="axis-tick" fill="#1a1916">46 · SEP '24</text>
+          <!-- Mar '25: 121 → y = 200 - 121/200*160 = 200-96.8 = 103.2 -->
+          <circle cx="130" cy="103.2" r="4.5" fill="#8a6a1e"/>
+          <text x="138" y="106" class="axis-tick" fill="#8a6a1e">121 · MAR '25</text>
+          <!-- Sep '25: 128 → y = 200 - 128/200*160 = 200-102.4 = 97.6 -->
+          <circle cx="130" cy="97.6" r="5" fill="#6b2a2a"/>
+          <text x="138" y="93" class="axis-tick" fill="#6b2a2a">128 · SEP '25</text>
+          <!-- Caption -->
+          <text x="130" y="222" text-anchor="middle" class="anno">CREEPING UP</text>
+        </g>
+
+        <!-- ===== STRIP 2: LIPASE (ref 0-500, scale 0-1500, y_top=24, y_bot=200) ===== -->
+        <g>
+          <text x="360" y="14" text-anchor="middle" class="anno" fill="#1a1916" font-weight="600">LIPASE · U/L</text>
+          <!-- ref band 0-500 -->
+          <rect class="ref-band" x="310" y="146.7" width="100" height="53.3"/>
+          <!-- y ticks -->
+          <text x="304" y="28"  text-anchor="end" class="axis-tick">1500</text>
+          <text x="304" y="150" text-anchor="end" class="axis-tick">500</text>
+          <text x="304" y="204" text-anchor="end" class="axis-tick">0</text>
+          <!-- baseline -->
+          <line class="axis-line" x1="310" y1="200" x2="410" y2="200"/>
+          <line class="ref-line"  x1="310" y1="146.7" x2="410" y2="146.7"/>
+          <!-- Mar '25: 1382 → y = 200 - 1382/1500*160 = 200-147.4 = 52.6 -->
+          <!-- vertical stem from baseline to point -->
+          <line x1="360" y1="200" x2="360" y2="52.6" stroke="#6b2a2a" stroke-width="2"/>
+          <circle cx="360" cy="52.6" r="6" fill="#6b2a2a"/>
+          <text x="368" y="56" class="axis-tick" fill="#6b2a2a">1,382 · MAR '25</text>
+          <text x="368" y="68" class="axis-tick" fill="#6b2a2a">SPIKE · 5×+ UPPER</text>
+          <!-- Sep '24 and Sep '25: resolved (no exact value) — show within-band markers -->
+          <line x1="340" y1="180" x2="350" y2="180" stroke="#4a5d2b" stroke-width="1.5"/>
+          <text x="336" y="183" text-anchor="end" class="axis-tick" fill="#4a5d2b">SEP '24</text>
+          <line x1="370" y1="180" x2="380" y2="180" stroke="#4a5d2b" stroke-width="1.5"/>
+          <text x="384" y="183" class="axis-tick" fill="#4a5d2b">SEP '25</text>
+          <text x="360" y="222" text-anchor="middle" class="anno">SPIKE &amp; RESOLVED</text>
+        </g>
+
+        <!-- ===== STRIP 3: BILIRUBIN (ref 0-0.3, scale 0-2.0, y_top=24, y_bot=200) ===== -->
+        <g>
+          <text x="590" y="14" text-anchor="middle" class="anno" fill="#1a1916" font-weight="600">BILIRUBIN · mg/dL</text>
+          <!-- ref band 0-0.3 -->
+          <!-- y(0.3) = 200 - 0.3/2*160 = 200-24 = 176, y(0)=200 -->
+          <rect class="ref-band" x="540" y="176" width="100" height="24"/>
+          <text x="534" y="28"  text-anchor="end" class="axis-tick">2.0</text>
+          <text x="534" y="180" text-anchor="end" class="axis-tick">0.3</text>
+          <text x="534" y="204" text-anchor="end" class="axis-tick">0</text>
+          <line class="axis-line" x1="540" y1="200" x2="640" y2="200"/>
+          <line class="ref-line"  x1="540" y1="176" x2="640" y2="176"/>
+          <!-- Mar '25: 1.4 → y = 200 - 1.4/2*160 = 200-112 = 88 -->
+          <line x1="590" y1="200" x2="590" y2="88" stroke="#6b2a2a" stroke-width="2"/>
+          <circle cx="590" cy="88" r="6" fill="#6b2a2a"/>
+          <text x="598" y="92" class="axis-tick" fill="#6b2a2a">1.4 H · MAR '25</text>
+          <text x="598" y="104" class="axis-tick" fill="#6b2a2a">~ 5× UPPER REF</text>
+          <line x1="570" y1="186" x2="580" y2="186" stroke="#4a5d2b" stroke-width="1.5"/>
+          <text x="566" y="189" text-anchor="end" class="axis-tick" fill="#4a5d2b">SEP '24</text>
+          <line x1="600" y1="186" x2="610" y2="186" stroke="#4a5d2b" stroke-width="1.5"/>
+          <text x="614" y="189" class="axis-tick" fill="#4a5d2b">SEP '25</text>
+          <text x="590" y="222" text-anchor="middle" class="anno">SPIKE &amp; RESOLVED</text>
+        </g>
+      </svg>
+      <p class="pn">Lipase and bilirubin spiked dramatically in March 2025 — pancreatitis-range — then were fully back in reference by the September draw. <b>ALT is the one that didn't reset</b>, sitting just above the upper bound and worth watching at the next panel.</p>
+    </div>
+
+    <!-- ====== PANEL 4 + 5: VHS gauge + Hematology bullets ====== -->
+    <div class="two-col">
+      <!-- VHS gauge -->
+      <div class="panel">
+        <div class="ph">
+          <div class="title">Vertebral heart score <span class="src">radiographs</span></div>
+          <div class="meta">OCT '23 · MAY '24</div>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid meet">
+          <!-- gauge scale: 8 to 13 -->
+          <!-- ref band: 8.7 to 10.7 -->
+          <rect class="ref-band" x="76.4" y="80" width="104" height="22"/>
+          <text x="128" y="74" text-anchor="middle" class="anno" fill="#4a5d2b">NORMAL 8.7 – 10.7</text>
+
+          <!-- main axis -->
+          <line class="axis-line" x1="40" y1="102" x2="300" y2="102" stroke-width="1.2"/>
+          <!-- ticks -->
+          <g>
+            <line class="axis-line" x1="40"  y1="102" x2="40"  y2="108"/>
+            <line class="axis-line" x1="92"  y1="102" x2="92"  y2="108"/>
+            <line class="axis-line" x1="144" y1="102" x2="144" y2="108"/>
+            <line class="axis-line" x1="196" y1="102" x2="196" y2="108"/>
+            <line class="axis-line" x1="248" y1="102" x2="248" y2="108"/>
+            <line class="axis-line" x1="300" y1="102" x2="300" y2="108"/>
+            <text x="40"  y="122" text-anchor="middle" class="axis-tick">8</text>
+            <text x="92"  y="122" text-anchor="middle" class="axis-tick">9</text>
+            <text x="144" y="122" text-anchor="middle" class="axis-tick">10</text>
+            <text x="196" y="122" text-anchor="middle" class="axis-tick">11</text>
+            <text x="248" y="122" text-anchor="middle" class="axis-tick">12</text>
+            <text x="300" y="122" text-anchor="middle" class="axis-tick">13</text>
+          </g>
+
+          <!-- Markers — both above range -->
+          <!-- May '24: 11.34 → x = 213.7 -->
+          <line x1="213.7" y1="44" x2="213.7" y2="102" stroke="#6b2a2a" stroke-width="1.2"/>
+          <circle cx="213.7" cy="44" r="5.5" fill="#6b2a2a"/>
+          <text x="213.7" y="38" text-anchor="middle" class="point-lbl" fill="#6b2a2a">11.34</text>
+          <text x="213.7" y="28" text-anchor="middle" class="anno" fill="#6b2a2a">MAY '24</text>
+
+          <!-- Oct '23: 11.39 → x = 216.3 -->
+          <line x1="216.3" y1="160" x2="216.3" y2="102" stroke="#6b2a2a" stroke-width="1.2"/>
+          <circle cx="216.3" cy="160" r="5.5" fill="#6b2a2a"/>
+          <text x="216.3" y="174" text-anchor="middle" class="point-lbl" fill="#6b2a2a">11.39</text>
+          <text x="216.3" y="186" text-anchor="middle" class="anno" fill="#6b2a2a">OCT '23 · INITIAL</text>
+        </svg>
+        <p class="pn">Two thoracic radiographs, six months apart. Both above normal — and <b>stable</b>. The presumed cardiac diagnosis rests on the elevated score and a positive response to Lasix; a formal cardiology workup was declined on cost / quality-of-life grounds.</p>
+      </div>
+
+      <!-- Hematology bullets -->
+      <div class="panel">
+        <div class="ph">
+          <div class="title">Hematology <span class="src">CBC</span></div>
+          <div class="meta">SEP '23 → SEP '25</div>
+        </div>
+        <div class="bullets">
+          <div class="bullet-row">
+            <div class="b-nm">Hematocrit<span class="ref">REF 41 – 60 %</span></div>
+            <svg class="chart-svg" viewBox="0 0 300 36" preserveAspectRatio="xMidYMid meet">
+              <line x1="0" y1="18" x2="300" y2="18" stroke="#d8cfba" stroke-width="0.8"/>
+              <rect class="ref-band" x="82.5" y="11" width="142.5" height="14"/>
+              <text x="0" y="34" class="axis-tick">30</text>
+              <text x="295" y="34" text-anchor="end" class="axis-tick">70</text>
+              <circle cx="15"  cy="18" r="3.5" fill="#f6f1e6" stroke="#6b2a2a" stroke-width="1.5"/>
+              <text x="15" y="10" text-anchor="middle" class="axis-tick" fill="#6b2a2a">32</text>
+              <circle cx="174" cy="18" r="4.5" fill="#4a5d2b"/>
+              <text x="174" y="10" text-anchor="middle" class="axis-tick" fill="#4a5d2b">53.2</text>
+            </svg>
+          </div>
+          <div class="bullet-row">
+            <div class="b-nm">MCV<span class="ref">REF 60 – 77 fL</span></div>
+            <svg class="chart-svg" viewBox="0 0 300 36" preserveAspectRatio="xMidYMid meet">
+              <line x1="0" y1="18" x2="300" y2="18" stroke="#d8cfba" stroke-width="0.8"/>
+              <rect class="ref-band" x="150" y="11" width="127.5" height="14"/>
+              <text x="0" y="34" class="axis-tick">40</text>
+              <text x="295" y="34" text-anchor="end" class="axis-tick">80</text>
+              <circle cx="75"    cy="18" r="3.5" fill="#f6f1e6" stroke="#6b2a2a" stroke-width="1.5"/>
+              <text x="75" y="10" text-anchor="middle" class="axis-tick" fill="#6b2a2a">50</text>
+              <circle cx="217.5" cy="18" r="4.5" fill="#4a5d2b"/>
+              <text x="217.5" y="10" text-anchor="middle" class="axis-tick" fill="#4a5d2b">69</text>
+            </svg>
+          </div>
+          <div class="bullet-row">
+            <div class="b-nm">Platelets<span class="ref">REF 120 – 412 K/µL</span></div>
+            <svg class="chart-svg" viewBox="0 0 300 36" preserveAspectRatio="xMidYMid meet">
+              <line x1="0" y1="18" x2="300" y2="18" stroke="#d8cfba" stroke-width="0.8"/>
+              <rect class="ref-band" x="60" y="11" width="146" height="14"/>
+              <text x="0" y="34" class="axis-tick">0</text>
+              <text x="295" y="34" text-anchor="end" class="axis-tick">600</text>
+              <circle cx="190.5" cy="18" r="3"   fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+              <circle cx="174"   cy="18" r="3"   fill="#f6f1e6" stroke="#1a1916" stroke-width="1.4"/>
+              <circle cx="240.5" cy="18" r="4.5" fill="#8a6a1e"/>
+              <text x="240.5" y="10" text-anchor="middle" class="axis-tick" fill="#8a6a1e">481</text>
+            </svg>
+          </div>
+        </div>
+        <p class="pn">The 2023 anemia (low HCT &amp; MCV) <b>resolved</b> on both follow-up draws. Platelets are <b>mildly elevated</b> on the most recent panel — often reactive, not actionable on its own.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <span class="doc">Luke Medical Compendium · Medical Timeline · v3.0</span>
+    <span><span class="acc">Chronology</span> · Visits · Labs · Acute · Medication · Numbers over time</span>
+    <span>May 14, 2026</span>
+  </footer>
+</article>
+
+</body>
+</html>

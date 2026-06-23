@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — What He Eats: A Feeding Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e6;
+    --paper-2: #efe9da;
+    --paper-card: #fffdf8;
+    --ink: #1a1916;
+    --ink-2: #353029;
+    --ink-mute: #6b6457;
+    --rule: #d8cfba;
+    --rule-soft: #e7dec9;
+    --accent: #2a4a52;     /* renal — teal */
+    --accent-soft: #6e8e92;
+    --burgundy: #6b2a2a;   /* cardiac */
+    --ochre: #8a6a1e;      /* pancreas / GI */
+    --moss: #4a5d2b;       /* skin / yeast */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    font-variant-numeric: oldstyle-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    opacity: 0.5; mix-blend-mode: multiply;
+    background-image: radial-gradient(circle at 20% 30%, rgba(0,0,0,0.012) 0, transparent 60%),
+                      radial-gradient(circle at 80% 70%, rgba(0,0,0,0.012) 0, transparent 55%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; padding: 72px 40px 120px; }
+
+  /* Masthead */
+  .topnav { font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 40px; }
+  .topnav a { color: var(--ink-mute); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; transition: color 0.15s; }
+  .topnav a:hover { color: var(--accent); }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink-mute);
+    display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center;
+  }
+  .eyebrow .acc { color: var(--ochre); }
+  .eyebrow .sep { color: var(--rule); }
+  h1.title {
+    font-family: "Newsreader", serif; font-weight: 400;
+    font-size: clamp(42px, 7vw, 76px); line-height: 1.0; letter-spacing: -0.015em; margin: 20px 0 0;
+  }
+  h1.title em { font-style: italic; color: var(--ochre); }
+  .dek { max-width: 42rem; margin-top: 24px; font-size: 20px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  .dek strong { font-weight: 600; color: var(--ink); }
+  .rule-full { height: 2px; background: var(--ink); margin: 48px 0 0; }
+
+  /* Section heads */
+  section { margin-top: 54px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 22px; }
+  .sec-num { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.16em; color: var(--ochre); font-weight: 600; }
+  .sec-title { font-family: "Newsreader", serif; font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+  .sec-note { font-size: 15px; color: var(--ink-mute); font-style: italic; margin-left: auto; text-align: right; max-width: 22rem; }
+
+  p.body { margin-top: 14px; max-width: 44rem; text-wrap: pretty; }
+  p.body strong { font-weight: 600; }
+
+  /* Current food panel */
+  .now {
+    background: var(--paper-card); border: 1px solid var(--rule);
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 0;
+  }
+  .now-main { padding: 28px 30px; }
+  .now-side { padding: 28px 30px; background: var(--paper-2); border-left: 1px solid var(--rule); }
+  .now-label { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); }
+  .now-food { font-family: "Newsreader", serif; font-size: 27px; font-weight: 500; line-height: 1.15; margin-top: 8px; letter-spacing: -0.01em; }
+  .now-desc { margin-top: 14px; font-size: 16.5px; color: var(--ink-2); text-wrap: pretty; }
+  .now-stat { margin-top: 18px; }
+  .now-stat:first-child { margin-top: 0; }
+  .now-stat .k { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+  .now-stat .v { font-size: 17px; color: var(--ink); margin-top: 3px; line-height: 1.35; }
+  .now-stat .v b { font-weight: 600; color: var(--ochre); font-variant-numeric: oldstyle-nums; }
+
+  /* Condition rule cards */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .rule-card { background: var(--paper-card); padding: 24px 26px 26px; border-top: 4px solid var(--c); }
+  .rule-card .organ { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+  .rule-card .lever { font-family: "Newsreader", serif; font-size: 24px; font-weight: 500; margin-top: 8px; line-height: 1.1; letter-spacing: -0.01em; }
+  .rule-card .why { margin-top: 12px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+  .rule-card .why b { font-weight: 600; color: var(--ink); }
+  .rule-card .marker { margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-mute); border-top: 1px solid var(--rule-soft); padding-top: 10px; }
+  .rule-card .marker b { color: var(--c); }
+
+  /* Snack board three columns */
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .col { background: var(--paper-card); padding: 22px 22px 26px; }
+  .col h4 { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; display: flex; align-items: center; gap: 9px; }
+  .col h4 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .col.keep h4 { color: var(--moss); }   .col.keep .dot { background: var(--moss); }
+  .col.limit h4 { color: var(--ochre); }  .col.limit .dot { background: var(--ochre); }
+  .col.cut h4 { color: var(--burgundy); } .col.cut .dot { background: var(--burgundy); }
+  .col .sub { font-size: 13px; color: var(--ink-mute); font-style: italic; margin-top: 4px; margin-bottom: 14px; }
+  .col ul { list-style: none; }
+  .col li { font-size: 16px; padding: 7px 0; border-top: 1px solid var(--rule-soft); color: var(--ink-2); line-height: 1.35; }
+  .col li:first-child { border-top: none; }
+  .col li .note { display: block; font-size: 12.5px; color: var(--ink-mute); font-style: italic; }
+  .col li b { font-weight: 600; color: var(--ink); }
+
+  /* Protein temperature scale */
+  .proteins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .pcell { background: var(--paper-card); padding: 18px 18px 20px; }
+  .pcell .grade { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .pcell .items { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); line-height: 1.4; }
+  .pcell.good { border-top: 4px solid var(--moss); } .pcell.good .grade { color: var(--moss); }
+  .pcell.ok { border-top: 4px solid var(--accent); } .pcell.ok .grade { color: var(--accent); }
+  .pcell.warm { border-top: 4px solid var(--ochre); } .pcell.warm .grade { color: var(--ochre); }
+  .pcell.hot { border-top: 4px solid var(--burgundy); } .pcell.hot .grade { color: var(--burgundy); }
+  .pcell .verdict { margin-top: 10px; font-size: 12.5px; font-style: italic; color: var(--ink-mute); }
+
+  /* Med-delivery / treats */
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .panel { background: var(--paper-card); padding: 26px 28px; }
+  .panel h4 { font-family: "Newsreader", serif; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; }
+  .panel p { margin-top: 12px; font-size: 16px; color: var(--ink-2); line-height: 1.5; text-wrap: pretty; }
+  .panel p b { font-weight: 600; color: var(--ink); }
+  .swap { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 15.5px; }
+  .swap .from { color: var(--ink-mute); text-decoration: line-through; }
+  .swap .arr { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+  .swap .to { color: var(--ink); font-weight: 600; }
+
+  /* Carrot callout */
+  .carrot { margin-top: 30px; background: var(--paper-2); border: 1px solid var(--rule); border-left: 4px solid var(--ochre); padding: 22px 26px; }
+  .carrot .lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
+  .carrot p { margin-top: 8px; font-size: 16.5px; color: var(--ink-2); line-height: 1.5; text-wrap: pretty; max-width: 50rem; }
+  .carrot p b { font-weight: 600; color: var(--ink); }
+
+  /* Closing note */
+  .closing { margin-top: 56px; padding-top: 30px; border-top: 1px solid var(--rule); }
+  .closing p { font-family: "Newsreader", serif; font-size: 22px; font-style: italic; font-weight: 300; line-height: 1.5; color: var(--ink-2); max-width: 40rem; text-wrap: pretty; }
+
+  footer {
+    margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--rule);
+    font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-mute);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  footer .acc { color: var(--ochre); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 44px 22px 80px; }
+    .sec-note { display: none; }
+    .now, .rules, .board, .proteins, .twocol { grid-template-columns: 1fr; }
+    .now-side { border-left: none; border-top: 1px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Diet & Feeding Guide">
+
+  <nav class="topnav"><a href="Luke Library.html">← The Library</a></nav>
+
+  <header>
+    <div class="eyebrow">
+      <span class="acc">Care &amp; Feeding</span>
+      <span class="sep">·</span>
+      <span>Luke VonDog</span>
+      <span class="sep">·</span>
+      <span>Updated May 2026</span>
+    </div>
+    <h1 class="title">What Luke <em>Eats</em>.</h1>
+    <p class="dek">Food is Luke's love language — and the one lever that touches every condition he carries. This is the working guide to feeding him well: <strong>what he eats now, the four rules his body sets, and the snack board sorted into keep, limit, and cut.</strong> Built so anyone caring for him can get it right.</p>
+  </header>
+
+  <div class="rule-full"></div>
+
+  <!-- 1 · What he eats now -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">What he eats now</span>
+      <span class="sec-note">The current meal — and why it's served the way it is.</span>
+    </div>
+    <div class="now">
+      <div class="now-main">
+        <div class="now-label">Daily meal</div>
+        <div class="now-food">Steve's Real Food — Pork &amp; Shellfish Nuggets</div>
+        <p class="now-desc">Frozen raw nuggets, softened in warm water and served as a warm soup. The soup isn't just a preference — it's the architecture: it carries water into a dog on a high diuretic dose, and the gentle overnight warming gives a light pasteurization that matters for an aging immune system.</p>
+      </div>
+      <div class="now-side">
+        <div class="now-stat"><div class="k">Calorie target</div><div class="v"><b>~1,500</b> kcal / day <span style="color:var(--ink-mute)">(Wild Biome, 2024)</span></div></div>
+        <div class="now-stat"><div class="k">Rhythm</div><div class="v"><b>4</b> portions across the day-cycle</div></div>
+        <div class="now-stat"><div class="k">Preparation</div><div class="v">Softened in warm water → soup</div></div>
+        <div class="now-stat"><div class="k">Doing double duty</div><div class="v">Hydration + a vehicle for medication</div></div>
+      </div>
+    </div>
+    <p class="body">Meals are anchored to Luke's wake/sleep rhythm rather than the clock — the household runs on a non-24-hour cycle, so "breakfast" and "dinner" land wherever the day-cycle puts them. What stays constant is the <strong>four-portion shape</strong>: smaller, frequent, predictable servings, which is both a comfort to him and a hedge against the deep-chested breed's bloat risk.</p>
+  </section>
+
+  <!-- 2 · Four rules -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">The four rules his body sets</span>
+      <span class="sec-note">Each condition pulls the diet in one direction. Together they define the guardrails.</span>
+    </div>
+    <div class="rules">
+      <div class="rule-card" style="--c: var(--burgundy)">
+        <div class="organ">Heart · presumptive cardiac disease</div>
+        <div class="lever">Keep sodium low.</div>
+        <p class="why">Luke is on a high dose of furosemide for fluid around the heart. <b>Salt drives the body to hold water</b> — exactly what a struggling heart can't afford. The May 2025 breathing crisis is the reminder of what's at stake. Skip salty human food, deli meats, and bread as a pill-pocket.</p>
+        <div class="marker"><b>Anchor:</b> 300 mg/day Lasix · Sam's episodes were sodium-linked</div>
+      </div>
+      <div class="rule-card" style="--c: var(--accent)">
+        <div class="organ">Kidneys · CKD, IRIS Stage 2</div>
+        <div class="lever">Hold phosphorus down; quality protein, not excess.</div>
+        <p class="why">As kidneys tire, phosphorus climbs and speeds the decline. Luke's phosphorus has run <b>above the Stage-2 target of 4.6</b>. Aim for modest amounts of high-quality protein and phosphorus-aware choices — and keep the water coming.</p>
+        <div class="marker"><b>Markers:</b> creatinine 1.8 · phosphorus 5.1 · BUN rises with rich protein</div>
+      </div>
+      <div class="rule-card" style="--c: var(--ochre)">
+        <div class="organ">Pancreas &amp; gut</div>
+        <div class="lever">Moderate fat. No sudden rich meals.</div>
+        <p class="why">Luke's lipase has spiked into pancreatitis range before. <b>Fatty scraps and big rich meals are the trigger.</b> The four small warm portions a day are the safe pattern; resist the urge to "treat" with greasy leftovers, and never let him raid the trash.</p>
+        <div class="marker"><b>Anchor:</b> lipase peaked 3,134 · deep-chested = bloat risk</div>
+      </div>
+      <div class="rule-card" style="--c: var(--moss)">
+        <div class="organ">Skin &amp; yeast</div>
+        <div class="lever">Cut sugar. No chicken.</div>
+        <p class="why"><b>Sugar feeds the yeast</b> behind his itchy-skin history, so high-sugar fruits and carbs go. Chicken is an inflammatory protein for him — avoid it in food, treats, and supplements. Favor "cool" and "neutral" proteins instead (see below).</p>
+        <div class="marker"><b>Anchor:</b> lifelong allergic skin · eosinophils flagged high</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The snack board -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">The snack board</span>
+      <span class="sec-note">His self-serve menu, sorted. He chooses; this keeps the choices safe.</span>
+    </div>
+    <div class="board">
+      <div class="col keep">
+        <h4><span class="dot"></span>Keep</h4>
+        <div class="sub">Free, or near-free, to offer</div>
+        <ul>
+          <li><b>Steamed-then-frozen carrots</b><span class="note">His staple. The daily favorite.</span></li>
+          <li>Softened ice cubes</li>
+          <li>Homemade frozen treats<span class="note">Within the rules below</span></li>
+          <li>Pumpkin<span class="note">In place of sweet potato</span></li>
+          <li>Raspberries &amp; blackberries<span class="note">Lowest-sugar fruit</span></li>
+          <li>Freeze-dried meat treats<span class="note">Vital Essentials, PureBites — not chicken</span></li>
+        </ul>
+      </div>
+      <div class="col limit">
+        <h4><span class="dot"></span>Limit</h4>
+        <div class="sub">Small amounts, now and then</div>
+        <ul>
+          <li>Bananas<span class="note">Sugar</span></li>
+          <li>Gala apples<span class="note">Sugar</span></li>
+          <li>Frozen blueberries<span class="note">Better than banana, still sugar</span></li>
+          <li>Sweet potato<span class="note">Prefer pumpkin instead</span></li>
+          <li>Tomatoes<span class="note">In moderation</span></li>
+          <li>Yogurt · cottage cheese · cheese<span class="note">Permitted but watch the yeast</span></li>
+        </ul>
+      </div>
+      <div class="col cut">
+        <h4><span class="dot"></span>Cut</h4>
+        <div class="sub">Off the board</div>
+        <ul>
+          <li>Peanut butter</li>
+          <li>Rice</li>
+          <li>Pancakes<span class="note">Sugar &amp; carbs feed the yeast</span></li>
+          <li>Chicken<span class="note">Inflammatory for Luke</span></li>
+          <li>Salty / fatty human food<span class="note">Heart &amp; pancreas</span></li>
+          <li>Anything from the trash<span class="note">The classic Luke hazard</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="carrot">
+      <div class="lbl">Why the carrots stay</div>
+      <p>Carrots are mildly sugary, but they earn their place. <b>The number of carrots Luke asks for each day is a quality-of-life signal the household tracks</b> — a drop in carrot count tends to come hours to days before any other sign that he's feeling off. Keep them steamed-and-frozen, keep them coming, and keep counting.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Protein guide -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Choosing a protein</span>
+      <span class="sec-note">Luke does best on the "cool" and "neutral" end. Pork &amp; fish fit; chicken doesn't.</span>
+    </div>
+    <div class="proteins">
+      <div class="pcell good">
+        <div class="grade">Cool · best</div>
+        <div class="items">Duck · Rabbit · Fish</div>
+        <div class="verdict">Calming for inflamed skin</div>
+      </div>
+      <div class="pcell ok">
+        <div class="grade">Neutral · good</div>
+        <div class="items">Pork · Turkey · Beef</div>
+        <div class="verdict">Luke's current pork fits here</div>
+      </div>
+      <div class="pcell warm">
+        <div class="grade">Warming · avoid</div>
+        <div class="items">Chicken</div>
+        <div class="verdict">Inflammatory — skip it</div>
+      </div>
+      <div class="pcell hot">
+        <div class="grade">Hot · avoid</div>
+        <div class="items">Venison · Lamb · Goat · Elk</div>
+        <div class="verdict">Too heating for itchy skin</div>
+      </div>
+    </div>
+    <p class="body">This is the "thermal" protein scheme Luke's nutritionist works from. The practical takeaway is simple: <strong>stay on the cool and neutral proteins, and keep chicken out entirely</strong> — including the hidden chicken in joint chews and treats.</p>
+  </section>
+
+  <!-- 5 · Treats & the med ritual -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Treats &amp; the pill ritual</span>
+      <span class="sec-note">How medicine goes down — and how to reward him without breaking the rules.</span>
+    </div>
+    <div class="twocol">
+      <div class="panel">
+        <h4>The medication vehicle</h4>
+        <p>Luke takes his pills folded into a little ball and sent down in one happy gulp. Bread was the old vehicle — but bread carries <b>sodium</b> (a problem for his heart) and feeds the <b>yeast</b> behind his skin. The better wrap:</p>
+        <div class="swap"><span class="from">A slice of bread</span><span class="arr">→</span><span class="to">Cheese, freeze-dried meat, or yogurt</span></div>
+        <p style="margin-top:16px">The warm-soup meal is the backup delivery route when a pill won't go down on its own.</p>
+      </div>
+      <div class="panel">
+        <h4>Rewarding him well</h4>
+        <p>Luke is an opportunist and a connoisseur — he wants <b>variety, texture, and the feeling of being full</b>. Give him that within the guardrails: a cold steamed carrot, a few freeze-dried meat bites, a frozen homemade treat, a spoon of pumpkin.</p>
+        <p>The goal was never to take away the joy of food. It's to keep the joy and lose the harm.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <p>"Luke loves flavors, textures, and feeling full. I want him to live his best life with variety and taste — without the harmful impacts to his system."</p>
+  </div>
+
+  <footer>
+    <span><span class="acc">LUKE VONDOG</span> · DIET &amp; FEEDING GUIDE</span>
+    <span>SOURCE: WILD BIOME 2024 · THORNWOOD RECORD · OWNER NOTES</span>
+  </footer>
+
+</div>
+</body>
+</html>

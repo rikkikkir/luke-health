@@ -1,0 +1,892 @@
+/* ============================================================
+   Luke Medical Compendium — visual identity
+   Editorial clinical reference. Warm paper, deep ink.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,400;1,6..72,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --sidebar: 280px;
+  --paper: #f6f1e6;
+  --paper-2: #efe9da;
+  --paper-card: #ffffff;
+  --ink: #1a1916;
+  --ink-2: #353029;
+  --ink-mute: #6b6457;
+  --rule: #d8cfba;
+  --rule-soft: #e7dec9;
+
+  --accent: #2a4a52;        /* deep teal-navy */
+  --accent-soft: #6e8e92;
+  --burgundy: #6b2a2a;
+  --ochre: #8a6a1e;
+  --moss: #4a5d2b;
+
+  --tag-verified-bg: #e3ead8;
+  --tag-verified-fg: #3b5021;
+  --tag-needs-bg:    #f3e5c2;
+  --tag-needs-fg:    #6e4d10;
+  --tag-open-bg:     #d8e3ea;
+  --tag-open-fg:     #234956;
+  --tag-conflict-bg: #ecd6d0;
+  --tag-conflict-fg: #6e2616;
+  --tag-owner-bg:    #e6dfd2;
+  --tag-owner-fg:    #4a3f25;
+  --tag-model-bg:    #e2dce8;
+  --tag-model-fg:    #44315b;
+  --tag-near-bg:     #efe1d2;
+  --tag-near-fg:     #6a3d1a;
+
+  --measure: 36rem;
+  --measure-wide: 50rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: #13211f;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.55;
+  font-feature-settings: "onum", "kern";
+  font-variant-numeric: oldstyle-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper texture via layered SVG noise */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(at 20% 10%, rgba(120,90,40,0.04), transparent 40%),
+    radial-gradient(at 80% 90%, rgba(60,80,80,0.04), transparent 40%);
+}
+
+/* Shell / Sidebar layout */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar) 1fr;
+  max-width: 1320px;
+  margin: 28px auto;
+  background: var(--paper);
+  box-shadow: 0 10px 60px rgba(0,0,0,.5);
+  min-height: 100vh;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #1d343a;
+  color: #e7eeec;
+  border-right: 1px solid #162830;
+}
+
+.side .brand {
+  padding: 26px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.side .brand .ey {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #6e8e92;
+}
+
+.side .brand .brand-title {
+  font-family: "Newsreader", serif;
+  font-weight: 500;
+  font-size: 21px;
+  margin: 8px 0 4px;
+  color: #fff;
+  letter-spacing: -.01em;
+  line-height: 1.08;
+}
+
+.side .brand .sub {
+  font-size: 11.5px;
+  color: #9fb4b1;
+  line-height: 1.4;
+}
+
+.side nav {
+  overflow-y: auto;
+  padding: 4px 10px 24px;
+  flex: 1;
+}
+
+.side nav .grp {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #7f9794;
+  padding: 15px 10px 5px;
+}
+
+.side nav a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: #d0dbd8;
+  font-family: "Source Serif 4", serif;
+  font-size: 13px;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background .12s, color .12s;
+}
+
+.side nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
+.side nav a.active { background: var(--accent); color: #fff; }
+.side nav a.active .yr { color: #cfe0dc; }
+
+.side nav a .dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: #567f7a;
+}
+.side nav a .dot.sev-high { background: #c2766f; }
+.side nav a .dot.sev-med  { background: #cdb05a; }
+.side nav a .dot.sev-low  { background: #8aa06a; }
+.side nav a .nm { flex: 1; }
+.side nav a .yr {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #7fa09c;
+  flex: none;
+}
+
+.side .foot {
+  padding: 11px 20px;
+  font-size: 9.5px;
+  letter-spacing: .05em;
+  color: #6a8a87;
+  border-top: 1px solid rgba(255,255,255,.09);
+  font-family: "JetBrains Mono", monospace;
+  text-transform: uppercase;
+}
+
+.page-wrap {
+  min-width: 0;
+  background: var(--paper);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 4rem clamp(1.25rem, 4vw, 4rem) 6rem;
+}
+
+@media (max-width: 680px) {
+  .shell { grid-template-columns: 1fr; margin: 0; box-shadow: none; }
+  .side { position: static; height: auto; overflow: visible; }
+  .side nav { max-height: 280px; }
+}
+
+/* ----- Typography ------------------------------------------------- */
+
+.tap-display {
+  font-family: "Newsreader", "Source Serif 4", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+/* Cover */
+.cover {
+  margin: 2rem 0 5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cover-eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cover h1.tap-display {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.4rem;
+  color: var(--ink);
+}
+
+.cover h1.tap-display em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.cover .cover-sub {
+  font-family: "Newsreader", serif;
+  font-size: 1.35rem;
+  font-weight: 300;
+  color: var(--ink-2);
+  margin: 0 0 2.5rem;
+  max-width: 30rem;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.cover-version {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  margin-top: 3rem;
+}
+
+.cover-prepared {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.cover-prepared .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.cover-prepared ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cover-prepared li {
+  font-size: 1.05rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dotted var(--rule-soft);
+  color: var(--ink-2);
+}
+
+.cover-prepared li:last-child { border: 0; }
+
+/* Part / chapter dividers */
+.part {
+  margin: 5rem calc(-1 * clamp(1.25rem, 4vw, 4rem)) 3rem;
+  padding: 3.5rem clamp(1.25rem, 4vw, 4rem) 2.5rem;
+  border-top: none;
+  position: relative;
+  page-break-before: always;
+  background: var(--part-bg, #1d343a);
+  color: #f0ead8;
+}
+
+/* 4-colour cycle across 16 parts */
+#part-1,  #part-5,  #part-9,  #part-13 { --part-bg: #1d343a; }
+#part-2,  #part-6,  #part-10, #part-14 { --part-bg: #3a1c1c; }
+#part-3,  #part-7,  #part-11, #part-15 { --part-bg: #293818; }
+#part-4,  #part-8,  #part-12, #part-16 { --part-bg: #3a2c10; }
+
+.part-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.part-num::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: rgba(255,255,255,.25);
+  vertical-align: middle;
+  margin-right: 0.8rem;
+}
+
+.part h2.tap-display {
+  font-size: clamp(2.6rem, 5.5vw, 4rem);
+  font-weight: 400;
+  margin: 0 0 1rem;
+  color: #f5ede0;
+  max-width: 18ch;
+}
+
+.part-tagline {
+  font-family: "Source Serif 4", serif;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.6);
+  max-width: 38rem;
+  line-height: 1.5;
+  font-weight: 400;
+  padding-left: 1.25rem;
+  border-left: 2px solid rgba(255,255,255,.2);
+  margin-top: 1.25rem;
+}
+
+/* Section heading: N.N · Title */
+.section-h {
+  margin: 3.5rem calc(-1 * clamp(1.25rem, 4vw, 4rem)) 1.25rem;
+  padding: 0.75rem clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  background: var(--paper-2);
+  border-left: 4px solid var(--accent);
+  border-bottom: none;
+}
+
+.section-h .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.section-h h3 {
+  font-family: "Newsreader", serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* Sub-section heading: N.N.N */
+.subsection-h {
+  margin: 2.5rem 0 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.subsection-h .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-soft);
+  letter-spacing: 0.05em;
+}
+
+.subsection-h h4 {
+  font-family: "Newsreader", serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* In-section running heads (Audience Roadmap, Reading Map, etc.) */
+h3.running-head {
+  font-family: "Newsreader", serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin: 3rem 0 1rem;
+  color: var(--ink);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+/* Paragraphs */
+p {
+  margin: 0 0 1.1em;
+  max-width: var(--measure-wide);
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+p.lede {
+  font-size: 1.18rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--ink-2);
+  font-family: "Newsreader", serif;
+  margin-bottom: 1.5em;
+  letter-spacing: -0.005em;
+}
+p.lede::first-line {
+  /* subtle distinguishing touch — no italic */
+}
+
+/* "What is known" callout boxes (Part 5) */
+.known-box {
+  margin: 1.25rem 0 2rem;
+  padding: 1.4rem 1.6rem 1rem;
+  background: linear-gradient(180deg, #f0eadb 0%, #ece4d0 100%);
+  border: 1px solid #d4c8a8;
+  border-left: 4px solid var(--accent);
+  border-radius: 3px;
+  position: relative;
+  max-width: var(--measure-wide);
+  box-shadow: 0 1px 0 rgba(120,90,40,0.04), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.known-eyebrow {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(255,255,255,0.55);
+  border-radius: 2px;
+  border: 1px solid rgba(42,74,82,0.15);
+}
+
+.known-box p,
+.known-box p.lede,
+.known-box p.known-lede {
+  color: var(--ink);
+  font-family: "Source Serif 4", serif;
+  font-size: 1.02rem;
+  font-style: normal;
+  line-height: 1.55;
+  max-width: none;
+  margin: 0 0 0.8em;
+}
+
+.known-box p:last-child { margin-bottom: 0; }
+
+.known-box code {
+  background: rgba(255,255,255,0.65);
+}
+
+@media (max-width: 640px) {
+  .known-box { padding: 1.1rem 1.1rem 0.7rem; }
+}
+
+/* Standfirst — paragraphs that were wholly italic in source.
+   Rendered roman, muted, with a small uppercase eyebrow rule. */
+p.standfirst {
+  font-family: "Source Serif 4", serif;
+  font-size: 1rem;
+  color: var(--ink-mute);
+  line-height: 1.55;
+  max-width: var(--measure-wide);
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--rule);
+  font-weight: 400;
+}
+
+p strong, .b { font-weight: 600; color: var(--ink); }
+p em, .i { font-style: italic; }
+
+/* Drop-cap on first part-opener paragraph */
+.part + .part-intro::first-letter,
+.part-intro.dropcap::first-letter {
+  font-family: "Newsreader", serif;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent);
+  float: left;
+  font-size: 4.4rem;
+  line-height: 0.85;
+  padding: 0.35rem 0.6rem 0 0;
+}
+
+/* Lists */
+ul.bullets, ol.numbered {
+  margin: 0 0 1.4rem;
+  padding-left: 1.4rem;
+  max-width: var(--measure-wide);
+}
+
+ul.bullets li, ol.numbered li {
+  margin: 0.4rem 0;
+  padding-left: 0.3rem;
+  line-height: 1.55;
+}
+
+ul.bullets li::marker { content: "—  "; color: var(--accent); }
+ol.numbered { list-style: none; counter-reset: nlist; padding-left: 0; }
+ol.numbered > li {
+  counter-increment: nlist;
+  position: relative;
+  padding-left: 2.5rem;
+  margin: 0.9rem 0;
+}
+ol.numbered > li::before {
+  content: counter(nlist, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Tables */
+.tbl-wrap {
+  margin: 1.5rem 0 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+  border-radius: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-family: "Source Serif 4", serif;
+}
+
+table th {
+  text-align: left;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-2);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+table tr:last-child td { border-bottom: none; }
+table tr.totals td {
+  background: var(--paper-2);
+  font-weight: 600;
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+}
+
+/* Long data tables (lab values) */
+table.data {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+}
+table.data td:first-child {
+  font-family: "Source Serif 4", serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Verification tags */
+.tag {
+  display: inline;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12em 0.5em;
+  border-radius: 2px;
+  margin: 0 0.15em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  vertical-align: 0.08em;
+  background: var(--tag-verified-bg);
+  color: var(--tag-verified-fg);
+  border: 1px solid color-mix(in srgb, var(--tag-verified-fg) 18%, transparent);
+}
+.tag.verified { background: var(--tag-verified-bg); color: var(--tag-verified-fg); border-color: color-mix(in srgb, var(--tag-verified-fg) 18%, transparent); }
+.tag.needs    { background: var(--tag-needs-bg);    color: var(--tag-needs-fg);    border-color: color-mix(in srgb, var(--tag-needs-fg) 18%, transparent); }
+.tag.open     { background: var(--tag-open-bg);     color: var(--tag-open-fg);     border-color: color-mix(in srgb, var(--tag-open-fg) 18%, transparent); }
+.tag.conflict { background: var(--tag-conflict-bg); color: var(--tag-conflict-fg); border-color: color-mix(in srgb, var(--tag-conflict-fg) 18%, transparent); }
+.tag.owner    { background: var(--tag-owner-bg);    color: var(--tag-owner-fg);    border-color: color-mix(in srgb, var(--tag-owner-fg) 18%, transparent); }
+.tag.model    { background: var(--tag-model-bg);    color: var(--tag-model-fg);    border-color: color-mix(in srgb, var(--tag-model-fg) 18%, transparent); }
+.tag.near     { background: var(--tag-near-bg);     color: var(--tag-near-fg);     border-color: color-mix(in srgb, var(--tag-near-fg) 18%, transparent); }
+
+/* Inline code / monospace data */
+code, .mono {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85em;
+  background: var(--paper-2);
+  padding: 0.05em 0.35em;
+  border-radius: 2px;
+  color: var(--ink-2);
+}
+
+/* Pull quotes / callouts */
+.callout {
+  margin: 2rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--paper-card);
+  border-left: 3px solid var(--accent);
+  font-family: "Source Serif 4", serif;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.callout .label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+/* PID card — top-of-doc summary */
+.pid-card {
+  margin: 2rem 0 3rem;
+  padding: 2rem 2.2rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 1px 0 var(--rule-soft);
+}
+
+.pid-card .pid-name {
+  font-family: "Newsreader", serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+}
+
+.pid-card .pid-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mute);
+  margin-bottom: 1.2rem;
+}
+
+.pid-card .pid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0 2rem;
+  font-size: 0.92rem;
+}
+
+.pid-card .pid-grid > div {
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pid-card .pid-grid .k {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.pid-card .pid-grid .v {
+  color: var(--ink);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* TOC */
+.toc {
+  margin: 2rem 0 3rem;
+  padding: 2rem 2.2rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+}
+
+.toc h3 {
+  margin: 0 0 1.5rem;
+  font-family: "Newsreader", serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: tocp;
+  columns: 1;
+}
+
+.toc ol li {
+  counter-increment: tocp;
+  padding: 0.45rem 0;
+  border-bottom: 1px dotted var(--rule-soft);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.toc-part {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  min-width: 4.5rem;
+  flex-shrink: 0;
+}
+
+.toc ol li a {
+  color: var(--ink-2);
+  text-decoration: none;
+  flex: 1;
+}
+
+.toc ol li a:hover { color: var(--accent); }
+
+/* Verification taxonomy reference card */
+.tax-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) 1.3fr;
+  gap: 0;
+  margin: 1.5rem 0 2rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+.tax-grid .tcell {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.tax-grid .tcell.k {
+  background: var(--paper-2);
+  border-right: 1px solid var(--rule);
+}
+
+.tax-grid .tcell.k .tag { font-size: 0.7rem; }
+
+/* Definition list patterns (audience descriptions, etc.) */
+dl.defs {
+  margin: 1.5rem 0;
+  max-width: var(--measure-wide);
+}
+
+dl.defs dt {
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 1rem;
+  font-family: "Newsreader", serif;
+  font-size: 1.05rem;
+}
+
+dl.defs dd { margin: 0.3rem 0 0; }
+
+/* Subtle page-edge ornament */
+.flourish {
+  display: block;
+  text-align: center;
+  margin: 3rem auto;
+  color: var(--accent-soft);
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  letter-spacing: 0.5em;
+}
+
+.flourish::before {
+  content: "❦";
+  font-size: 1.2rem;
+}
+
+/* Reading nav (sticky top) */
+.topbar {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  z-index: 10;
+  padding: 0.7rem clamp(1.25rem, 4vw, 4rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.topbar .doc-title { color: var(--ink); font-weight: 600; }
+.topbar .doc-ver { color: var(--accent); }
+
+/* Small screens */
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .cover h1.tap-display { font-size: 3rem; }
+  .pid-card .pid-grid { grid-template-columns: 1fr; }
+  .tax-grid { grid-template-columns: 1fr; }
+  .tax-grid .tcell.k { border-right: 0; border-bottom: 1px solid var(--rule); }
+}
+
+/* Print */
+@media print {
+  html { background: #fff; }
+  body { background: #fff; font-size: 11pt; }
+  body::before { display: none; }
+  .shell { display: block; margin: 0; box-shadow: none; }
+  .side { display: none; }
+  .page-wrap { background: #fff; }
+  main { padding: 0; }
+  .part { page-break-before: always; margin-left: 0; margin-right: 0; }
+  .section-h { margin-left: 0; margin-right: 0; }
+}

@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — Visualization Ideas · Deck</title>
+<link rel="stylesheet" href="deck-style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<template id="__bundler_thumbnail" data-bg-color="#1f1438">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1f1438" />
+    <g transform="translate(600 400)">
+      <circle r="220" fill="none" stroke="#6b46c1" stroke-width="3" opacity="0.5" />
+      <circle r="160" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.6" />
+      <circle r="100" fill="#6b46c1" />
+      <text x="0" y="14" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="64" fill="#f4eefe">L</text>
+    </g>
+    <text x="600" y="700" text-anchor="middle" font-family="Georgia, sans-serif" font-size="38" fill="#b6a3e0" letter-spacing="6">VISUALIZATION  IDEAS</text>
+  </svg>
+</template>
+<style>
+/* =========================================================
+   MODERN PURPLE OVERHAUL — overrides deck-style.css palette
+   ========================================================= */
+:root {
+  --paper:        #f4eefe;   /* page bg (lavender wash) */
+  --paper-2:      #ece2fb;
+  --paper-card:   #ffffff;
+  --paper-card-2: #f5efff;
+  --ink:          #14102b;
+  --ink-2:        #2c2350;
+  --ink-mute:     #7a719c;
+  --rule:         #d8cef0;
+  --rule-soft:    #ebe2f8;
+  --accent:       #6b46c1;   /* primary purple */
+  --accent-soft:  #b6a3e0;
+  --accent-pale:  #ebe3fc;
+  --accent-deep:  #3d2873;
+  --accent-dark:  #1f1438;
+  /* Recolored semantic vars from the underlying stylesheet */
+  --burgundy:     #d1377a;   /* magenta — warning/cardiac */
+  --ochre:        #e8770b;   /* orange — allergy */
+  --moss:         #19a06a;   /* mint — ok/safe */
+  --plum:         #8b5cf6;   /* lavender */
+  --ink-3:        #6c6398;   /* mid-tone for neutral bars */
+}
+
+body { background: var(--accent-dark); }
+section { background: var(--paper); padding: 130px 100px 110px; }
+section.slide-cover { padding: 0; }
+section::before { background: none; }
+
+/* Slide chrome */
+.slide-mark {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  letter-spacing: .12em;
+  font-weight: 500;
+  color: var(--ink-mute);
+  top: 44px;
+  left: 100px;
+}
+.slide-mark .acc {
+  color: var(--paper);
+  background: var(--accent);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.slide-foot {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  letter-spacing: .10em;
+  color: var(--ink-mute);
+  bottom: 44px;
+  left: 100px;
+  right: 100px;
+  font-weight: 500;
+}
+.slide-foot .doc { color: var(--accent); font-weight: 600; }
+
+/* Typography overrides */
+.eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  letter-spacing: .22em;
+  font-weight: 600;
+  color: var(--accent);
+}
+.eyebrow::before { background: var(--accent); }
+
+h1.slide-title, h2.slide-h {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+h2.slide-h em, h1.slide-title em {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.slide-h.viz {
+  font-size: 56px;
+  margin: 8px 0 18px;
+  max-width: 38ch;
+  line-height: 1.04;
+  font-weight: 600;
+}
+
+/* =========================================================
+   VIZ CARD CHROME
+   ========================================================= */
+.viz-stage {
+  background: var(--paper-card);
+  border: none;
+  border-radius: 24px;
+  padding: 26px 32px 18px;
+  margin: 0 0 16px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 14px 40px rgba(31, 20, 56, .07), 0 2px 6px rgba(31, 20, 56, .04);
+}
+.viz-stage svg { width: auto; height: 540px; max-width: 100%; display: block; }
+.viz-stage.flex { gap: 60px; padding: 38px 52px; }
+.viz-stage.flex svg { height: 500px; flex: 0 0 auto; }
+
+/* Round every SVG rect except those that opt out with [data-square] */
+.viz-stage svg rect:not([data-square]) { rx: 6; ry: 6; }
+.viz-stage svg .pill { rx: 14; ry: 14; }
+
+/* SVG type defaults */
+.t-mono   { font-family: "Space Grotesk", sans-serif; font-size: 24px; letter-spacing: .06em; font-weight: 500; fill: var(--ink-mute); }
+.t-mono-l { font-family: "Space Grotesk", sans-serif; font-size: 24px; letter-spacing: .12em; font-weight: 600; fill: var(--ink-2); text-transform: uppercase; }
+.t-num    { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 500; fill: var(--ink); }
+.t-num-big{ font-family: "Space Grotesk", sans-serif; font-size: 38px; font-weight: 700; fill: var(--ink); letter-spacing: -.01em; }
+.t-cap    { font-family: "Newsreader", serif; font-size: 24px; fill: var(--ink-2); font-style: italic; font-weight: 400; }
+.gridline { stroke: var(--rule-soft); stroke-width: 1.4; }
+.axis     { stroke: var(--accent-deep); stroke-width: 1.4; }
+
+/* =========================================================
+   READS · LEGEND
+   ========================================================= */
+.reads {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  margin: 4px 0 0;
+  max-width: 96ch;
+  text-wrap: pretty;
+  font-style: normal;
+}
+.reads strong { font-weight: 700; color: var(--ink); }
+.reads em {
+  color: var(--accent);
+  font-family: "Newsreader", serif;
+  font-weight: 400;
+}
+
+.legend-row {
+  display: flex; flex-wrap: wrap; gap: 10px 28px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px; letter-spacing: .06em;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  margin: 4px 0 14px;
+}
+.legend-row .ks { display:inline-flex; align-items:center; gap:12px; }
+.legend-row .sw { width: 22px; height: 22px; border-radius: 6px; display:inline-block; }
+
+/* =========================================================
+   COVER
+   ========================================================= */
+section.slide-cover { background: var(--accent-dark); color: var(--paper); }
+.slide-cover .cover-mast {
+  position: absolute; inset: 0;
+  padding: 76px 100px 76px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 30px;
+  color: var(--paper);
+}
+.slide-cover .cover-mast .eyebrow {
+  color: var(--accent-soft);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+}
+.slide-cover .cover-mast .eyebrow::before { background: var(--accent-soft); }
+.slide-cover .cover-center { display: flex; align-items: center; gap: 60px; }
+.slide-cover .cover-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 130px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: .94;
+  color: #fff;
+  margin: 0;
+  max-width: 13ch;
+  flex: 1;
+  text-align: left;
+  position: static;
+}
+.slide-cover .cover-title em {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-soft);
+}
+.slide-cover .cover-orb {
+  flex: 0 0 380px;
+  height: 380px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #b6a3e0 0%, #6b46c1 45%, #3d2873 100%);
+  box-shadow: 0 20px 80px rgba(107, 70, 193, .55);
+  position: relative;
+}
+.cover-orb::after {
+  content: "9";
+  position: absolute;
+  inset: 0;
+  display: grid; place-items: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 220px;
+  letter-spacing: -.04em;
+  color: #fff;
+  text-shadow: 0 4px 22px rgba(0,0,0,.3);
+}
+
+.slide-cover .cover-bottom { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: end; position: static; }
+.slide-cover .cover-dek {
+  font-family: "Newsreader", serif;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--accent-pale);
+  font-style: italic;
+  max-width: 50ch;
+  margin: 0;
+  opacity: .85;
+  position: static;
+}
+.slide-cover .cover-meta {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  font-weight: 500;
+  position: static;
+  bottom: auto; left: auto; right: auto;
+}
+.slide-cover .cover-meta strong { display: block; color: #fff; margin-top: 6px; font-weight: 600; font-size: 24px; letter-spacing: .04em; text-transform: none; }
+
+/* =========================================================
+   CALLOUT CARDS (big-number tiles à la reference deck)
+   ========================================================= */
+.tile-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 0 0 16px;
+}
+.tile {
+  border-radius: 22px;
+  padding: 22px 24px 24px;
+  background: var(--paper-card);
+  box-shadow: 0 8px 28px rgba(31,20,56,.06);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tile.dark { background: var(--accent-dark); color: #fff; }
+.tile.accent { background: var(--accent); color: #fff; }
+.tile.pale { background: var(--accent-pale); }
+.tile .tile-eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-mute);
+}
+.tile.dark .tile-eyebrow, .tile.accent .tile-eyebrow { color: var(--accent-soft); }
+.tile .tile-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.tile.dark .tile-num, .tile.accent .tile-num { color: #fff; }
+.tile .tile-cap {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-mute);
+  font-weight: 500;
+  max-width: none;
+  margin: 0;
+}
+.tile.dark .tile-cap, .tile.accent .tile-cap { color: var(--accent-pale); opacity: .85; }
+
+/* =========================================================
+   CLOSING SLIDE
+   ========================================================= */
+.closing-list {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px;
+  margin: 12px 0 0;
+}
+.closing-list .item {
+  border: none;
+  background: var(--paper-card);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 24px rgba(31,20,56,.06);
+  position: relative;
+  padding-left: 28px;
+}
+.closing-list .item::before {
+  content: "";
+  position: absolute; left: 0; top: 18px; bottom: 18px; width: 5px;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.closing-list .item h4 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px; font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.closing-list .item p {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px; line-height: 1.45;
+  color: var(--ink-2);
+  margin: 0;
+  font-weight: 400;
+  max-width: none;
+}
+
+/* =========================================================
+   HERO STAT TILES (right-of-chart)
+   ========================================================= */
+.viz-stage.with-stat {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  padding: 26px 30px 22px;
+  align-items: stretch;
+  justify-content: stretch;
+}
+.viz-stage.with-stat svg { height: 470px; width: 100%; }
+.viz-stat {
+  border-radius: 20px;
+  padding: 30px 26px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  background: var(--accent-pale);
+  color: var(--ink);
+  min-width: 0;
+}
+.viz-stat.dark   { background: var(--accent-dark); color: var(--paper); }
+.viz-stat.accent { background: var(--accent); color: #fff; }
+.viz-stat.warn   { background: var(--burgundy); color: #fff; }
+.viz-stat .stat-eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px; letter-spacing: .12em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--accent-deep);
+  margin-bottom: 4px;
+}
+.viz-stat.dark .stat-eyebrow,
+.viz-stat.accent .stat-eyebrow,
+.viz-stat.warn .stat-eyebrow { color: var(--accent-soft); }
+.viz-stat.warn .stat-eyebrow { color: #fbcfe8; }
+.viz-stat .stat-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 96px; font-weight: 700;
+  letter-spacing: -.05em; line-height: .92;
+  color: inherit;
+  margin: 2px 0 0;
+}
+.viz-stat .stat-num.sm { font-size: 78px; }
+.viz-stat .stat-unit {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 26px; font-weight: 600;
+  color: var(--accent-deep);
+  letter-spacing: .02em;
+  margin: 0 0 10px;
+}
+.viz-stat.dark .stat-unit,
+.viz-stat.accent .stat-unit,
+.viz-stat.warn .stat-unit { color: var(--accent-soft); opacity: .85; }
+.viz-stat.warn .stat-unit { color: #fbcfe8; }
+.viz-stat .stat-cap {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px; line-height: 1.35;
+  color: var(--ink-2);
+  margin: 0; font-weight: 400;
+  max-width: none;
+}
+.viz-stat.dark .stat-cap,
+.viz-stat.accent .stat-cap,
+.viz-stat.warn .stat-cap { color: var(--accent-pale); opacity: .9; }
+.viz-stat.warn .stat-cap { color: #fce7f3; }
+
+/* =========================================================
+   DARK CADENCE SLIDES (divider + key-finding)
+   ========================================================= */
+section.dark-rest {
+  background: var(--accent-dark);
+  color: var(--paper);
+  padding: 110px 110px 110px;
+}
+section.dark-rest::before { background: none; }
+section.dark-rest .slide-mark { color: var(--accent-soft); }
+section.dark-rest .slide-mark .acc { background: var(--paper); color: var(--accent-dark); }
+section.dark-rest .slide-foot { color: var(--accent-soft); }
+section.dark-rest .slide-foot .doc { color: #fff; }
+.dark-rest .eyebrow {
+  color: var(--accent-soft);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+}
+.dark-rest .eyebrow::before { background: var(--accent-soft); }
+.dark-rest .big-stat {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 280px; font-weight: 700;
+  line-height: .92; letter-spacing: -.05em;
+  color: #fff;
+  margin: 8px 0 0;
+}
+.dark-rest .big-stat em {
+  font-family: "Newsreader", serif;
+  font-style: italic; font-weight: 400;
+  color: var(--accent-soft);
+  font-size: .8em;
+}
+.dark-rest .big-stat-sub {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px; font-weight: 500;
+  color: var(--accent-soft);
+  margin: 24px 0 0;
+  letter-spacing: -.01em;
+}
+.dark-rest .big-stat-cap {
+  font-family: "Newsreader", serif;
+  font-size: 28px; font-style: italic;
+  line-height: 1.45;
+  color: var(--accent-pale);
+  max-width: 48ch;
+  margin: 36px 0 0;
+  opacity: .85;
+}
+.dark-rest h1.divider-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 110px; font-weight: 700;
+  letter-spacing: -.04em; line-height: .96;
+  color: #fff;
+  margin: 16px 0 0;
+  max-width: 18ch;
+}
+.dark-rest h1.divider-title em {
+  font-family: "Newsreader", serif;
+  font-style: italic; font-weight: 400;
+  color: var(--accent-soft);
+}
+.divider-grid {
+  display: grid; grid-template-columns: 3fr 2fr; gap: 80px; align-items: end;
+  margin-top: 80px;
+}
+.divider-grid .divider-cap {
+  font-family: "Newsreader", serif;
+  font-size: 28px; font-style: italic; line-height: 1.45;
+  color: var(--accent-pale);
+  margin: 0; opacity: .85;
+}
+.divider-grid .divider-numlist {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px 24px;
+  font-family: "Space Grotesk", sans-serif; font-size: 24px; color: var(--accent-pale);
+  font-weight: 500;
+}
+.divider-grid .divider-numlist b { color: #fff; font-weight: 700; }
+
+/* =========================================================
+   COVER THUMBNAIL GRID (replaces orb)
+   ========================================================= */
+.cover-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 14px;
+  width: 380px; height: 380px;
+  flex: 0 0 380px;
+}
+.cover-thumbs .thumb {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(182,163,224,.2);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid; place-items: center;
+  position: relative;
+}
+.cover-thumbs .thumb svg { width: 88%; height: 84%; display: block; }
+.cover-thumbs .thumb-tag { display: none; }
+</style>
+<script type="application/json" id="speaker-notes">[]</script>
+</head>
+<body>
+<deck-stage>
+
+<!-- 01 · COVER -->
+<section data-screen-label="01 Cover" class="slide-cover">
+  <div class="cover-mast">
+    <div class="eyebrow">Companion to the Verbatim Timeline · v1.0 · May 2026</div>
+    <div class="cover-center">
+      <div class="cover-title">Other ways the record <em>could be drawn.</em></div>
+      <div class="cover-thumbs" aria-hidden="true">
+        <!-- 01: heatmap mini -->
+        <div class="thumb">
+          <span class="thumb-tag">01</span>
+          <svg viewBox="0 0 100 80">
+            <g fill="#6b46c1">
+              <rect x="2" y="2"  width="12" height="10" opacity=".3"/><rect x="16" y="2"  width="12" height="10" opacity=".15"/><rect x="30" y="2"  width="12" height="10" opacity=".15"/><rect x="44" y="2"  width="12" height="10" opacity=".15"/><rect x="58" y="2"  width="12" height="10" opacity=".15"/><rect x="72" y="2"  width="12" height="10" opacity=".15"/><rect x="86" y="2"  width="12" height="10" opacity=".3"/>
+              <rect x="2" y="14" width="12" height="10" opacity=".15"/><rect x="16" y="14" width="12" height="10" opacity=".15"/><rect x="30" y="14" width="12" height="10" opacity=".3"/><rect x="44" y="14" width="12" height="10" opacity=".15"/><rect x="58" y="14" width="12" height="10" opacity=".55"/><rect x="72" y="14" width="12" height="10" opacity=".55"/><rect x="86" y="14" width="12" height="10" opacity=".3"/>
+              <rect x="2" y="26" width="12" height="10" opacity=".15"/><rect x="16" y="26" width="12" height="10" opacity=".3"/><rect x="30" y="26" width="12" height="10" opacity=".55"/><rect x="44" y="26" width="12" height="10" opacity=".85"/><rect x="58" y="26" width="12" height="10" opacity=".55"/><rect x="72" y="26" width="12" height="10" opacity=".3"/><rect x="86" y="26" width="12" height="10" opacity=".55"/>
+              <rect x="2" y="38" width="12" height="10" opacity=".55"/><rect x="16" y="38" width="12" height="10" opacity=".85"/><rect x="30" y="38" width="12" height="10" opacity=".55"/><rect x="44" y="38" width="12" height="10" opacity=".3"/><rect x="58" y="38" width="12" height="10" opacity=".85"/><rect x="72" y="38" width="12" height="10" opacity=".55"/><rect x="86" y="38" width="12" height="10" opacity=".3"/>
+              <rect x="2" y="50" width="12" height="10" opacity=".3"/><rect x="16" y="50" width="12" height="10" opacity=".55"/><rect x="30" y="50" width="12" height="10" opacity=".15"/><rect x="44" y="50" width="12" height="10" opacity=".15"/><rect x="58" y="50" width="12" height="10" opacity=".3"/><rect x="72" y="50" width="12" height="10" opacity=".15"/><rect x="86" y="50" width="12" height="10" opacity=".15"/>
+              <rect x="2" y="62" width="12" height="10" opacity=".55"/><rect x="16" y="62" width="12" height="10" opacity=".3"/><rect x="30" y="62" width="12" height="10" opacity=".15"/><rect x="44" y="62" width="12" height="10" opacity=".15"/><rect x="58" y="62" width="12" height="10" opacity=".15"/><rect x="72" y="62" width="12" height="10" opacity=".15"/><rect x="86" y="62" width="12" height="10" opacity=".15"/>
+            </g>
+          </svg>
+        </div>
+        <!-- 02: stacked area mini -->
+        <div class="thumb">
+          <span class="thumb-tag">02</span>
+          <svg viewBox="0 0 100 80">
+            <path d="M0,76 L100,76 L100,68 L0,68 Z" fill="#19a06a" opacity=".75"/>
+            <path d="M0,68 L25,68 L25,58 L100,58 L100,68 Z" fill="#e8770b" opacity=".85"/>
+            <path d="M0,58 L65,58 L65,48 L100,48 L100,58 Z" fill="#d1377a" opacity=".85"/>
+            <path d="M0,48 L70,48 L70,38 L80,38 L80,28 L90,28 L90,18 L100,18 L100,48 Z" fill="#6b46c1" opacity=".85"/>
+            <path d="M0,18 L75,18 L75,8 L100,8 L100,18 Z" fill="#8b5cf6" opacity=".85"/>
+          </svg>
+        </div>
+        <!-- 03: step chart mini -->
+        <div class="thumb">
+          <span class="thumb-tag">03</span>
+          <svg viewBox="0 0 100 80">
+            <line x1="2" y1="6" x2="98" y2="6" stroke="#d1377a" stroke-width="1.5" stroke-dasharray="4,3" opacity=".7"/>
+            <path d="M2,72 L2,58 L20,58 L20,46 L52,46 L52,32 L70,32 L70,12 L98,12" stroke="#d1377a" stroke-width="3" fill="none"/>
+            <path d="M2,72 L2,58 L20,58 L20,46 L52,46 L52,32 L70,32 L70,12 L98,12 L98,72 Z" fill="#d1377a" opacity=".15"/>
+            <circle cx="2"  cy="58" r="3" fill="#fff" stroke="#d1377a" stroke-width="2"/>
+            <circle cx="70" cy="12" r="4" fill="#d1377a"/>
+            <circle cx="98" cy="12" r="4" fill="#d1377a"/>
+          </svg>
+        </div>
+        <!-- 04: small multiples mini -->
+        <div class="thumb">
+          <span class="thumb-tag">04</span>
+          <svg viewBox="0 0 100 80">
+            <g fill="#fff" fill-opacity=".05" stroke="rgba(182,163,224,.3)" stroke-width="1">
+              <rect x="2" y="2" width="30" height="22" rx="2"/><rect x="35" y="2" width="30" height="22" rx="2"/><rect x="68" y="2" width="30" height="22" rx="2"/>
+              <rect x="2" y="29" width="30" height="22" rx="2"/><rect x="35" y="29" width="30" height="22" rx="2"/><rect x="68" y="29" width="30" height="22" rx="2"/>
+              <rect x="2" y="56" width="30" height="22" rx="2"/><rect x="35" y="56" width="30" height="22" rx="2"/><rect x="68" y="56" width="30" height="22" rx="2"/>
+            </g>
+            <g fill="none" stroke="#b6a3e0" stroke-width="1.4">
+              <path d="M5,18 L13,14 L21,8 L29,12"/>
+              <path d="M38,16 L46,18 L54,10 L62,6"/>
+              <path d="M71,10 L79,12 L87,14 L95,8"/>
+              <path d="M5,45 L13,40 L21,38 L29,42"/>
+              <path d="M38,45 L46,38 L54,42 L62,36"/>
+              <path d="M71,38 L79,46 L87,40 L95,42"/>
+              <path d="M5,68 L13,72 L21,64 L29,70"/>
+              <path d="M38,72 L46,66 L54,68 L62,64"/>
+              <path d="M71,64 L79,68 L87,70 L95,72"/>
+            </g>
+          </svg>
+        </div>
+        <!-- 05: body system heatmap mini -->
+        <div class="thumb">
+          <span class="thumb-tag">05</span>
+          <svg viewBox="0 0 100 80">
+            <g>
+              <rect x="2"  y="2"  width="11" height="8" fill="#e8770b" opacity=".85"/><rect x="14" y="2"  width="11" height="8" fill="#e8770b" opacity=".55"/><rect x="26" y="2"  width="11" height="8" fill="#e8770b" opacity=".25"/><rect x="38" y="2"  width="11" height="8" fill="#e8770b" opacity=".25"/><rect x="50" y="2"  width="11" height="8" fill="#e8770b" opacity=".25"/><rect x="62" y="2"  width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="74" y="2"  width="11" height="8" fill="#e8770b" opacity=".25"/><rect x="86" y="2"  width="11" height="8" fill="#e8770b" opacity=".55"/>
+              <rect x="2"  y="12" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="14" y="12" width="11" height="8" fill="#19a06a" opacity=".55"/><rect x="26" y="12" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="38" y="12" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="50" y="12" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="62" y="12" width="11" height="8" fill="#19a06a" opacity=".55"/><rect x="74" y="12" width="11" height="8" fill="#19a06a" opacity=".25"/><rect x="86" y="12" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/>
+              <rect x="2"  y="22" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="14" y="22" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="26" y="22" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="38" y="22" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="50" y="22" width="11" height="8" fill="#6b46c1" opacity=".25"/><rect x="62" y="22" width="11" height="8" fill="#6b46c1" opacity=".55"/><rect x="74" y="22" width="11" height="8" fill="#6b46c1" opacity=".85"/><rect x="86" y="22" width="11" height="8" fill="#6b46c1" opacity=".55"/>
+              <rect x="2"  y="32" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="14" y="32" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="26" y="32" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="38" y="32" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="50" y="32" width="11" height="8" fill="#d1377a" opacity=".85"/><rect x="62" y="32" width="11" height="8" fill="#d1377a" opacity=".55"/><rect x="74" y="32" width="11" height="8" fill="#d1377a" opacity=".55"/><rect x="86" y="32" width="11" height="8" fill="#d1377a" opacity=".55"/>
+              <rect x="2"  y="42" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="14" y="42" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="26" y="42" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="38" y="42" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="50" y="42" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="62" y="42" width="11" height="8" fill="none" stroke="rgba(255,255,255,.15)"/><rect x="74" y="42" width="11" height="8" fill="#d1377a" opacity=".55"/><rect x="86" y="42" width="11" height="8" fill="#d1377a" opacity=".55"/>
+            </g>
+          </svg>
+        </div>
+        <!-- 06: dot map -->
+        <div class="thumb">
+          <span class="thumb-tag">06</span>
+          <svg viewBox="0 0 100 80">
+            <line x1="6" y1="40" x2="94" y2="40" stroke="rgba(182,163,224,.4)" stroke-width="1"/>
+            <g fill="#6b46c1">
+              <circle cx="10" cy="40" r="4"/>
+              <circle cx="50" cy="40" r="4"/>
+              <circle cx="56" cy="40" r="4"/>
+              <circle cx="68" cy="40" r="4"/>
+              <circle cx="76" cy="40" r="4"/>
+              <circle cx="78" cy="40" r="4"/>
+              <circle cx="80" cy="40" r="4"/>
+              <circle cx="82" cy="40" r="4"/>
+              <circle cx="90" cy="40" r="4"/>
+            </g>
+          </svg>
+        </div>
+        <!-- 07: radial -->
+        <div class="thumb">
+          <span class="thumb-tag">07</span>
+          <svg viewBox="0 0 100 80">
+            <g transform="translate(50,40)">
+              <circle r="12" fill="none" stroke="rgba(182,163,224,.4)" stroke-width="1"/>
+              <path d="M3,-11.65 A12,12 0 0,1 8.65,-8.31 L17.32,-15 A24,24 0 0,0 6.21,-23.18 Z" fill="#e8770b" opacity=".85"/>
+              <path d="M11.65,3 A12,12 0 0,1 8.31,8.65 L17.32,15 A24,24 0 0,0 23.18,6.21 Z" fill="#e8770b" opacity=".55"/>
+              <path d="M3,11.65 A12,12 0 0,1 -3,11.65 L-6.21,23.18 A24,24 0 0,0 6.21,23.18 Z" fill="#e8770b" opacity=".95"/>
+              <path d="M-11.65,3 A12,12 0 0,1 -11.65,-3 L-23.18,-6.21 A24,24 0 0,0 -23.18,6.21 Z" fill="#e8770b" opacity=".45"/>
+            </g>
+          </svg>
+        </div>
+        <!-- 08: gantt -->
+        <div class="thumb">
+          <span class="thumb-tag">08</span>
+          <svg viewBox="0 0 100 80">
+            <line x1="56" y1="2" x2="56" y2="78" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+            <rect x="56" y="8"  width="40" height="8" fill="#6b46c1" opacity=".55"/>
+            <rect x="56" y="20" width="14" height="8" fill="#6b46c1" opacity=".55"/>
+            <rect x="56" y="32" width="14" height="8" fill="#6b46c1" opacity=".55"/>
+            <rect x="56" y="44" width="8"  height="8" fill="#e8770b" opacity=".7"/>
+            <rect x="14" y="56" width="42" height="8" fill="#d1377a" opacity=".7"/>
+            <rect x="56" y="68" width="14" height="8" fill="#19a06a" opacity=".7"/>
+          </svg>
+        </div>
+        <!-- 09: bar chart -->
+        <div class="thumb">
+          <span class="thumb-tag">09</span>
+          <svg viewBox="0 0 100 80">
+            <g>
+              <rect x="4"  y="62" width="6" height="14" fill="#6c6398" opacity=".7"/>
+              <rect x="12" y="56" width="6" height="20" fill="#6c6398" opacity=".7"/>
+              <rect x="20" y="36" width="6" height="40" fill="#6c6398" opacity=".7"/>
+              <rect x="28" y="22" width="6" height="54" fill="#d1377a" opacity=".7"/>
+              <rect x="36" y="8"  width="6" height="68" fill="#d1377a" opacity=".7"/>
+              <rect x="44" y="14" width="6" height="62" fill="#d1377a" opacity=".7"/>
+              <rect x="52" y="68" width="6" height="8"  fill="#6b46c1" opacity=".7"/>
+              <rect x="60" y="60" width="6" height="16" fill="#6b46c1" opacity=".7"/>
+              <rect x="68" y="58" width="6" height="18" fill="#6b46c1" opacity=".7"/>
+              <rect x="76" y="62" width="6" height="14" fill="#6b46c1" opacity=".7"/>
+              <rect x="84" y="54" width="6" height="22" fill="#6b46c1" opacity=".7"/>
+              <rect x="92" y="34" width="6" height="42" fill="#d1377a" opacity=".7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <p class="cover-dek">Nine visualizations the ten years of chart already contain — care intensity, drug load, escalation, body system, cadence, season, currency, gap. Each one is a single graph that says one thing.</p>
+      <div class="cover-meta">
+        <div>Patient<strong>Luke VonDog</strong></div>
+        <div>Format<strong>9 graph proposals</strong></div>
+        <div>Source<strong>Thornwood file · 2016 – 2026</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01.5 · DARK DIVIDER — How to read this -->
+<section data-screen-label="02 Section Divider" class="dark-rest">
+  <div class="slide-mark"><span class="acc">02</span> · Section Opener</div>
+  <div class="eyebrow">Nine graph proposals · How to read this</div>
+  <h1 class="divider-title">Nine views,<br>one decade,<br><em>one dog.</em></h1>
+  <div class="divider-grid">
+    <p class="divider-cap">Each card is a single graph that says one thing. The values are tabulated from the Thornwood file — care intensity, lab markers, dose history, vaccine dates, Cytopoint doses. Where two cards summarise the record categorically (polypharmacy category-count, body-system severity), that's noted in the closing slide.</p>
+    <div class="divider-numlist">
+      <div><b>9</b><br>graphs</div>
+      <div><b>10</b><br>years</div>
+      <div><b>30+</b><br>data points</div>
+      <div><b>2</b><br>heatmaps</div>
+      <div><b>1</b><br>polar chart</div>
+      <div><b>0</b><br>new data needed</div>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Section · How to read</span></div>
+</section>
+
+<!-- 02 · CARE INTENSITY HEATMAP -->
+<section data-screen-label="03 Care Intensity">
+  <div class="slide-mark"><span class="acc">03</span> · Calendar Heatmap</div>
+  <div class="eyebrow">Visualization 01 of 09</div>
+  <h2 class="slide-h viz">Care intensity, <em>month by month for ten years.</em></h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 700" xmlns="http://www.w3.org/2000/svg">
+      <g class="t-mono">
+        <text x="160" y="34" text-anchor="middle">JAN</text><text x="278" y="34" text-anchor="middle">FEB</text>
+        <text x="396" y="34" text-anchor="middle">MAR</text><text x="514" y="34" text-anchor="middle">APR</text>
+        <text x="632" y="34" text-anchor="middle">MAY</text><text x="750" y="34" text-anchor="middle">JUN</text>
+        <text x="868" y="34" text-anchor="middle">JUL</text><text x="986" y="34" text-anchor="middle">AUG</text>
+        <text x="1104" y="34" text-anchor="middle">SEP</text><text x="1222" y="34" text-anchor="middle">OCT</text>
+        <text x="1340" y="34" text-anchor="middle">NOV</text><text x="1458" y="34" text-anchor="middle">DEC</text>
+      </g>
+      <!-- Cell origin (108,52), 104w × 48h, gap 14. Years rows. -->
+      <!-- Helper: cell at col c row r => x = 108 + c*118, y = 52 + r*54, w=104, h=48 -->
+
+      <!-- 2016 -->
+      <text class="t-num" x="100" y="84" text-anchor="end">2016</text>
+      <rect x="108" y="52" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="226" y="52" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="344" y="52" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="462" y="52" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="580" y="52" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="698" y="52" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="816" y="52" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="52" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1052" y="52" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1170" y="52" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1288" y="52" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1406" y="52" width="104" height="48" fill="none" stroke="var(--rule)"/>
+
+      <!-- 2017 -->
+      <text class="t-num" x="100" y="138" text-anchor="end">2017</text>
+      <rect x="108" y="106" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="226" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="344" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="462" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="580" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="698" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="816" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="106" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="1052" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1170" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1288" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1406" y="106" width="104" height="48" fill="none" stroke="var(--rule)"/>
+
+      <!-- 2018 -->
+      <text class="t-num" x="100" y="192" text-anchor="end">2018</text>
+      <rect x="108" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="226" y="160" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="344" y="160" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="462" y="160" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="580" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="698" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="816" y="160" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="1052" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="1170" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1288" y="160" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="1406" y="160" width="104" height="48" fill="none" stroke="var(--rule)"/>
+
+      <!-- 2019 -->
+      <text class="t-num" x="100" y="246" text-anchor="end">2019</text>
+      <rect x="108" y="214" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="226" y="214" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="344" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="462" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="580" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="698" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="816" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1052" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1170" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1288" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1406" y="214" width="104" height="48" fill="none" stroke="var(--rule)"/>
+
+      <!-- 2020 -->
+      <text class="t-num" x="100" y="300" text-anchor="end">2020</text>
+      <rect x="108" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="226" y="268" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="344" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="462" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="580" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="698" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="816" y="268" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="934" y="268" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="1052" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1170" y="268" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1288" y="268" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1406" y="268" width="104" height="48" fill="none" stroke="var(--rule)"/>
+
+      <!-- 2021 -->
+      <text class="t-num" x="100" y="354" text-anchor="end">2021</text>
+      <rect x="108" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="226" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="344" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="462" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="580" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="698" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="816" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="322" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1052" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1170" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1288" y="322" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1406" y="322" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+
+      <!-- 2022 -->
+      <text class="t-num" x="100" y="408" text-anchor="end">2022</text>
+      <rect x="108" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="226" y="376" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="344" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="462" y="376" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="580" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="698" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="816" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1052" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1170" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1288" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1406" y="376" width="104" height="48" fill="none" stroke="var(--rule)"/>
+
+      <!-- 2023 -->
+      <text class="t-num" x="100" y="462" text-anchor="end">2023</text>
+      <rect x="108" y="430" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="226" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="344" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="462" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="580" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="698" y="430" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="816" y="430" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="430" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1052" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="1170" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="1288" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="1406" y="430" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+
+      <!-- 2024 -->
+      <text class="t-num" x="100" y="516" text-anchor="end">2024</text>
+      <rect x="108" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="226" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="344" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.85"/>
+      <rect x="462" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="580" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="698" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="816" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="934" y="484" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1052" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1170" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="1288" y="484" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1406" y="484" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+
+      <!-- 2025 -->
+      <text class="t-num" x="100" y="570" text-anchor="end">2025</text>
+      <rect x="108" y="538" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="226" y="538" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="344" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="462" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="580" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.6"/>
+      <rect x="698" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="816" y="538" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="934" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1052" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="1170" y="538" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="1288" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="1406" y="538" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+
+      <!-- 2026 -->
+      <text class="t-num" x="100" y="624" text-anchor="end">2026</text>
+      <rect x="108" y="592" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="226" y="592" width="104" height="48" fill="#2a4a52" fill-opacity="0.35"/>
+      <rect x="344" y="592" width="104" height="48" fill="#2a4a52" fill-opacity="0.85"/>
+      <rect x="462" y="592" width="104" height="48" fill="none" stroke="var(--rule)"/>
+      <rect x="580" y="592" width="104" height="48" fill="#2a4a52" fill-opacity="0.14"/>
+      <rect x="698" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+      <rect x="816" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+      <rect x="934" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+      <rect x="1052" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+      <rect x="1170" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+      <rect x="1288" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+      <rect x="1406" y="592" width="104" height="48" fill="none" stroke="var(--rule)" stroke-dasharray="3,3"/>
+
+      <!-- legend -->
+      <g transform="translate(108,680)">
+        <text class="t-mono" x="0" y="0">CONTACTS / MONTH</text>
+        <rect x="260" y="-18" width="26" height="22" fill="none" stroke="var(--rule)"/><text class="t-mono" x="294" y="0">0</text>
+        <rect x="340" y="-18" width="26" height="22" fill="#2a4a52" fill-opacity=".14"/><text class="t-mono" x="374" y="0">1</text>
+        <rect x="420" y="-18" width="26" height="22" fill="#2a4a52" fill-opacity=".35"/><text class="t-mono" x="454" y="0">2</text>
+        <rect x="500" y="-18" width="26" height="22" fill="#2a4a52" fill-opacity=".60"/><text class="t-mono" x="534" y="0">3</text>
+        <rect x="580" y="-18" width="26" height="22" fill="#2a4a52" fill-opacity=".85"/><text class="t-mono" x="614" y="0">4+</text>
+      </g>
+    </svg>
+    <div class="viz-stat accent">
+      <div class="stat-eyebrow">Mar 2019 – Jan 2020</div>
+      <div class="stat-num">11</div>
+      <div class="stat-unit">months of silence</div>
+      <p class="stat-cap">Longest stretch with zero documented contacts on file. After Feb 2023, no stretch longer than two zero-contact months survives.</p>
+    </div>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> 2019–2022 fades to near-empty. After February 2023 — the month Sam died — the pattern thickens permanently and never returns to baseline.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 01 · Calendar Heatmap</span></div>
+</section>
+
+<!-- 03 · POLYPHARMACY STACKED AREA -->
+<section data-screen-label="04 Polypharmacy">
+  <div class="slide-mark"><span class="acc">04</span> · Stacked Area</div>
+  <div class="eyebrow">Visualization 02 of 09</div>
+  <h2 class="slide-h viz">How many drugs <em>at once,</em> and what kind.</h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 580" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <line class="gridline" x1="112" x2="1600" y1="120" y2="120"/>
+        <line class="gridline" x1="112" x2="1600" y1="200" y2="200"/>
+        <line class="gridline" x1="112" x2="1600" y1="280" y2="280"/>
+        <line class="gridline" x1="112" x2="1600" y1="360" y2="360"/>
+        <line class="gridline" x1="112" x2="1600" y1="440" y2="440"/>
+        <line class="axis"     x1="112" x2="1600" y1="480" y2="480"/>
+      </g>
+      <g class="t-mono">
+        <text x="104" y="488" text-anchor="end">0</text>
+        <text x="104" y="448" text-anchor="end">1</text>
+        <text x="104" y="368" text-anchor="end">3</text>
+        <text x="104" y="288" text-anchor="end">5</text>
+        <text x="104" y="208" text-anchor="end">7</text>
+      </g>
+      <g class="t-mono">
+        <text x="112" y="516" text-anchor="middle">2016</text>
+        <text x="260" y="516" text-anchor="middle">2017</text>
+        <text x="409" y="516" text-anchor="middle">2018</text>
+        <text x="558" y="516" text-anchor="middle">2019</text>
+        <text x="707" y="516" text-anchor="middle">2020</text>
+        <text x="856" y="516" text-anchor="middle">2021</text>
+        <text x="1005" y="516" text-anchor="middle">2022</text>
+        <text x="1153" y="516" text-anchor="middle">2023</text>
+        <text x="1302" y="516" text-anchor="middle">2024</text>
+        <text x="1451" y="516" text-anchor="middle">2025</text>
+        <text x="1600" y="516" text-anchor="middle">2026</text>
+      </g>
+      <!-- baseline y=480; each unit = 40px. y(v) = 480 - v*40 -->
+      <!-- x: 2016→112, 2026→1600, span 1488 over 10 years, 148.8 px/yr -->
+      <!-- Aug 2017 ≈ 1.58 → 347; Sep 2018 ≈ 2.67 → 510; Nov 2023 ≈ 7.83 → 1278;
+           Oct 2023 ≈ 7.75 → 1265; Mar 2024 ≈ 8.17 → 1328; May 2025 ≈ 9.33 → 1500 -->
+      <path fill="var(--moss)" fill-opacity=".55"
+        d="M112,480 L1600,480 L1600,440 L112,440 Z"/>
+      <path fill="var(--ochre)" fill-opacity=".75"
+        d="M112,440 L347,440 L347,400 L1600,400 L1600,440 Z"/>
+      <path fill="var(--burgundy)" fill-opacity=".75"
+        d="M112,400 L1278,400 L1278,360 L1600,360 L1600,400 Z"/>
+      <path fill="var(--accent)" fill-opacity=".75"
+        d="M112,360 L1265,360 L1265,320 L1328,320 L1328,280 L1500,280 L1500,240 L1600,240 L1600,360 Z"/>
+      <path fill="var(--plum)" fill-opacity=".75"
+        d="M112,240 L1310,240 L1310,200 L1600,200 L1600,240 Z"/>
+
+      <path fill="none" stroke="var(--accent-deep)" stroke-width="2.5" stroke-linejoin="round"
+        d="M112,440 L347,440 L347,400 L1265,400 L1265,360 L1278,360 L1278,320 L1310,320 L1310,280 L1328,280 L1328,200 L1500,200 L1500,200 L1600,200"/>
+
+      <g class="t-cap">
+        <text x="357" y="395" fill="var(--ochre)">Apoquel · Aug 2017 (intermittent)</text>
+        <text x="1278" y="345" fill="var(--burgundy)">Lasix · Nov 2023</text>
+        <text x="1338" y="265" fill="var(--accent)">+ Librela · Mar 2024</text>
+        <text x="1500" y="185" text-anchor="end" fill="var(--accent)">+ Amantadine · May 2025</text>
+      </g>
+      <line x1="1600" x2="1600" y1="120" y2="480" stroke="var(--accent-deep)" stroke-width="1.4" stroke-dasharray="6,4"/>
+      <text class="t-mono-l" x="1600" y="108" text-anchor="end" fill="var(--accent-deep)">NOW · 7 ACTIVE</text>
+    </svg>
+    <div class="viz-stat dark">
+      <div class="stat-eyebrow">Today vs. 2019</div>
+      <div class="stat-num">7×</div>
+      <div class="stat-unit">drug load multiplier</div>
+      <p class="stat-cap">Concurrent active medications grew from one to seven — the steepest trajectory in the record.</p>
+    </div>
+  </div>
+
+  <div class="legend-row">
+    <span class="ks"><span class="sw" style="background:var(--moss);opacity:.75"></span>Parasite</span>
+    <span class="ks"><span class="sw" style="background:var(--ochre);opacity:.85"></span>Allergy</span>
+    <span class="ks"><span class="sw" style="background:var(--burgundy);opacity:.85"></span>Cardiac</span>
+    <span class="ks"><span class="sw" style="background:var(--accent);opacity:.85"></span>Pain &amp; joint</span>
+    <span class="ks"><span class="sw" style="background:var(--plum);opacity:.85"></span>GI support</span>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Seven years on one or two drugs. The stack <em>triples</em> in eighteen months — the most aggressive single-direction trajectory in the record.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 02 · Stacked Area</span></div>
+</section>
+
+<!-- 04 · LASIX STEP -->
+<section data-screen-label="05 Lasix Step">
+  <div class="slide-mark"><span class="acc">05</span> · Step Chart</div>
+  <div class="eyebrow">Visualization 03 of 09</div>
+  <h2 class="slide-h viz">Lasix, escalated — <em>against the ACVIM ceiling.</em></h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 540" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <line class="gridline" x1="160" x2="1600" y1="440" y2="440"/>
+        <line class="gridline" x1="160" x2="1600" y1="388" y2="388"/>
+        <line class="gridline" x1="160" x2="1600" y1="336" y2="336"/>
+        <line class="gridline" x1="160" x2="1600" y1="284" y2="284"/>
+        <line class="gridline" x1="160" x2="1600" y1="232" y2="232"/>
+        <line class="gridline" x1="160" x2="1600" y1="180" y2="180"/>
+        <line class="gridline" x1="160" x2="1600" y1="128" y2="128"/>
+        <line class="gridline" x1="160" x2="1600" y1="76"  y2="76"/>
+        <line class="axis" x1="160" x2="160"  y1="60"  y2="440"/>
+        <line class="axis" x1="160" x2="1600" y1="440" y2="440"/>
+      </g>
+      <g class="t-mono">
+        <text x="148" y="448" text-anchor="end">0</text>
+        <text x="148" y="396" text-anchor="end">50</text>
+        <text x="148" y="344" text-anchor="end">100</text>
+        <text x="148" y="292" text-anchor="end">150</text>
+        <text x="148" y="240" text-anchor="end">200</text>
+        <text x="148" y="188" text-anchor="end">250</text>
+        <text x="148" y="136" text-anchor="end">300</text>
+        <text x="148" y="68"  text-anchor="end">mg/d</text>
+      </g>
+      <g class="t-mono">
+        <text x="160"  y="478" text-anchor="middle">NOV 2023</text>
+        <text x="400"  y="478" text-anchor="middle">MAY 2024</text>
+        <text x="640"  y="478" text-anchor="middle">NOV 2024</text>
+        <text x="880"  y="478" text-anchor="middle">MAY 2025</text>
+        <text x="1120" y="478" text-anchor="middle">NOV 2025</text>
+        <text x="1360" y="478" text-anchor="middle">MAY 2026</text>
+      </g>
+      <!-- ACVIM threshold at ~287 mg → y = 440 - 287*0.52 ≈ 290.76. Band 280-300 -->
+      <rect x="160" y="120" width="1440" height="36" fill="var(--burgundy)" fill-opacity=".10"/>
+      <line x1="160" x2="1600" y1="130" y2="130" stroke="var(--burgundy)" stroke-width="1.4" stroke-dasharray="8,5"/>
+      <text class="t-cap" x="1600" y="68" text-anchor="end" fill="var(--burgundy)">ACVIM Stage-D refractory · 8 mg/kg/day (≈ 287 mg)</text>
+
+      <!-- Step:
+        Nov 2023 (x=160): 100 → y = 440 - 100*1.04 = 336
+        Mar 2024 (x=352): 150 → y = 284
+        Dec 2024 (x=784): 200 → y = 232
+        May 2025 (x=1024): 300 → y = 128
+        May 2026 (x=1600): 300 -->
+      <path d="M160,440 L160,336 L352,336 L352,284 L784,284 L784,232 L1024,232 L1024,128 L1600,128"
+            fill="none" stroke="var(--burgundy)" stroke-width="3.5"/>
+      <path d="M160,440 L160,336 L352,336 L352,284 L784,284 L784,232 L1024,232 L1024,128 L1600,128 L1600,440 Z"
+            fill="var(--burgundy)" fill-opacity=".10"/>
+      <circle cx="160" cy="336" r="8" fill="#fff" stroke="var(--burgundy)" stroke-width="2.5"/>
+      <circle cx="352" cy="284" r="8" fill="#fff" stroke="var(--burgundy)" stroke-width="2.5"/>
+      <circle cx="784" cy="232" r="8" fill="#fff" stroke="var(--burgundy)" stroke-width="2.5"/>
+      <circle cx="1024" cy="128" r="10" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+      <circle cx="1600" cy="128" r="10" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+
+      <g class="t-num">
+        <text x="172" y="324">100 mg/d</text>
+        <text x="364" y="272">150 mg/d</text>
+        <text x="796" y="220">200 mg/d</text>
+        <text x="1036" y="118" fill="var(--burgundy)" font-weight="600">300 mg/d · 8.4 mg/kg</text>
+      </g>
+    </svg>
+    <div class="viz-stat warn">
+      <div class="stat-eyebrow">Current dose</div>
+      <div class="stat-num">8.4</div>
+      <div class="stat-unit">mg/kg/day</div>
+      <p class="stat-cap">At or above the ACVIM Stage-D refractory threshold. Any further increase enters territory loop diuretic monotherapy cannot hold.</p>
+    </div>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Began at one-third today's dose. Four escalations across 30 months. Now <em>at or above</em> the refractory threshold — any further increase enters territory loop diuretic monotherapy can no longer hold.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 03 · Step Chart</span></div>
+</section>
+
+<!-- 05 · LAB SMALL MULTIPLES -->
+<section data-screen-label="06 Lab Multiples">
+  <div class="slide-mark"><span class="acc">06</span> · Small Multiples</div>
+  <div class="eyebrow">Visualization 04 of 09</div>
+  <h2 class="slide-h viz">Every marker, <em>against its reference band.</em></h2>
+
+  <div class="viz-stage">
+    <svg viewBox="0 0 1640 760" xmlns="http://www.w3.org/2000/svg">
+      <!-- Grid 3×3. Cell 504×220, gap 22. -->
+      <!-- BUN -->
+      <g transform="translate(20,20)">
+        <text class="t-num-big" x="0" y="30">BUN</text>
+        <text class="t-mono" x="94" y="28">ref 9–31 mg/dL</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end" fill="var(--burgundy)">35 H</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-50: y = 184 - v*2.48; 9→161.7, 31→107.1; -->
+        <rect x="0" y="107.1" width="504" height="54.6" fill="var(--moss)" fill-opacity=".10"/>
+        <!-- 5 dates evenly: x = 60 + i*96 -->
+        <!-- y: 11→156.7, 19→136.9, 31→107.1, 43→77.4, 35→97.2 -->
+        <path d="M60,156.7 L156,136.9 L252,107.1 L348,77.4 L444,97.2" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="60"  cy="156.7" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="156" cy="136.9" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="252" cy="107.1" r="6" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <circle cx="348" cy="77.4"  r="7" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <circle cx="444" cy="97.2"  r="6" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <text class="t-mono" x="0" y="214">5 DRAWS · FEB 2024 → MAR 2026</text>
+      </g>
+      <!-- Creatinine -->
+      <g transform="translate(546,20)">
+        <text class="t-num-big" x="0" y="30">Creatinine</text>
+        <text class="t-mono" x="190" y="28">ref 0.5–1.5</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end" fill="var(--burgundy)">1.8 H</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-2.2: y = 184 - v*61.8; 0.5→153.1, 1.5→91.3 -->
+        <rect x="0" y="91.3" width="504" height="61.8" fill="var(--moss)" fill-opacity=".10"/>
+        <!-- 4 points: x = 60 + i*128 -->
+        <path d="M60,134.6 L188,122.2 L316,109.8 L444,72.8" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="60"  cy="134.6" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="188" cy="122.2" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="316" cy="109.8" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="444" cy="72.8"  r="7" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <text class="t-mono" x="0" y="214">4 DRAWS · FEB 2024 → SEP 2025</text>
+      </g>
+      <!-- SDMA -->
+      <g transform="translate(1072,20)">
+        <text class="t-num-big" x="0" y="30">SDMA</text>
+        <text class="t-mono" x="118" y="28">ref ≤ 14 µg/dL</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end" fill="var(--ochre)">14 ↑</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-18: y = 184 - v*7.56; 14→78.2 -->
+        <rect x="0" y="78.2" width="504" height="105.8" fill="var(--moss)" fill-opacity=".10"/>
+        <path d="M80,100.8 L424,78.2" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="80"  cy="100.8" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="424" cy="78.2"  r="7" fill="var(--ochre)" stroke="var(--ochre)"/>
+        <text class="t-mono" x="0" y="214">SEP 24 · SEP 25 — at ceiling</text>
+      </g>
+      <!-- Phosphorus -->
+      <g transform="translate(20,260)">
+        <text class="t-num-big" x="0" y="30">Phosphorus</text>
+        <text class="t-mono" x="210" y="28">ref 2.5–6.1</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end">5.1</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-8: y=184-v*17; 2.5→141.5, 6.1→80.3 -->
+        <rect x="0" y="80.3" width="504" height="61.2" fill="var(--moss)" fill-opacity=".10"/>
+        <path d="M60,92.2 L188,122.8 L316,114.3 L444,97.3" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="60"  cy="92.2"  r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="188" cy="122.8" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="316" cy="114.3" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="444" cy="97.3"  r="6" fill="#fff" stroke="var(--accent)" stroke-width="2.4"/>
+        <text class="t-mono" x="0" y="214">4 DRAWS · FEB 2024 → SEP 2025</text>
+      </g>
+      <!-- ALT -->
+      <g transform="translate(546,260)">
+        <text class="t-num-big" x="0" y="30">ALT</text>
+        <text class="t-mono" x="76" y="28">ref 10–125 U/L</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end" fill="var(--burgundy)">128 H</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-160: y=184-v*.85; 10→175.5, 125→77.75 -->
+        <rect x="0" y="77.75" width="504" height="97.75" fill="var(--moss)" fill-opacity=".10"/>
+        <path d="M60,122.8 L188,144.9 L316,77.75 L444,75.2" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="60"  cy="122.8" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="188" cy="144.9" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="316" cy="77.75" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="444" cy="75.2"  r="7" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <text class="t-mono" x="0" y="214">4 DRAWS · FEB 2024 → SEP 2025</text>
+      </g>
+      <!-- Bilirubin -->
+      <g transform="translate(1072,260)">
+        <text class="t-num-big" x="0" y="30">Bilirubin</text>
+        <text class="t-mono" x="172" y="28">ref 0–0.9</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end">0.1</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-1.6: y=184-v*85; 0.9→107.5 -->
+        <rect x="0" y="107.5" width="504" height="76.5" fill="var(--moss)" fill-opacity=".10"/>
+        <path d="M60,141.5 L188,167 L316,65 L444,175.5" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="60"  cy="141.5" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="188" cy="167"   r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="316" cy="65"    r="7" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <circle cx="444" cy="175.5" r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <text class="t-mono" x="0" y="214">Spike Mar 25 · resolved Sep 25</text>
+      </g>
+      <!-- Lipase -->
+      <g transform="translate(20,500)">
+        <text class="t-num-big" x="0" y="30">Lipase</text>
+        <text class="t-mono" x="112" y="28">ref 0–250 U/L</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end">110</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-1500: y=184-v*.0907; 250→161.3 -->
+        <rect x="0" y="161.3" width="504" height="22.7" fill="var(--moss)" fill-opacity=".10"/>
+        <path d="M80,159.1 L252,58.6 L424,174" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="80"  cy="159.1" r="7" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <circle cx="252" cy="58.6"  r="8" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <circle cx="424" cy="174"   r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <text class="t-mono" x="0" y="214">SEP 24 · MAR 25 (1382 H) · SEP 25</text>
+      </g>
+      <!-- Hematocrit -->
+      <g transform="translate(546,500)">
+        <text class="t-num-big" x="0" y="30">Hematocrit</text>
+        <text class="t-mono" x="196" y="28">ref 37–62 %</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end">49.9</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 25-65: y=184-(v-25)*3.45; 37.3→141.6, 61.7=58.4 -->
+        <rect x="0" y="58.4" width="504" height="83.2" fill="var(--moss)" fill-opacity=".10"/>
+        <path d="M80,142.6 L252,46.1 L424,57.1" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="80"  cy="142.6" r="7" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <circle cx="252" cy="46.1"  r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="424" cy="57.1"  r="5" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+        <text class="t-mono" x="0" y="214">SEP 23 · SEP 24 · SEP 25 — recovered</text>
+      </g>
+      <!-- Platelets -->
+      <g transform="translate(1072,500)">
+        <text class="t-num-big" x="0" y="30">Platelets</text>
+        <text class="t-mono" x="160" y="28">ref 120–412</text>
+        <text class="t-num-big" x="504" y="30" text-anchor="end" fill="var(--burgundy)">481 H</text>
+        <rect x="0" y="46" width="504" height="148" fill="#fcfaf3" stroke="var(--rule)"/>
+        <!-- y over 0-550: y=184-v*.249; 120→154.1, 412→81.4 -->
+        <rect x="0" y="81.4" width="504" height="72.7" fill="var(--moss)" fill-opacity=".10"/>
+        <circle cx="252" cy="64.3" r="8" fill="var(--burgundy)" stroke="var(--burgundy)"/>
+        <text class="t-cap" x="262" y="70" fill="var(--burgundy)">single measurement · Sep 11 2025</text>
+        <text class="t-mono" x="0" y="214">re-draw advised next visit</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Two unequivocal upward trends — <em>BUN, creatinine.</em> Liver wobbles. Hematocrit fully recovered. The platelet flag deserves a recheck before it gets a narrative.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 04 · Small Multiples</span></div>
+</section>
+
+<!-- 06 · BODY SYSTEM HEATMAP -->
+<section data-screen-label="07 Body System">
+  <div class="slide-mark"><span class="acc">07</span> · Categorical Heatmap</div>
+  <div class="eyebrow">Visualization 05 of 09</div>
+  <h2 class="slide-h viz">Which body system <em>was speaking,</em> each year.</h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 660" xmlns="http://www.w3.org/2000/svg">
+      <!-- 11 columns × 8 rows. Col origin 300, width 116, gap 4. Row origin 60, height 60, gap 8 -->
+      <g class="t-mono">
+        <text x="358" y="40" text-anchor="middle">'16</text><text x="478" y="40" text-anchor="middle">'17</text>
+        <text x="598" y="40" text-anchor="middle">'18</text><text x="718" y="40" text-anchor="middle">'19</text>
+        <text x="838" y="40" text-anchor="middle">'20</text><text x="958" y="40" text-anchor="middle">'21</text>
+        <text x="1078" y="40" text-anchor="middle">'22</text><text x="1198" y="40" text-anchor="middle">'23</text>
+        <text x="1318" y="40" text-anchor="middle">'24</text><text x="1438" y="40" text-anchor="middle">'25</text>
+        <text x="1558" y="40" text-anchor="middle">'26</text>
+      </g>
+      <!-- Skin & coat (ochre): 3,2,1,1,1,0,0,1,1,2,1 -->
+      <text class="t-num" x="280" y="92" text-anchor="end">Skin &amp; coat</text>
+      <rect x="300" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".85"/>
+      <rect x="420" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".55"/>
+      <rect x="540" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".25"/>
+      <rect x="660" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".25"/>
+      <rect x="780" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".25"/>
+      <rect x="900" y="60" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="60" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".25"/>
+      <rect x="1260" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".25"/>
+      <rect x="1380" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".55"/>
+      <rect x="1500" y="60" width="116" height="60" fill="var(--ochre)" fill-opacity=".25"/>
+
+      <!-- Ears (plum) -->
+      <text class="t-num" x="280" y="160" text-anchor="end">Ears</text>
+      <rect x="300" y="128" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="420" y="128" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="540" y="128" width="116" height="60" fill="var(--plum)" fill-opacity=".25"/>
+      <rect x="660" y="128" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="128" width="116" height="60" fill="var(--plum)" fill-opacity=".25"/>
+      <rect x="900" y="128" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="128" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="128" width="116" height="60" fill="var(--plum)" fill-opacity=".25"/>
+      <rect x="1260" y="128" width="116" height="60" fill="var(--plum)" fill-opacity=".55"/>
+      <rect x="1380" y="128" width="116" height="60" fill="var(--plum)" fill-opacity=".55"/>
+      <rect x="1500" y="128" width="116" height="60" fill="none" stroke="var(--rule)"/>
+
+      <!-- GI (moss) -->
+      <text class="t-num" x="280" y="228" text-anchor="end">GI</text>
+      <rect x="300" y="196" width="116" height="60" fill="var(--moss)" fill-opacity=".25"/>
+      <rect x="420" y="196" width="116" height="60" fill="var(--moss)" fill-opacity=".85"/>
+      <rect x="540" y="196" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="660" y="196" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="196" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="900" y="196" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="196" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="196" width="116" height="60" fill="var(--moss)" fill-opacity=".55"/>
+      <rect x="1260" y="196" width="116" height="60" fill="var(--moss)" fill-opacity=".25"/>
+      <rect x="1380" y="196" width="116" height="60" fill="var(--moss)" fill-opacity=".25"/>
+      <rect x="1500" y="196" width="116" height="60" fill="none" stroke="var(--rule)"/>
+
+      <!-- Joints & pain (accent) -->
+      <text class="t-num" x="280" y="296" text-anchor="end">Joints &amp; pain</text>
+      <rect x="300" y="264" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="420" y="264" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="540" y="264" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="660" y="264" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="264" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="900" y="264" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="264" width="116" height="60" fill="var(--accent)" fill-opacity=".25"/>
+      <rect x="1140" y="264" width="116" height="60" fill="var(--accent)" fill-opacity=".55"/>
+      <rect x="1260" y="264" width="116" height="60" fill="var(--accent)" fill-opacity=".85"/>
+      <rect x="1380" y="264" width="116" height="60" fill="var(--accent)" fill-opacity=".85"/>
+      <rect x="1500" y="264" width="116" height="60" fill="var(--accent)" fill-opacity=".55"/>
+
+      <!-- Heart -->
+      <text class="t-num" x="280" y="364" text-anchor="end">Heart</text>
+      <rect x="300" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="420" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="540" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="660" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="900" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="332" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="332" width="116" height="60" fill="var(--burgundy)" fill-opacity=".85"/>
+      <rect x="1260" y="332" width="116" height="60" fill="var(--burgundy)" fill-opacity=".55"/>
+      <rect x="1380" y="332" width="116" height="60" fill="var(--burgundy)" fill-opacity=".55"/>
+      <rect x="1500" y="332" width="116" height="60" fill="var(--burgundy)" fill-opacity=".55"/>
+
+      <!-- Kidneys -->
+      <text class="t-num" x="280" y="432" text-anchor="end">Kidneys</text>
+      <rect x="300" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="420" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="540" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="660" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="900" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1260" y="400" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1380" y="400" width="116" height="60" fill="var(--burgundy)" fill-opacity=".55"/>
+      <rect x="1500" y="400" width="116" height="60" fill="var(--burgundy)" fill-opacity=".55"/>
+
+      <!-- Lymph -->
+      <text class="t-num" x="280" y="500" text-anchor="end">Lymph</text>
+      <rect x="300" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="420" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="540" y="468" width="116" height="60" fill="var(--plum)" fill-opacity=".25"/>
+      <rect x="660" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="900" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="468" width="116" height="60" fill="var(--plum)" fill-opacity=".55"/>
+      <rect x="1260" y="468" width="116" height="60" fill="var(--plum)" fill-opacity=".25"/>
+      <rect x="1380" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1500" y="468" width="116" height="60" fill="none" stroke="var(--rule)"/>
+
+      <!-- Trauma / Dental -->
+      <text class="t-num" x="280" y="568" text-anchor="end">Trauma · dental</text>
+      <rect x="300" y="536" width="116" height="60" fill="#4d4639" fill-opacity=".55"/>
+      <rect x="420" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="540" y="536" width="116" height="60" fill="#4d4639" fill-opacity=".55"/>
+      <rect x="660" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="780" y="536" width="116" height="60" fill="#4d4639" fill-opacity=".55"/>
+      <rect x="900" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1020" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1140" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1260" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1380" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+      <rect x="1500" y="536" width="116" height="60" fill="none" stroke="var(--rule)"/>
+
+      <!-- Legend -->
+      <g transform="translate(300,640)">
+        <text class="t-mono" x="0" y="0">SEVERITY ·</text>
+        <rect x="170" y="-22" width="28" height="24" fill="none" stroke="var(--rule)"/><text class="t-mono" x="208" y="0">none</text>
+        <rect x="304" y="-22" width="28" height="24" fill="#1a1916" fill-opacity=".18"/><text class="t-mono" x="342" y="0">mild</text>
+        <rect x="438" y="-22" width="28" height="24" fill="#1a1916" fill-opacity=".40"/><text class="t-mono" x="476" y="0">moderate</text>
+        <rect x="630" y="-22" width="28" height="24" fill="#1a1916" fill-opacity=".70"/><text class="t-mono" x="668" y="0">severe</text>
+      </g>
+    </svg>
+    <div class="viz-stat dark">
+      <div class="stat-eyebrow">2025 vs. 2019</div>
+      <div class="stat-num">7</div>
+      <div class="stat-unit">systems active</div>
+      <p class="stat-cap">The active rows migrated downward year by year. Skin gave way to joints, joints to heart, heart to kidneys.</p>
+    </div>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Skin thins. Joints intensify. Heart opens in 2023 and stays open. Kidneys open in 2025. <em>The active rows are migrating downward.</em></p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 05 · Categorical Heatmap</span></div>
+</section>
+
+<!-- 07 · CYTOPOINT CADENCE -->
+<section data-screen-label="08 Cytopoint Cadence">
+  <div class="slide-mark"><span class="acc">08</span> · Event Dot Map</div>
+  <div class="eyebrow">Visualization 06 of 09</div>
+  <h2 class="slide-h viz">Cytopoint, <em>given sparingly.</em></h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 360" xmlns="http://www.w3.org/2000/svg">
+      <line class="axis" x1="120" x2="1600" y1="200" y2="200" stroke-width="1.4"/>
+      <g class="t-mono">
+        <line x1="184" x2="184" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="184" y="252" text-anchor="middle">2019</text>
+        <line x1="344" x2="344" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="344" y="252" text-anchor="middle">2020</text>
+        <line x1="506" x2="506" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="506" y="252" text-anchor="middle">2021</text>
+        <line x1="666" x2="666" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="666" y="252" text-anchor="middle">2022</text>
+        <line x1="828" x2="828" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="828" y="252" text-anchor="middle">2023</text>
+        <line x1="988" x2="988" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="988" y="252" text-anchor="middle">2024</text>
+        <line x1="1150" x2="1150" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="1150" y="252" text-anchor="middle">2025</text>
+        <line x1="1310" x2="1310" y1="194" y2="216" stroke="var(--accent-deep)"/><text x="1310" y="252" text-anchor="middle">2026</text>
+      </g>
+
+      <!-- 9 actual Cytopoint doses on file. Year span Sep 2018 → May 2026.
+           x-axis: 2019 Jan 1 at x=184, year width 160px.
+           Sep 10 2018 ≈ 135 ; May 23 2023 ≈ 887 ; Aug 23 2023 ≈ 927 ;
+           Jul 30 2024 ≈ 1077 ; May 15 2025 ≈ 1204 ; Jun 25 2025 ≈ 1221 ;
+           Aug 1 2025 ≈ 1237 ; Sep 11 2025 ≈ 1255 ; Mar 9 2026 ≈ 1334.  -->
+      <g fill="var(--accent)" stroke="#fff" stroke-width="3">
+        <circle cx="135" cy="140" r="22"/>
+        <circle cx="887" cy="140" r="22"/>
+        <circle cx="927" cy="140" r="22"/>
+        <circle cx="1077" cy="140" r="22"/>
+        <circle cx="1204" cy="140" r="22"/>
+        <circle cx="1221" cy="140" r="22"/>
+        <circle cx="1237" cy="140" r="22"/>
+        <circle cx="1255" cy="140" r="22"/>
+        <circle cx="1334" cy="140" r="22"/>
+      </g>
+
+      <!-- Labels above dots -->
+      <g class="t-mono" fill="var(--accent-deep)">
+        <text x="135" y="90" text-anchor="middle">SEP 2018</text>
+        <text x="907" y="90" text-anchor="middle">MAY · AUG 2023</text>
+        <text x="1077" y="90" text-anchor="middle">JUL 2024</text>
+        <text x="1229" y="60" text-anchor="middle">MAY·JUN·AUG·SEP 2025</text>
+        <text x="1334" y="90" text-anchor="middle">MAR 2026</text>
+      </g>
+
+      <!-- Connector tick lines from labels to dots -->
+      <g stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3,4">
+        <line x1="135" x2="135" y1="102" y2="118"/>
+        <line x1="907" x2="907" y1="102" y2="118"/>
+        <line x1="1077" x2="1077" y1="102" y2="118"/>
+        <line x1="1229" x2="1229" y1="72" y2="118"/>
+        <line x1="1334" x2="1334" y1="102" y2="118"/>
+      </g>
+
+      <!-- Total count callout -->
+      <g transform="translate(1380,200)">
+        <rect x="0" y="0" width="220" height="140" fill="var(--accent-pale)" rx="20" ry="20"/>
+        <text class="t-mono" x="110" y="36" text-anchor="middle" fill="var(--accent-deep)">TOTAL DOSES</text>
+        <text x="110" y="100" text-anchor="middle" font-family="Space Grotesk" font-size="76" font-weight="700" fill="var(--accent)" letter-spacing="-2">9</text>
+      </g>
+    </svg>
+    <div class="viz-stat">
+      <div class="stat-eyebrow">2025 alone</div>
+      <div class="stat-num sm">4 of 9</div>
+      <div class="stat-unit">doses in five months</div>
+      <p class="stat-cap">Roughly half of every Cytopoint dose Luke has ever had landed in a single 2025 cluster, after a 14-month gap.</p>
+    </div>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Nine doses across eight years — not a maintenance rhythm. After the August 2023 hyperresponse, a fourteen-month pause; then four doses in five months across mid-2025.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 06 · Event Dot Map</span></div>
+</section>
+
+<!-- 08 · ALLERGY RADIAL -->
+<section data-screen-label="09 Allergy Radial">
+  <div class="slide-mark"><span class="acc">09</span> · Polar Bar Chart</div>
+  <div class="eyebrow">Visualization 07 of 09</div>
+  <h2 class="slide-h viz">Allergy flares, <em>folded onto a single year.</em></h2>
+
+  <div class="viz-stage flex">
+    <svg viewBox="0 0 760 760" xmlns="http://www.w3.org/2000/svg" style="width:520px;height:520px;">
+      <g transform="translate(380,380)">
+        <circle r="120" fill="none" stroke="var(--rule-soft)" stroke-width="1.4"/>
+        <circle r="200" fill="none" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="3,5"/>
+        <circle r="280" fill="none" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="3,5"/>
+        <circle r="360" fill="none" stroke="var(--rule-soft)" stroke-width="1.4"/>
+
+        <!-- 12 wedges, inner r=120, outer r=120+count*30. Spans 22° (~0.38 rad) -->
+        <!-- Feb count=1 r2=150 -->
+        <path d="M60,-103.92 A120,120 0 0,1 79.58,-89.88 L99.48,-112.35 A150,150 0 0,0 75,-129.9 Z" fill="var(--ochre)" fill-opacity=".5"/>
+        <!-- Mar count=1 r2=150 -->
+        <path d="M103.92,-60 A120,120 0 0,1 116.84,-27.49 L146.05,-34.36 A150,150 0 0,0 129.9,-75 Z" fill="var(--ochre)" fill-opacity=".5"/>
+        <!-- Apr count=2 r2=180 -->
+        <path d="M116.84,27.49 A120,120 0 0,1 116.84,-27.49 L175.26,-41.23 A180,180 0 0,0 175.26,41.23 Z" fill="var(--ochre)" fill-opacity=".55"/>
+        <!-- May count=2 r2=180 -->
+        <path d="M116.84,27.49 A120,120 0 0,1 103.92,60 L155.88,90 A180,180 0 0,0 175.26,41.23 Z" fill="var(--ochre)" fill-opacity=".55"/>
+        <!-- Jun count=3 r2=210 -->
+        <path d="M79.58,89.88 A120,120 0 0,1 60,103.92 L105,181.87 A210,210 0 0,0 139.22,157.29 Z" fill="var(--ochre)" fill-opacity=".65"/>
+        <!-- Jul count=4 r2=240 -->
+        <path d="M-27.49,116.84 A120,120 0 0,1 27.49,116.84 L54.97,233.69 A240,240 0 0,0 -54.97,233.69 Z" fill="var(--ochre)" fill-opacity=".75"/>
+        <!-- Aug count=6 r2=300 -->
+        <path d="M-60,103.92 A120,120 0 0,1 -79.58,89.88 L-198.95,224.71 A300,300 0 0,0 -150,259.81 Z" fill="var(--ochre)" fill-opacity=".90"/>
+        <!-- Sep count=5 r2=270 -->
+        <path d="M-103.92,60 A120,120 0 0,1 -116.84,27.49 L-262.91,61.83 A270,270 0 0,0 -233.83,135 Z" fill="var(--ochre)" fill-opacity=".80"/>
+        <!-- Oct count=3 r2=210 -->
+        <path d="M-116.84,-27.49 A120,120 0 0,1 -116.84,27.49 L-204.47,48.10 A210,210 0 0,0 -204.47,-48.10 Z" fill="var(--ochre)" fill-opacity=".65"/>
+        <!-- Nov count=2 r2=180 -->
+        <path d="M-103.92,-60 A120,120 0 0,1 -79.58,-89.88 L-119.37,-134.82 A180,180 0 0,0 -155.88,-90 Z" fill="var(--ochre)" fill-opacity=".55"/>
+        <!-- Dec count=1 r2=150 -->
+        <path d="M-60,-103.92 A120,120 0 0,1 -27.49,-116.84 L-34.36,-146.05 A150,150 0 0,0 -75,-129.9 Z" fill="var(--ochre)" fill-opacity=".50"/>
+
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="0" y1="-120" x2="0" y2="-360"/><line x1="0" y1="120" x2="0" y2="360"/>
+          <line x1="-120" y1="0" x2="-360" y2="0"/><line x1="120" y1="0" x2="360" y2="0"/>
+        </g>
+
+        <g class="t-mono-l" fill="var(--ink-2)">
+          <text x="0" y="-374" text-anchor="middle">JAN</text>
+          <text x="187" y="-314" text-anchor="middle">FEB</text>
+          <text x="324" y="-176" text-anchor="middle">MAR</text>
+          <text x="374" y="8" text-anchor="middle">APR</text>
+          <text x="324" y="192" text-anchor="middle">MAY</text>
+          <text x="187" y="328" text-anchor="middle">JUN</text>
+          <text x="0" y="390" text-anchor="middle">JUL</text>
+          <text x="-187" y="328" text-anchor="middle">AUG</text>
+          <text x="-324" y="192" text-anchor="middle">SEP</text>
+          <text x="-374" y="8" text-anchor="middle">OCT</text>
+          <text x="-324" y="-176" text-anchor="middle">NOV</text>
+          <text x="-187" y="-314" text-anchor="middle">DEC</text>
+        </g>
+
+        <text class="t-mono-l" y="-8" text-anchor="middle">10 YEARS</text>
+        <text class="t-mono-l" y="20" text-anchor="middle" fill="var(--ochre)">FOLDED</text>
+      </g>
+    </svg>
+    <div style="flex:1; min-width:420px;">
+      <div style="font-family:'Newsreader',serif;font-size:54px;color:var(--ink);font-style:italic;line-height:1.05;margin-bottom:24px;letter-spacing:-.015em">
+        The peak isn't subtle.<br><span style="color:var(--burgundy)">August.</span>
+      </div>
+      <div style="font-family:'Source Serif 4',serif;font-size:26px;color:var(--ink-2);line-height:1.5;margin-bottom:24px;max-width:30ch;">
+        First documented allergy workup — September 1, 2016. First Apoquel — August 4, 2017. The Sep 6 2023 skin flare. Each one fell inside the August–September band.
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:.14em;color:var(--ink-mute);text-transform:uppercase;line-height:1.9;">
+        peak · aug · 6 events<br>
+        shoulder · jul / sep · 4–5<br>
+        trough · dec / jan · 0–1
+      </div>
+    </div>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> The bars start rising one month upstream of August. The next pre-emptive Cytopoint dose may belong on <em>July 1, not later.</em></p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 07 · Polar Bar Chart</span></div>
+</section>
+
+<!-- 09 · VACCINE CURRENCY GANTT -->
+<section data-screen-label="10 Vaccine Currency">
+  <div class="slide-mark"><span class="acc">10</span> · Gantt Bars</div>
+  <div class="eyebrow">Visualization 08 of 09</div>
+  <h2 class="slide-h viz">Vaccine windows, <em>past and ahead.</em></h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 620" xmlns="http://www.w3.org/2000/svg">
+      <!-- Years 2020-2029, 9 years. x = 300 + year/9*1280 -->
+      <g class="t-mono">
+        <text x="300" y="42" text-anchor="middle">2020</text><text x="442" y="42" text-anchor="middle">2021</text>
+        <text x="584" y="42" text-anchor="middle">2022</text><text x="726" y="42" text-anchor="middle">2023</text>
+        <text x="868" y="42" text-anchor="middle">2024</text><text x="1011" y="42" text-anchor="middle">2025</text>
+        <text x="1153" y="42" text-anchor="middle">2026</text><text x="1295" y="42" text-anchor="middle">2027</text>
+        <text x="1437" y="42" text-anchor="middle">2028</text><text x="1580" y="42" text-anchor="middle">2029</text>
+      </g>
+      <g stroke="var(--rule-soft)" stroke-width="1">
+        <line x1="300" x2="300" y1="56" y2="540"/><line x1="442" x2="442" y1="56" y2="540"/>
+        <line x1="584" x2="584" y1="56" y2="540"/><line x1="726" x2="726" y1="56" y2="540"/>
+        <line x1="868" x2="868" y1="56" y2="540"/><line x1="1011" x2="1011" y1="56" y2="540"/>
+        <line x1="1153" x2="1153" y1="56" y2="540"/><line x1="1295" x2="1295" y1="56" y2="540"/>
+        <line x1="1437" x2="1437" y1="56" y2="540"/><line x1="1580" x2="1580" y1="56" y2="540"/>
+      </g>
+
+      <!-- Today: May 2026 = year 6.42 → x = 300 + 6.42/9*1280 = 1213 -->
+      <line x1="1213" x2="1213" y1="56" y2="560" stroke="var(--ink)" stroke-width="1.6"/>
+      <text class="t-mono-l" x="1213" y="582" text-anchor="middle" fill="var(--ink)">TODAY · MAY 2026</text>
+
+      <!-- Rows -->
+      <!-- Rabies: Mar 9 2026 → Mar 9 2029. x_start = 300+6.18/9*1280 = 1179; x_end = full →1580 -->
+      <text class="t-num" x="290" y="86" text-anchor="end">Rabies (3-yr)</text>
+      <rect x="1179" y="64" width="401" height="32" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="1.4"/>
+      <text class="t-cap" x="1380" y="82" text-anchor="middle" fill="var(--accent-deep)">MAR 2026 → MAR 2029</text>
+
+      <!-- Influenza annual -->
+      <text class="t-num" x="290" y="138" text-anchor="end">Canine influenza</text>
+      <rect x="1179" y="116" width="142" height="32" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="1.4"/>
+      <text class="t-mono-l" x="1330" y="138" fill="var(--accent)">→ MAR 2027</text>
+
+      <!-- Leptospirosis annual -->
+      <text class="t-num" x="290" y="190" text-anchor="end">Leptospirosis</text>
+      <rect x="1179" y="168" width="142" height="32" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="1.4"/>
+      <text class="t-mono-l" x="1330" y="190" fill="var(--accent)">→ MAR 2027</text>
+
+      <!-- Bordetella semi-annual: → Sep 2026; year 6.68 → x=1250 -->
+      <text class="t-num" x="290" y="242" text-anchor="end">Bordetella (oral)</text>
+      <rect x="1179" y="220" width="71" height="32" fill="var(--ochre)" fill-opacity=".35" stroke="var(--ochre)" stroke-width="1.4"/>
+      <text class="t-mono-l" x="1260" y="242" fill="var(--ochre)">→ SEP 2026 · DUE SOONEST</text>
+
+      <!-- DAPP: expires Mar 2027 → x = 1321 -->
+      <text class="t-num" x="290" y="294" text-anchor="end">DAPP (3-yr)</text>
+      <rect x="869" y="272" width="452" height="32" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="6,4"/>
+      <text class="t-mono-l" x="876" y="293" fill="var(--accent)">last dose not in record · expires MAR 2027</text>
+
+      <!-- Lyme overdue since Jul 2021: x = 300 + 1.54/9*1280 = 519. Today line 1213 -->
+      <text class="t-num" x="290" y="346" text-anchor="end" fill="var(--burgundy)">Lyme (annual)</text>
+      <rect x="384" y="324" width="135" height="32" fill="var(--burgundy)" fill-opacity=".25" stroke="var(--burgundy)" stroke-width="1.4"/>
+      <text class="t-mono-l" x="384" y="316" fill="var(--burgundy)">EXPIRED JUL 2021</text>
+      <rect x="519" y="324" width="694" height="32" fill="url(#stripe)" stroke="var(--burgundy)" stroke-width="1.4" stroke-dasharray="6,4"/>
+      <text class="t-cap" x="860" y="346" text-anchor="middle" fill="var(--burgundy)">5 years overdue · intentional or lapsed?</text>
+
+      <!-- 4Dx Sep 2025 → Sep 2026 -->
+      <text class="t-num" x="290" y="398" text-anchor="end">4Dx panel (HW)</text>
+      <rect x="1108" y="376" width="142" height="32" fill="var(--moss)" fill-opacity=".30" stroke="var(--moss)" stroke-width="1.4"/>
+      <text class="t-mono-l" x="1260" y="398" fill="var(--moss)">SEP 2025 → SEP 2026</text>
+
+      <defs>
+        <pattern id="stripe" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#6b2a2a" stroke-width="2" opacity="0.4"/>
+        </pattern>
+      </defs>
+    </svg>
+    <div class="viz-stat warn">
+      <div class="stat-eyebrow">Lyme vaccine</div>
+      <div class="stat-num">5 yr</div>
+      <div class="stat-unit">overdue since 2021</div>
+      <p class="stat-cap">Open clinical item. Unclear whether intentionally discontinued or simply lapsed — worth resolving at the next visit.</p>
+    </div>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Covered for the next 6–12 months on everything except Bordetella (September) and Lyme — quietly off the schedule for half a decade.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 08 · Gantt Bars</span></div>
+</section>
+
+<!-- 10 · VISIT GAP CHART -->
+<section data-screen-label="11 Visit Gaps">
+  <div class="slide-mark"><span class="acc">11</span> · Bar Chart</div>
+  <div class="eyebrow">Visualization 09 of 09</div>
+  <h2 class="slide-h viz">Days between visits, <em>in order.</em></h2>
+
+  <div class="viz-stage with-stat">
+    <svg viewBox="0 0 1640 580" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <line class="gridline" x1="120" x2="1600" y1="460" y2="460"/>
+        <line class="gridline" x1="120" x2="1600" y1="390" y2="390"/>
+        <line class="gridline" x1="120" x2="1600" y1="320" y2="320"/>
+        <line class="gridline" x1="120" x2="1600" y1="250" y2="250"/>
+        <line class="gridline" x1="120" x2="1600" y1="180" y2="180"/>
+        <line class="gridline" x1="120" x2="1600" y1="110" y2="110"/>
+        <line class="axis" x1="120" x2="1600" y1="460" y2="460" stroke-width="1.4"/>
+      </g>
+      <g class="t-mono">
+        <text x="108" y="468" text-anchor="end">0</text>
+        <text x="108" y="398" text-anchor="end">100</text>
+        <text x="108" y="328" text-anchor="end">200</text>
+        <text x="108" y="258" text-anchor="end">300</text>
+        <text x="108" y="188" text-anchor="end">400</text>
+        <text x="108" y="118" text-anchor="end">500 d</text>
+      </g>
+      <!-- 27 bars across 1480px ~ each w=44, gap=10 -->
+      <!-- y(d) = 460 - d*0.7. Bar w=44 -->
+      <g>
+        <rect x="130"  y="427" width="44" height="33" fill="var(--ink-3)" fill-opacity=".7"/>   <!-- 47d -->
+        <rect x="184"  y="399" width="44" height="61" fill="var(--ink-3)" fill-opacity=".7"/>   <!-- 87d -->
+        <rect x="238"  y="408" width="44" height="52" fill="var(--ink-3)" fill-opacity=".7"/>   <!-- 75d -->
+        <rect x="292"  y="285" width="44" height="175" fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 250d -->
+        <rect x="346"  y="282" width="44" height="178" fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 254d -->
+        <rect x="400"  y="443" width="44" height="17"  fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 25d -->
+        <rect x="454"  y="355" width="44" height="105" fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 150d -->
+        <rect x="508"  y="377" width="44" height="83"  fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 119d -->
+        <rect x="562"  y="434" width="44" height="26"  fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 38d -->
+        <rect x="616"  y="357" width="44" height="103" fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 147d -->
+        <rect x="670"  y="209" width="44" height="251" fill="var(--burgundy)" fill-opacity=".65"/> <!-- 359d -->
+        <rect x="724"  y="157" width="44" height="303" fill="var(--burgundy)" fill-opacity=".80"/> <!-- 433d -->
+        <rect x="778"  y="264" width="44" height="196" fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 280d -->
+        <rect x="832"  y="132" width="44" height="328" fill="var(--burgundy)" fill-opacity=".80"/> <!-- 468d -->
+        <rect x="886"  y="339" width="44" height="121" fill="var(--ink-3)" fill-opacity=".7"/>  <!-- 173d -->
+        <rect x="940"  y="450" width="44" height="10"  fill="var(--accent)" fill-opacity=".75"/> <!-- 14d -->
+        <rect x="994"  y="425" width="44" height="35"  fill="var(--accent)" fill-opacity=".75"/> <!-- 50d -->
+        <rect x="1048" y="396" width="44" height="64"  fill="var(--accent)" fill-opacity=".75"/> <!-- 92d -->
+        <rect x="1102" y="450" width="44" height="10"  fill="var(--accent)" fill-opacity=".75"/> <!-- 14d -->
+        <rect x="1156" y="422" width="44" height="38"  fill="var(--accent)" fill-opacity=".75"/> <!-- 54d -->
+        <rect x="1210" y="426" width="44" height="34"  fill="var(--accent)" fill-opacity=".75"/> <!-- 49d -->
+        <rect x="1264" y="445" width="44" height="15"  fill="var(--accent)" fill-opacity=".75"/> <!-- 21d -->
+        <rect x="1318" y="429" width="44" height="31"  fill="var(--accent)" fill-opacity=".75"/> <!-- 44d -->
+        <rect x="1372" y="422" width="44" height="38"  fill="var(--accent)" fill-opacity=".75"/> <!-- 54d -->
+        <rect x="1426" y="365" width="44" height="95"  fill="var(--accent)" fill-opacity=".75"/> <!-- 136d -->
+        <rect x="1480" y="409" width="44" height="51"  fill="var(--accent)" fill-opacity=".75"/> <!-- 73d -->
+        <rect x="1534" y="346" width="44" height="114" fill="var(--burgundy)" fill-opacity=".75"/><!-- 163d -->
+      </g>
+
+      <g class="t-mono">
+        <text x="184" y="488" text-anchor="middle">2016</text>
+        <text x="346" y="488" text-anchor="middle">2017</text>
+        <text x="508" y="488" text-anchor="middle">2018</text>
+        <text x="724" y="488" text-anchor="middle">2019–21</text>
+        <text x="940" y="488" text-anchor="middle">2022</text>
+        <text x="1102" y="488" text-anchor="middle">2023</text>
+        <text x="1318" y="488" text-anchor="middle">2024</text>
+        <text x="1534" y="488" text-anchor="middle">2025–26</text>
+      </g>
+      <text class="t-cap" x="832" y="120" text-anchor="middle" fill="var(--burgundy)">468 days · 2021 quiet</text>
+      <text class="t-cap" x="1102" y="412" text-anchor="middle" fill="var(--accent)">2023 cluster · cardiac year</text>
+    </svg>
+    <div class="viz-stat accent">
+      <div class="stat-eyebrow">Recent quiet</div>
+      <div class="stat-num">163</div>
+      <div class="stat-unit">days · longest since 2022</div>
+      <p class="stat-cap">After two years without a quiet stretch, the most recent gap is the most encouraging single number in the chart.</p>
+    </div>
+  </div>
+
+  <div class="legend-row">
+    <span class="ks"><span class="sw" style="background:var(--ink-3);opacity:.85"></span>Routine cadence</span>
+    <span class="ks"><span class="sw" style="background:var(--accent);opacity:.85"></span>Active management</span>
+    <span class="ks"><span class="sw" style="background:var(--burgundy);opacity:.85"></span>Quiet ≥ 300 d</span>
+  </div>
+
+  <p class="reads"><strong>Reads at a glance.</strong> Two healthy silences (2019–2022). A wall of short bars beginning Feb 2023 — never a quiet stretch since. The single tall <em>2025–26</em> bar is encouraging: longest gap since 2022.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Graph 09 · Bar Chart</span></div>
+</section>
+
+<!-- 11.5 · DARK KEY-FINDING SLIDE -->
+<section data-screen-label="12 Key Finding" class="dark-rest">
+  <div class="slide-mark"><span class="acc">12</span> · The Picture in One Number</div>
+  <div class="eyebrow">If one number from this deck reaches the next visit</div>
+  <div class="big-stat">8.4 <em>mg/kg</em></div>
+  <div class="big-stat-sub">Lasix · at the ACVIM Stage-D refractory threshold</div>
+  <p class="big-stat-cap">Of every finding in these nine graphs, this is the one the team should carry into the next conversation. At or above the threshold means loop diuretic monotherapy can no longer be the whole story — the question is what comes next, not whether to ask it.</p>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>Key finding · the one to bring</span></div>
+</section>
+
+<!-- 11 · CLOSING -->
+<section data-screen-label="13 Closing">
+  <div class="slide-mark"><span class="acc">13</span> · Closing</div>
+  <div class="eyebrow">Notes &amp; Next Steps</div>
+  <h2 class="slide-h viz">Nine graphs, <em>one document.</em></h2>
+
+  <p style="font-family:'Newsreader',serif;font-size:30px;line-height:1.45;color:var(--ink-2);max-width:64ch;margin:0 0 36px;font-style:italic;">
+    Each card stands alone. Together they would slot into the Verbatim Timeline between §2.6 (bloodwork) and Parallel Threads — the natural pause for a visual page. None require new data. Everything is already in the chart.
+  </p>
+
+  <div class="closing-list">
+    <div class="item">
+      <h4>Highest-impact additions</h4>
+      <p>02 · Polypharmacy and 03 · Lasix give the cardiac story shape. 05 · Body-system heatmap is the single best "look here" graphic for a new specialist.</p>
+    </div>
+    <div class="item">
+      <h4>Most ownable</h4>
+      <p>09 · Visit-gap bars and 06 · Cytopoint cadence read like a memoir, not a chart.</p>
+    </div>
+    <div class="item">
+      <h4>Most actionable</h4>
+      <p>07 · Allergy radial and 08 · Vaccine gantt point at things that can be done <em>before</em> the next visit.</p>
+    </div>
+    <div class="item">
+      <h4>Caveat</h4>
+      <p>Care intensity counts (01), Cytopoint doses (06), Lasix dosing history (03) and lab values (04) are tabulated directly from the Thornwood file. The polypharmacy band (02) and body-system severity (05) are categorical summaries of the underlying record; the shape is honest and the categories are real, but month-by-month resolution is editorial.</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span class="doc">Visualization Ideas</span><span>End · 9 graph proposals</span></div>
+</section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     APPENDIX: Concept Notes (merged from Luke_Visualization_Ideas.html)
+     ══════════════════════════════════════════════════════════ -->
+<style>
+  #viz-appendix {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+    font-family: inherit;
+  }
+  #viz-appendix .appendix-header {
+    border-top: 2px solid currentColor;
+    padding-top: 24px;
+    margin-bottom: 48px;
+  }
+  #viz-appendix .appendix-header h2 {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .5;
+    margin: 0 0 8px;
+    font-weight: 500;
+  }
+  #viz-appendix .appendix-header p {
+    font-size: 15px;
+    opacity: .7;
+    margin: 0;
+  }
+</style>
+<di<div id="viz-appendix">
+<style>
+  #viz-appendix {
+    background: var(--accent-dark, #1f1438);
+    padding: 80px 40px 100px;
+    margin-top: 60px;
+  }
+  #viz-appendix .app-header {
+    max-width: 860px;
+    margin: 0 auto 56px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    padding-bottom: 32px;
+  }
+  #viz-appendix .app-eyebrow {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent-soft, #b6a3e0); margin-bottom: 12px;
+  }
+  #viz-appendix .app-title {
+    font-family: "Newsreader", serif;
+    font-weight: 400; font-size: clamp(32px,4vw,52px);
+    letter-spacing: -.015em; line-height: 1.05;
+    color: #fff; margin-bottom: 16px;
+  }
+  #viz-appendix .app-title em { font-style: italic; color: var(--accent-soft,#b6a3e0); }
+  #viz-appendix .app-dek {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px; color: rgba(255,255,255,.55); max-width: 56ch;
+    line-height: 1.55; text-wrap: pretty;
+  }
+  #viz-appendix .concept-grid {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  #viz-appendix .concept {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 28px 28px 24px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  #viz-appendix .concept:hover { background: rgba(255,255,255,.08); }
+  #viz-appendix .concept-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  #viz-appendix .concept-num {
+    font-family: "Space Grotesk", monospace;
+    font-size: 11px; letter-spacing: .12em; color: var(--accent-soft,#b6a3e0);
+    flex: none; padding-top: 4px;
+  }
+  #viz-appendix .concept-kind {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255,255,255,.35); padding: 3px 8px;
+    border: 1px solid rgba(255,255,255,.15); white-space: nowrap;
+  }
+  #viz-appendix .concept-title {
+    font-family: "Newsreader", serif;
+    font-weight: 400; font-size: 20px;
+    letter-spacing: -.01em; line-height: 1.2;
+    color: #f0ebff; flex: 1;
+  }
+  #viz-appendix .concept-title em { font-style: italic; color: var(--accent-soft,#b6a3e0); }
+  #viz-appendix .concept-dek {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px; color: rgba(255,255,255,.55);
+    line-height: 1.55; text-wrap: pretty;
+  }
+  #viz-appendix .concept-foot {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px; color: rgba(255,255,255,.35);
+    line-height: 1.45; border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 10px; font-style: italic;
+  }
+  @media (max-width: 700px) {
+    #viz-appendix .concept-grid { grid-template-columns: 1fr; }
+  }
+  @media print { #viz-appendix { background: #fff !important; } #viz-appendix .concept { border-color: var(--rule); } #viz-appendix .concept-title, #viz-appendix .app-title { color: var(--ink) !important; } #viz-appendix .concept-dek, #viz-appendix .concept-foot, #viz-appendix .app-dek { color: var(--ink-2) !important; } }
+</style>
+
+  <div class="app-header">
+    <div class="app-eyebrow">Appendix · Concept Notes</div>
+    <h2 class="app-title">Nine more shapes<br>the record <em>could take.</em></h2>
+    <p class="app-dek">Written proposals for visualizations not yet built. Each card names the chart type, what it would communicate, and what the eye would read at a glance.</p>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">01</div>
+          <h3 class="concept-title">Care intensity, <em>month by month for ten years.</em></h3>
+        </div>
+        <div class="concept-kind">Calendar heatmap</div>
+      </div>
+      <p class="concept-dek">A grid: rows are years, columns are months, each cell darkens with the number of clinical contacts that month (visits + phone calls + emails). The pattern lets the eye see, in one glance, the long quiet of 2019–2022 and the dense cardiac/diet year that begins February 2023.</p>
+      <p class="concept-foot">Reads at a glance: first year of adoption is bumpy; 2017 has the single-month Aug spike (acute vomiting); 2019–2022 fade to near-empty; the contact pattern thickens permanently after Feb 2023 — the month Sam died — and never falls back to the prior baseline.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">02</div>
+          <h3 class="concept-title">How many drugs <em>at once,</em> and what kind.</h3>
+        </div>
+        <div class="concept-kind">Stacked area · monthly</div>
+      </div>
+      <p class="concept-dek">A stacked area showing the number of concurrent active medications month by month, coloured by purpose. Allergy load arrives first (2017–18), pain stack thickens in 2024, the cardiac band opens in late 2023 and never closes. The shape is the treatment burden made visible.</p>
+      <p class="concept-foot">Reads at a glance: for seven of his ten years Luke lived on one or two drugs at a time. The stack thickens in late 2023 and triples in eighteen months — the most aggressive single-direction trajectory in the record.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">03</div>
+          <h3 class="concept-title">Lasix, escalated — <em>against the ACVIM ceiling.</em></h3>
+        </div>
+        <div class="concept-kind">Step chart · single drug</div>
+      </div>
+      <p class="concept-dek">The furosemide dose drawn alone, as a step function, with the ACVIM Stage-D refractory threshold drawn as a dashed line at 8 mg/kg/day. The point isn't the dose. The point is the distance left to climb.</p>
+      <p class="concept-foot">Reads at a glance: first prescribed at one-third of the current dose, escalated four times across 30 months, now sitting at or above the refractory threshold. Any future increase enters territory where loop diuretic monotherapy is, by guideline, no longer sufficient.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">04</div>
+          <h3 class="concept-title">Every marker, <em>against its reference band.</em></h3>
+        </div>
+        <div class="concept-kind">Small multiples · 9 sparklines</div>
+      </div>
+      <p class="concept-dek">The existing document has three lab sparklines. There are at least nine worth showing: the renal markers (BUN, creatinine, SDMA, phosphorus), the liver markers (ALT, bilirubin, lipase), and the haematology (HCT, platelets). Each plotted with its reference band tinted moss; out-of-range points in burgundy.</p>
+      <p class="concept-foot">Reads at a glance: two unequivocal upward trends (BUN, creatinine) anchor the renal story. Liver markers wobble. Hematocrit recovered fully from the Sep 2023 anaemia. The single platelet flag deserves a recheck before it gets a narrative.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">05</div>
+          <h3 class="concept-title">Which body system <em>was speaking,</em> each year.</h3>
+        </div>
+        <div class="concept-kind">Categorical heatmap</div>
+      </div>
+      <p class="concept-dek">Rows are the eight systems the chart actually documents — skin, ears, GI, joints, heart, kidneys, lymph, dental/trauma. Columns are the years. Each cell is shaded by the severity of activity that year: empty, mild, moderate, severe. The diagonal sweep is visible: skin gives way to joints gives way to heart gives way to kidneys.</p>
+      <p class="concept-foot">Reads at a glance: the skin row is dense early then thins. The joints row begins in 2022, intensifies straight through 2025. The heart row opens in 2023 and stays open. The kidneys row opens in 2025. The active rows are migrating downward over time.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">06</div>
+          <h3 class="concept-title">Every Cytopoint injection, <em>plotted as a rhythm.</em></h3>
+        </div>
+        <div class="concept-kind">Event dot map · 8 years</div>
+      </div>
+      <p class="concept-dek">A horizontal time axis with one dot per recorded Cytopoint dose since September 2018. The pattern shows the q2-month cadence and where it slipped — the gaps reveal both summer breaks and the months when Apoquel was substituted.</p>
+      <p class="concept-foot">Reads at a glance: a metronomic, durable treatment Luke has been on longer than most patients ever get to be — but the cadence has tightened since 2024 (more dots per year), and the August 2025 step-down deserves an annotation in the record.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">07</div>
+          <h3 class="concept-title">Allergy flares, <em>folded onto a single year.</em></h3>
+        </div>
+        <div class="concept-kind">Polar bar chart</div>
+      </div>
+      <p class="concept-dek">All ten years of allergy and skin flare events collapsed onto a twelve-month clock. The bars point outward from each month; the longer the bar, the more flares ever recorded that month. The shape that emerges is Luke's allergy season — and it's not subtle.</p>
+      <p class="concept-foot">Reads at a glance: a clear annual envelope. The next month worth pre-treating is July, not August: the bar peaks have already started rising one month upstream. A pre-emptive Cytopoint dose at July 1 each year may be more effective than reactive dosing in August.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">08</div>
+          <h3 class="concept-title">Vaccine windows, <em>past and ahead.</em></h3>
+        </div>
+        <div class="concept-kind">Gantt · immunity coverage</div>
+      </div>
+      <p class="concept-dek">Each row is a vaccine. The horizontal bar is the immunity window — fading at the start, solid in the middle, fading toward the expiry. The vertical line is today. The Lyme bar, which ended in 2022, is shown in burgundy as overdue.</p>
+      <p class="concept-foot">Reads at a glance: Luke is well-covered for the next 6–12 months across all core vaccines, except Bordetella (due September) and Lyme — which has been quietly off the schedule for half a decade. "Open item" in the original chart; here, the open item is the literal length of that burgundy bar.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-top">
+        <div>
+          <div class="concept-num">09</div>
+          <h3 class="concept-title">Days between visits, <em>in order.</em></h3>
+        </div>
+        <div class="concept-kind">Bar chart · cadence</div>
+      </div>
+      <p class="concept-dek">Each bar is the gap (in days) between two consecutive recorded visits. The tall bars are the quiet years; the squat clusters are months when Luke saw the team every few weeks. The shape of the bars is the shape of his disease.</p>
+      <p class="concept-foot">Reads at a glance: two periods of healthy silence (2019–2022). Then a wall of short, dense bars beginning Feb 2023 — Luke's care has not had a quiet stretch since. The single tall 2025–26 bar is encouraging: 163 days between visits is the longest gap since 2022.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

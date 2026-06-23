@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luke VonDog — Quick Reference Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f1e6; --paper-2:#efe9da; --paper-card:#fff;
+  --ink:#1a1916; --ink-2:#353029; --ink-mute:#6b6457;
+  --rule:#d8cfba; --rule-soft:#e7dec9;
+  --accent:#2a4a52; --accent-soft:#6e8e92;
+  --burgundy:#6b2a2a; --moss:#4a5d2b; --ochre:#8a6a1e;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#2a2620;font-family:"Source Serif 4",Georgia,serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.5;}
+
+.card{
+  max-width:680px;
+  margin:28px auto;
+  background:var(--paper);
+  box-shadow:0 8px 50px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+
+/* Header bar */
+.card-head{
+  background:#1d343a;
+  color:#e8f0ee;
+  padding:20px 28px 18px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+}
+.card-head .name{
+  font-family:"Newsreader",serif;font-weight:400;
+  font-size:28px;letter-spacing:-.015em;line-height:1;color:#fff;
+}
+.card-head .name em{font-style:italic;color:#9ecbc6;}
+.card-head .meta{
+  font-family:"JetBrains Mono",monospace;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:#9fb4b1;text-align:right;line-height:1.7;
+}
+.card-head .meta b{color:#fff;}
+
+/* Critical strip */
+.critical-strip{
+  background:var(--burgundy);
+  color:#fff;
+  padding:10px 28px;
+  font-family:"JetBrains Mono",monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;gap:24px;flex-wrap:wrap;
+}
+.critical-strip .ci::before{content:"⚠ ";opacity:.7;}
+
+/* Body */
+.body{padding:0 28px 28px;}
+
+/* Two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:0;}
+.col{padding:20px 0;}
+.col:first-child{padding-right:24px;border-right:1px solid var(--rule);}
+.col:last-child{padding-left:24px;}
+
+.col-head{
+  font-family:"JetBrains Mono",monospace;
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* Dx list */
+.dx{list-style:none;}
+.dx li{
+  padding:6px 0;border-bottom:1px solid var(--rule-soft);
+  font-size:12.5px;display:flex;gap:8px;
+}
+.dx li:last-child{border-bottom:none;}
+.dx li .n{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--accent);flex:none;padding-top:2px;}
+.dx li b{display:block;font-weight:600;color:var(--ink);font-size:13px;}
+.dx li span{font-size:11.5px;color:var(--ink-mute);}
+
+/* Med list */
+.meds{list-style:none;}
+.meds li{padding:5px 0;border-bottom:1px solid var(--rule-soft);font-size:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.meds li:last-child{border-bottom:none;}
+.meds li .mn b{font-weight:600;color:var(--ink);font-size:13px;}
+.meds li .mn .gen{display:block;font-size:11px;color:var(--ink-mute);}
+.meds li .dose{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);white-space:nowrap;text-align:right;}
+.meds li.warn .mn b,.meds li.warn .dose{color:var(--burgundy);}
+
+/* Bottom strips */
+.strips{border-top:1px solid var(--rule);}
+.strip{
+  padding:12px 28px;border-bottom:1px solid var(--rule-soft);
+  display:grid;grid-template-columns:120px 1fr;gap:0 20px;align-items:baseline;
+}
+.strip:last-child{border-bottom:none;}
+.strip .k{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);}
+.strip .v{font-size:12.5px;color:var(--ink-2);}
+.strip .v b{font-weight:600;color:var(--ink);}
+
+/* Nav link */
+.topnav{max-width:680px;margin:0 auto 12px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;}
+.topnav a{color:#9fb4b1;text-decoration:none;border-bottom:1px solid #4a6a68;padding-bottom:1px;}
+
+@media print{html,body{background:#fff;}.topnav{display:none;}.card{margin:0;box-shadow:none;max-width:100%;}}
+@media(max-width:600px){.cols{grid-template-columns:1fr;}.col:first-child{border-right:none;border-bottom:1px solid var(--rule);padding-right:0;}.col:last-child{padding-left:0;}}
+</style>
+</head>
+<body>
+
+<div class="topnav"><a href="index.html">← The Library</a></div>
+
+<div class="card" data-screen-label="Quick Reference Card">
+
+  <div class="card-head">
+    <div>
+      <div class="name">Luke <em>VonDog</em></div>
+    </div>
+    <div class="meta">
+      <b>12 yr · MN Weimaraner · Blue</b><br>
+      35.9 kg / 79.1 lb · BCS 5/9<br>
+      DOB May 31, 2014<br>
+      Chip <b>941000016858399</b><br>
+      Owner <b>Rikki Delaine</b>
+    </div>
+  </div>
+
+  <div class="critical-strip">
+    <span class="ci">Do NOT stop furosemide — respiratory emergency risk</span>
+    <span class="ci">Never exceed Lasix or Rimadyl doses — nephrotoxic</span>
+  </div>
+
+  <div class="body">
+    <div class="cols">
+
+      <!-- Diagnoses -->
+      <div class="col">
+        <div class="col-head">Active diagnoses</div>
+        <ul class="dx">
+          <li><span class="n">1</span><div><b>Presumptive cardiac disease</b><span>Lasix-responsive · no echo on file</span></div></li>
+          <li><span class="n">2</span><div><b>CKD · IRIS Stage 2</b><span>Creatinine 1.8 · Sep 2025</span></div></li>
+          <li><span class="n">3</span><div><b>Hindlimb osteoarthritis</b><span>Carprofen + amantadine + Librela</span></div></li>
+          <li><span class="n">4</span><div><b>Mild hepatic changes</b><span>ALT 128 · Sep 2025</span></div></li>
+          <li><span class="n">5</span><div><b>Benign cutaneous lesions</b><span>Lipomas + cheek mass (monitor)</span></div></li>
+        </ul>
+      </div>
+
+      <!-- Medications -->
+      <div class="col">
+        <div class="col-head">Current medications</div>
+        <ul class="meds">
+          <li class="warn"><div class="mn"><b>Furosemide</b><span class="gen">Lasix · loop diuretic</span></div><div class="dose">300 mg/day<br>50mg×3 q12h</div></li>
+          <li><div class="mn"><b>Carprofen</b><span class="gen">Rimadyl · NSAID</span></div><div class="dose">3 tabs q24h</div></li>
+          <li><div class="mn"><b>Amantadine</b><span class="gen">NMDA antagonist</span></div><div class="dose">100 mg q24h</div></li>
+          <li><div class="mn"><b>Librela</b><span class="gen">bedinvetmab · SC</span></div><div class="dose">20 mg monthly</div></li>
+          <li><div class="mn"><b>Cytopoint</b><span class="gen">lokivetmab · SC</span></div><div class="dose">80 mg q~2 mo</div></li>
+          <li><div class="mn"><b>Simparica Trio</b><span class="gen">parasite prevention</span></div><div class="dose">monthly</div></li>
+          <li><div class="mn"><b>Simethicone</b><span class="gen">Gas-X</span></div><div class="dose">250 mg AM</div></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="strips">
+    <div class="strip"><div class="k">Thornwood</div><div class="v"><b>(616) 676-1251</b> · 1501 Buttrick Ave SE, Ada, MI 49301 · Patient #4677</div></div>
+    <div class="strip"><div class="k">Primary DVMs</div><div class="v">Dr. Kaitlyn Denney (KD) · Dr. G</div></div>
+    <div class="strip"><div class="k">Avoid</div><div class="v">Aspirin · ibuprofen · prednisone (behavioral side effects) · grain-free diets · pig ears</div></div>
+    <div class="strip"><div class="k">Food</div><div class="v">Steve's Real Food Pork &amp; Shellfish Nuggets · ~4 servings/day warm</div></div>
+    <div class="strip"><div class="k">Full records</div><div class="v">Luke Medical Compendium · ask owner · <em>as of March 2026</em></div></div>
+  </div>
+
+</div>
+
+</body>
+</html>
